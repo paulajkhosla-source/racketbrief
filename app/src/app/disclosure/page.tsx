@@ -130,6 +130,24 @@ export default function DisclosurePage() {
           </p>
         </section>
 
+        <section className="rounded-3xl rb-card p-6 space-y-2 text-sm text-[var(--ink-muted)]" id="balls" data-testid="balls-sources">
+          <h2 className="font-display text-lg font-bold text-[var(--ink)]">Padel balls: where the data comes from</h2>
+          <p className="leading-relaxed">
+            Ball listings come from the same terms-checked public sources as the rackets: PDHSports, Everything Padel, Padel Market,
+            Corta Padel and Wilson for UK prices, plus the NOX, Siux and Bullpadel brand stores for brand specs. Bullpadel&apos;s own
+            ball pages supply its speed, control and durability ratings. Price per ball is the listing price divided by the pack size the
+            listing states; listings that don&apos;t state a pack size are shown but left out of the per-ball sums.
+          </p>
+          <p className="leading-relaxed">
+            Independent durability and speed results are quoted from one published lab test:{" "}
+            <a href="https://www.testfakta.com/en/sports-leisure/article/lab-test-reveals-best-padel-balls?language_content_entity=en" target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--accent)] hover:underline">
+              Testfakta, &ldquo;Lab test reveals the best padel balls&rdquo; (Aug 2023)
+            </a>
+            , tested by the FIP-accredited IBV laboratory in Valencia. We attach a result only where the tested model name matches the ball sold
+            today, and we show the test date because brands update balls. Marketing claims such as &ldquo;long-lasting&rdquo; are quoted but never scored.
+          </p>
+        </section>
+
         <div className="flex flex-wrap items-center gap-5 pt-2">
           <Link
             href="/how-we-rank"

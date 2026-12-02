@@ -7,6 +7,8 @@ import { getCatalogue } from "@/lib/catalogue";
 import { getImageManifest } from "@/lib/images";
 import { formatDateUk } from "@/lib/format";
 import { ImageCreditsTable, type CreditTableRow } from "@/components/ImageCreditsTable";
+import { getBalls, getBallPhotos } from "@/lib/balls";
+import { formatImageCredit } from "@/lib/photo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Image Credits",
@@ -20,6 +22,10 @@ export default function ImageCreditsPage() {
   const manifest = getImageManifest();
 
   const racketById = new Map(catalogue.rackets.map((r) => [r.id, r]));
+  const ballById = new Map(getBalls().balls.map((b) => [b.id, b]));
+  const ballCredits = [...getBallPhotos().values()]
+    .map((c) => ({ ...c, label: ballById.has(c.ballId) ? `${ballById.get(c.ballId)!.brand} ${ballById.get(c.ballId)!.model}` : c.ballId }))
+    .sort((a, b) => a.label.localeCompare(b.label));
 
   const rows: CreditTableRow[] = manifest.credits.map((c) => {
     const r = racketById.get(c.racketId);
@@ -87,6 +93,30 @@ export default function ImageCreditsPage() {
         </section>
 
         <ImageCreditsTable rows={rows} />
+
+        <section id="balls" aria-labelledby="ball-credits" className="space-y-3">
+          <h2 id="ball-credits" className="font-display text-2xl font-extrabold text-[var(--ink)]">Padel ball photos</h2>
+          <p className="text-sm text-[var(--ink-muted)]">
+            {ballCredits.length} ball photos. Same rules as the racket photos: the brand&apos;s own image first, otherwise the UK shop&apos;s, each linked to the page it came from. Same 48-hour removal commitment.
+          </p>
+          <div className="overflow-x-auto rounded-2xl rb-card">
+            <table className="w-full text-left text-xs" data-testid="ball-credits">
+              <thead className="text-[11px] uppercase tracking-wider text-[var(--ink-faint)]">
+                <tr><th className="px-4 py-2">Ball</th><th className="px-4 py-2">Credit</th><th className="px-4 py-2">Source page</th><th className="px-4 py-2">Fetched</th></tr>
+              </thead>
+              <tbody>
+                {ballCredits.map((c) => (
+                  <tr key={c.ballId} className="border-t border-[var(--border)]">
+                    <td className="px-4 py-2"><Link href={`/balls/${c.ballId}`} className="font-medium text-[var(--ink)] hover:text-[var(--accent)]">{c.label}</Link></td>
+                    <td className="px-4 py-2 text-[var(--ink-muted)]">{formatImageCredit(c.credit)}</td>
+                    <td className="px-4 py-2">{c.page ? <a href={c.page} target="_blank" rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">{c.sourceName || "Page"}</a> : "—"}</td>
+                    <td className="px-4 py-2 font-mono-num text-[var(--ink-muted)]">{formatDateUk(c.fetched)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
       </div>
     </div>
   );

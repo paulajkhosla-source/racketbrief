@@ -1,0 +1,582 @@
+{
+"images": {
+"adidas-speed-rx": {
+"files": {
+"800": "/ball-images/adidas-speed-rx-800.webp",
+"400": "/ball-images/adidas-speed-rx-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "Adidas",
+"credit": "Image: Adidas, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BPAD24970_BRSpeedRX_P1.png?v=1718616421",
+"page": "https://pdhsports.com/products/adidas-speed-rx-padel-balls-3-ball-tube",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"adidas-world-cup-speed-rx": {
+"files": {
+"800": "/ball-images/adidas-world-cup-speed-rx-800.webp",
+"400": "/ball-images/adidas-world-cup-speed-rx-400.webp"
+},
+"cutout": true,
+"source": "padelmarket",
+"sourceName": "Padel Market",
+"kind": "retailer",
+"rightsHolder": "Adidas",
+"credit": "Image: Adidas, via Padel Market",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/SHOPIFYBOLASWORLDCUP.png?v=1776415152",
+"page": "https://padelmarket.com/en-gb/products/can-of-3-balls-adidas-world-cup-speed-rx",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"babolat-court": {
+"files": {
+"800": "/ball-images/babolat-court-800.webp",
+"400": "/ball-images/babolat-court-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "Babolat",
+"credit": "Image: Babolat, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/CourtDozen.jpg?v=1781621167",
+"page": "https://pdhsports.com/products/babolat-court-padel-balls-6-dozen-box",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"babolat-ace": {
+"files": {
+"800": "/ball-images/babolat-ace-800.webp",
+"400": "/ball-images/babolat-ace-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "Babolat",
+"credit": "Image: Babolat, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BPBA33494_Ace3BallTube_P1.png?v=1718616401",
+"page": "https://pdhsports.com/products/babolat-ace-padel-ball-3-ball-tube",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"bullpadel-fip-next-pro": {
+"files": {
+"800": "/ball-images/bullpadel-fip-next-pro-800.webp",
+"400": "/ball-images/bullpadel-fip-next-pro-400.webp"
+},
+"cutout": true,
+"source": "bullpadel",
+"sourceName": "Bullpadel",
+"kind": "brand",
+"rightsHolder": "Bullpadel",
+"credit": "Image: Bullpadel",
+"imageUrl": "https://www.bullpadel.com/21275-product_main_2x/balls-pot-bullpadel-bp-fip-next-pro.jpg",
+"page": "https://www.bullpadel.com/gb/1705-balls-pot-bullpadel-bp-fip-next-pro.html",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"dunlop-eco": {
+"files": {
+"800": "/ball-images/dunlop-eco-800.webp",
+"400": "/ball-images/dunlop-eco-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "Dunlop",
+"credit": "Image: Dunlop, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/EcoPadelBallsDozen.png?v=1748443141",
+"page": "https://pdhsports.com/products/dunlop-eco-padel-balls-dozen",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"dunlop-fort": {
+"files": {
+"800": "/ball-images/dunlop-fort-800.webp",
+"400": "/ball-images/dunlop-fort-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "Dunlop",
+"credit": "Image: Dunlop, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/DunlopFortBox.jpg?v=1789565037",
+"page": "https://pdhsports.com/products/dunlop-fort-padel-balls-6-dozen-box",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"dunlop-match": {
+"files": {
+"800": "/ball-images/dunlop-match-800.webp",
+"400": "/ball-images/dunlop-match-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "Dunlop",
+"credit": "Image: Dunlop, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/DunlopMatchBox.jpg?v=1789565204",
+"page": "https://pdhsports.com/products/dunlop-match-padel-ball-6-dozen-box",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"bullpadel-fip-next": {
+"files": {
+"800": "/ball-images/bullpadel-fip-next-800.webp",
+"400": "/ball-images/bullpadel-fip-next-400.webp"
+},
+"cutout": true,
+"source": "bullpadel",
+"sourceName": "Bullpadel",
+"kind": "brand",
+"rightsHolder": "Bullpadel",
+"credit": "Image: Bullpadel",
+"imageUrl": "https://www.bullpadel.com/21281-product_main_2x/balls-pot-bullpadel-bp-fip-next.jpg",
+"page": "https://www.bullpadel.com/gb/1704-balls-pot-bullpadel-bp-fip-next.html",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"dunlop-pro": {
+"files": {
+"800": "/ball-images/dunlop-pro-800.webp",
+"400": "/ball-images/dunlop-pro-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "Dunlop",
+"credit": "Image: Dunlop, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/DunlopProBox.jpg?v=1789564942",
+"page": "https://pdhsports.com/products/dunlop-pro-padel-balls-6-dozen-box",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"head-one": {
+"files": {
+"800": "/ball-images/head-one-800.webp",
+"400": "/ball-images/head-one-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "HEAD",
+"credit": "Image: HEAD, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/HeadPadelBoxONe.jpg?v=1781774502",
+"page": "https://pdhsports.com/products/head-one-padel-ball-6-dozen-box",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"head-pro-s-plus": {
+"files": {
+"800": "/ball-images/head-pro-s-plus-800.webp",
+"400": "/ball-images/head-pro-s-plus-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "HEAD",
+"credit": "Image: HEAD, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PadelProS_Dozen.png?v=1737550274",
+"page": "https://pdhsports.com/products/head-padel-pro-s-padel-ball-dozen-1",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"dunlop-team": {
+"files": {
+"800": "/ball-images/dunlop-team-800.webp",
+"400": "/ball-images/dunlop-team-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "Dunlop",
+"credit": "Image: Dunlop, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/DunlopTeamBox.jpg?v=1789565132",
+"page": "https://pdhsports.com/products/dunlop-team-padel-ball-6-dozen-box",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"bullpadel-premium-pro": {
+"files": {
+"800": "/ball-images/bullpadel-premium-pro-800.webp",
+"400": "/ball-images/bullpadel-premium-pro-400.webp"
+},
+"cutout": true,
+"source": "bullpadel",
+"sourceName": "Bullpadel",
+"kind": "brand",
+"rightsHolder": "Bullpadel",
+"credit": "Image: Bullpadel",
+"imageUrl": "https://www.bullpadel.com/24143-product_main_2x/pelotas-bullpadel-premium-pro.jpg",
+"page": "https://www.bullpadel.com/gb/517-pelotas-bullpadel-premium-pro.html",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"head-pro-plus": {
+"files": {
+"800": "/ball-images/head-pro-plus-800.webp",
+"400": "/ball-images/head-pro-plus-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "HEAD",
+"credit": "Image: HEAD, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/HeadPadelBoxPro.jpg?v=1781774469",
+"page": "https://pdhsports.com/products/head-padel-pro-padel-ball-6-dozen-box",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"head-team": {
+"files": {
+"800": "/ball-images/head-team-800.webp",
+"400": "/ball-images/head-team-400.webp"
+},
+"cutout": true,
+"source": "padelmarket",
+"sourceName": "Padel Market",
+"kind": "retailer",
+"rightsHolder": "HEAD",
+"credit": "Image: HEAD, via Padel Market",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/7566.jpg?v=1725947911",
+"page": "https://padelmarket.com/en-gb/products/head-padel-team-3-tubes-of-3-balls",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"nox-nerbo": {
+"files": {
+"800": "/ball-images/nox-nerbo-800.webp",
+"400": "/ball-images/nox-nerbo-400.webp"
+},
+"cutout": true,
+"source": "nox",
+"sourceName": "NOX",
+"kind": "brand",
+"rightsHolder": "NOX",
+"credit": "Image: NOX",
+"imageUrl": "https://cdn.shopify.com/s/files/1/2232/3715/files/pack-3-botes-de-pelotas-nerbo-nox-5500658.webp?v=1782528379",
+"page": "https://noxsport.com/en/products/pack-3-botes-de-pelotas-nerbo",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"lok-fresh": {
+"files": {
+"800": "/ball-images/lok-fresh-800.webp",
+"400": "/ball-images/lok-fresh-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "Lok",
+"credit": "Image: Lok, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/LokFreshDozen.jpg?v=1780572088",
+"page": "https://pdhsports.com/products/lok-fresh-padel-balls-1-dozen",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"nox-nerbo-speed": {
+"files": {
+"800": "/ball-images/nox-nerbo-speed-800.webp",
+"400": "/ball-images/nox-nerbo-speed-400.webp"
+},
+"cutout": true,
+"source": "nox",
+"sourceName": "NOX",
+"kind": "brand",
+"rightsHolder": "NOX",
+"credit": "Image: NOX",
+"imageUrl": "https://cdn.shopify.com/s/files/1/2232/3715/files/pack-6-botes-de-pelotas-nerbo-speed-bolas-nox-6231199.webp?v=1781780846",
+"page": "https://noxsport.com/en/products/pack-6-botes-de-pelotas-nerbo-speed",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"nox-pro-titanium": {
+"files": {
+"800": "/ball-images/nox-pro-titanium-800.webp",
+"400": "/ball-images/nox-pro-titanium-400.webp"
+},
+"cutout": true,
+"source": "nox",
+"sourceName": "NOX",
+"kind": "brand",
+"rightsHolder": "NOX",
+"credit": "Image: NOX",
+"imageUrl": "https://cdn.shopify.com/s/files/1/2232/3715/products/cajon-24-botes-de-4-pelotas-de-padel-pro-titanium-408365.jpg?v=1582194411",
+"page": "https://noxsport.com/en/products/cajon-24-botes-de-4-pelotas-de-padel-pro-titanium",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"oxdog-boost": {
+"files": {
+"800": "/ball-images/oxdog-boost-800.webp",
+"400": "/ball-images/oxdog-boost-400.webp"
+},
+"cutout": true,
+"source": "everythingpadel",
+"sourceName": "Everything Padel",
+"kind": "retailer",
+"rightsHolder": "Oxdog",
+"credit": "Image: Oxdog, via Everything Padel",
+"imageUrl": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/Oxdog-Single-Tube_395c9f7f-95b1-4020-86df-3f2e9647de4c.webp?v=1782203594",
+"page": "https://everythingpadel.co.uk/products/oxdog-padel-balls-x3",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"oxdog-boost-speed": {
+"files": {
+"800": "/ball-images/oxdog-boost-speed-800.webp",
+"400": "/ball-images/oxdog-boost-speed-400.webp"
+},
+"cutout": true,
+"source": "everythingpadel",
+"sourceName": "Everything Padel",
+"kind": "retailer",
+"rightsHolder": "Oxdog",
+"credit": "Image: Oxdog, via Everything Padel",
+"imageUrl": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/8253600_01-scaled_83181a72-0610-446f-b907-77f68fc97b4d.png?v=1782203614",
+"page": "https://everythingpadel.co.uk/products/oxdog-boost-speed-padel-balls-x3",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"pallap-competition": {
+"files": {
+"800": "/ball-images/pallap-competition-800.webp",
+"400": "/ball-images/pallap-competition-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "Pallap",
+"credit": "Image: Pallap, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PallapBallDozen.png?v=1752137042",
+"page": "https://pdhsports.com/products/pallap-competition-padel-balls-dozen",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"rs-champions-choice": {
+"files": {
+"800": "/ball-images/rs-champions-choice-800.webp",
+"400": "/ball-images/rs-champions-choice-400.webp"
+},
+"cutout": true,
+"source": "everythingpadel",
+"sourceName": "Everything Padel",
+"kind": "retailer",
+"rightsHolder": "RS",
+"credit": "Image: RS, via Everything Padel",
+"imageUrl": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/RS-Champions-Choice-single-tube.png?v=1782203544",
+"page": "https://everythingpadel.co.uk/products/rs-champion-choice-padel-balls-x3",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"pallap-padel-balls": {
+"files": {
+"800": "/ball-images/pallap-padel-balls-800.webp",
+"400": "/ball-images/pallap-padel-balls-400.webp"
+},
+"cutout": true,
+"source": "everythingpadel",
+"sourceName": "Everything Padel",
+"kind": "retailer",
+"rightsHolder": "Pallap",
+"credit": "Image: Pallap, via Everything Padel",
+"imageUrl": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/Pallap-Single-2_a45f38af-4c96-4c1c-a97c-6d08bb04407f.jpg?v=1782203569",
+"page": "https://everythingpadel.co.uk/products/pallap-padel-balls-x3",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"rs-padel-tour-x": {
+"files": {
+"800": "/ball-images/rs-padel-tour-x-800.webp",
+"400": "/ball-images/rs-padel-tour-x-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "RS",
+"credit": "Image: RS, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/RobinSoderlingPadelTourDozen.png?v=1776243421",
+"page": "https://pdhsports.com/products/robin-soderling-padel-tour-x-dozen",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"siux-neo-speed": {
+"files": {
+"800": "/ball-images/siux-neo-speed-800.webp",
+"400": "/ball-images/siux-neo-speed-400.webp"
+},
+"cutout": true,
+"source": "siux",
+"sourceName": "Siux",
+"kind": "brand",
+"rightsHolder": "Siux",
+"credit": "Image: Siux",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0655/2322/0662/files/25c82b6f0936f114f3f77bc76f01cff6.jpg?v=1782124902",
+"page": "https://www.siuxpadel.com/en/products/cajon-siux-neo-balls-s-x24",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"siux-neo": {
+"files": {
+"800": "/ball-images/siux-neo-800.webp",
+"400": "/ball-images/siux-neo-400.webp"
+},
+"cutout": true,
+"source": "siux",
+"sourceName": "Siux",
+"kind": "brand",
+"rightsHolder": "Siux",
+"credit": "Image: Siux",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0655/2322/0662/files/b904b41acbb33db3f93baccfa6c09d27.webp?v=1784728301",
+"page": "https://www.siuxpadel.com/en/products/cajon-siux-neo-balls-x24",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"stiga-ace": {
+"files": {
+"800": "/ball-images/stiga-ace-800.webp",
+"400": "/ball-images/stiga-ace-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "Stiga",
+"credit": "Image: Stiga, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/StigaAceDozen.jpg?v=1794318401",
+"page": "https://pdhsports.com/products/stiga-ace-padel-balls-1-dozen",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"tecnifibre-x-one": {
+"files": {
+"800": "/ball-images/tecnifibre-x-one-800.webp",
+"400": "/ball-images/tecnifibre-x-one-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "Tecnifibre",
+"credit": "Image: Tecnifibre, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/TecnifibreX-OneBox.jpg?v=1781777258",
+"page": "https://pdhsports.com/products/tecnifibre-x-one-padel-ball-6-dozen-box",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"tecnifibre-team": {
+"files": {
+"800": "/ball-images/tecnifibre-team-800.webp",
+"400": "/ball-images/tecnifibre-team-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "Tecnifibre",
+"credit": "Image: Tecnifibre, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PadelTeamDozen.png?v=1733838400",
+"page": "https://pdhsports.com/products/tecnifibre-team-padel-ball-dozen",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"wilson-performance": {
+"files": {
+"800": "/ball-images/wilson-performance-800.webp",
+"400": "/ball-images/wilson-performance-400.webp"
+},
+"cutout": true,
+"source": "cortapadel",
+"sourceName": "Corta Padel",
+"kind": "retailer",
+"rightsHolder": "Wilson",
+"credit": "Image: Wilson, via Corta Padel",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0976/8045/8065/files/WR8900801E__eb0b2a142bd13402ffb759fdb93fb341-Photoroom-Photoroom.png?v=1764742510",
+"page": "https://cortapadel.com/products/wilson-x3-performance-padel-balls",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"wilson-premier": {
+"files": {
+"800": "/ball-images/wilson-premier-800.webp",
+"400": "/ball-images/wilson-premier-400.webp"
+},
+"cutout": true,
+"source": "wilson",
+"sourceName": "Wilson",
+"kind": "brand",
+"rightsHolder": "Wilson",
+"credit": "Image: Wilson",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0996/7373/5482/files/WR8908402_0_Premier_Padel_3Ball_Can_Silver_Yellow_yellowWhite_01.png?v=1792776167",
+"page": "https://www.wilson.com/en-gb/products/premier-padel-ball-wr8908400",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"wilson-premier-speed": {
+"files": {
+"800": "/ball-images/wilson-premier-speed-800.webp",
+"400": "/ball-images/wilson-premier-speed-400.webp"
+},
+"cutout": true,
+"source": "wilson",
+"sourceName": "Wilson",
+"kind": "brand",
+"rightsHolder": "Wilson",
+"credit": "Image: Wilson",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0996/7373/5482/files/WR8908501_1_Premier_Padel_3Ball_Can_Gold_Yellow_yellow_01.png?v=1794939264",
+"page": "https://www.wilson.com/en-gb/products/premier-padel-speed-ball-wr8908500",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"wilson-speed": {
+"files": {
+"800": "/ball-images/wilson-speed-800.webp",
+"400": "/ball-images/wilson-speed-400.webp"
+},
+"cutout": true,
+"source": "pdhsports",
+"sourceName": "PDHSports",
+"kind": "retailer",
+"rightsHolder": "Wilson",
+"credit": "Image: Wilson, via PDHSports",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BPWI28573_X3SpeedTube_P1.jpg?v=1718616258",
+"page": "https://pdhsports.com/products/wilson-x3-speed-padel-ball-3-ball-tube",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"wilson-padel-balls": {
+"files": {
+"800": "/ball-images/wilson-padel-balls-800.webp",
+"400": "/ball-images/wilson-padel-balls-400.webp"
+},
+"cutout": true,
+"source": "wilson",
+"sourceName": "Wilson",
+"kind": "brand",
+"rightsHolder": "Wilson",
+"credit": "Image: Wilson",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0996/7373/5482/files/WR8900801E_4_PADEL_X3_BALL_Red_White_yellow_01.png?v=1792775845",
+"page": "https://www.wilson.com/en-gb/products/x3-padel-ball-wr8900800e",
+"fetched": "2026-12-02",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+}
+},
+"generated": "2026-12-02T21:45:46",
+"coverage": 100.0
+}

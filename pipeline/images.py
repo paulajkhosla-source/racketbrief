@@ -6,7 +6,9 @@ White-background photos are cut out (background -> transparent), trimmed and cen
 Takedown / swap:
   data/images/takedown.json  {"rackets": ["<racket-id>", ...], "sources": ["<source-id>", ...]}  -> removed on next run
   data/images/overrides.json {"<racket-id>": {"url": "https://...", "credit": "...", "page": "https://..."}}  -> used first
-Usage: python3 pipeline/images.py [--limit N] [--force ID]"""
+Balls (--balls): same rules, catalogue data/catalogue/balls.json -> app/public/ball-images/, manifest data/images/balls-manifest.json,
+  takedown.json {"balls": ["<ball-id>", ...]} (sources list applies too), overrides data/images/balls-overrides.json.
+Usage: python3 pipeline/images.py [--balls] [--limit N] [--force ID]"""
 import os, io, json, sys, time, datetime, hashlib, urllib.request, urllib.robotparser, urllib.parse, argparse
 from PIL import Image, ImageDraw, ImageFilter
 import numpy as np
@@ -14,6 +16,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UA = "RacketBriefResearchBot/0.1 (+personal research; low rate)"
 RAW = os.path.join(ROOT, "data", "cache", "images"); OUT = os.path.join(ROOT, "app", "public", "racket-images")
 MAN = os.path.join(ROOT, "data", "images", "manifest.json")
+KIND = "balls" if "--balls" in sys.argv else "rackets"
+if KIND == "balls":
+    OUT = os.path.join(ROOT, "app", "public", "ball-images"); MAN = os.path.join(ROOT, "data", "images", "balls-manifest.json")
 SOURCES = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "pipeline", "sources.json")))}
 def jload(p, d):
     try: return json.load(open(p))
@@ -81,21 +86,21 @@ def process(data):
     return canvas, cut, white
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--limit", type=int, default=10 ** 6); ap.add_argument("--force", action="append", default=[]); ap.add_argument("--reprocess", action="store_true", help="rebuild all files from the local cache"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--limit", type=int, default=10 ** 6); ap.add_argument("--force", action="append", default=[]); ap.add_argument("--reprocess", action="store_true", help="rebuild all files from the local cache"); ap.add_argument("--balls", action="store_true", help="ball photos instead of rackets"); a = ap.parse_args()
     os.makedirs(RAW, exist_ok=True); os.makedirs(OUT, exist_ok=True); os.makedirs(os.path.dirname(MAN), exist_ok=True)
-    cat = json.load(open(os.path.join(ROOT, "data", "catalogue", "rackets.json")))["rackets"]
+    cat = json.load(open(os.path.join(ROOT, "data", "catalogue", f"{KIND}.json")))[KIND]
     man = jload(MAN, {"images": {}}); td = jload(os.path.join(ROOT, "data", "images", "takedown.json"), {"rackets": [], "sources": []})
-    ov = jload(os.path.join(ROOT, "data", "images", "overrides.json"), {})
+    ov = jload(os.path.join(ROOT, "data", "images", "overrides.json" if KIND == "rackets" else "balls-overrides.json"), {})
     ids = {r["id"] for r in cat}; n = 0
     if a.reprocess: man["images"] = {}
     for rid in list(man["images"]):           # takedowns and rackets no longer in the catalogue
         e = man["images"][rid]
-        if rid in td.get("rackets", []) or e.get("source") in td.get("sources", []) or rid not in ids:
+        if rid in td.get(KIND, []) or e.get("source") in td.get("sources", []) or rid not in ids:
             for f in e.get("files", {}).values():
                 fp = os.path.join(ROOT, "app", "public", f.lstrip("/"))
                 if os.path.exists(fp): os.remove(fp)
             del man["images"][rid]
-    todo = [r for r in cat if not (r["id"] in td.get("rackets", []) or (r["id"] in man["images"] and r["id"] not in a.force and not (r["id"] in ov and man["images"][r["id"]].get("source") != "override")))][: a.limit]
+    todo = [r for r in cat if not (r["id"] in td.get(KIND, []) or (r["id"] in man["images"] and r["id"] not in a.force and not (r["id"] in ov and man["images"][r["id"]].get("source") != "override")))][: a.limit]
     print("to fetch:", len(todo), flush=True)
     def work(r):
         rid = r["id"]
@@ -115,7 +120,7 @@ def main():
             files = {}
             for size in (800, 400):
                 fn = f"{rid}-{size}.webp"; img.resize((size, size), Image.LANCZOS).save(os.path.join(OUT, fn), "WEBP", quality=82, method=4)
-                files[str(size)] = f"/racket-images/{fn}"
+                files[str(size)] = f"/{'racket' if KIND == 'rackets' else 'ball'}-images/{fn}"
             s = SOURCES.get(c["source"], {})
             entry = dict(files=files, cutout=cut, source=c["source"], sourceName=(s.get("name", c["source"]).replace(" (brand, UK store)", "").replace(" (brand)", "")),
                          kind=c["kind"], rightsHolder=r["brand"], credit=c.get("credit") or f"Image: {r['brand']}" + ("" if c["kind"] == "brand" else f", via {s.get('name', c['source'])}"),

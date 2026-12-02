@@ -52,6 +52,7 @@ export function BrandMark({ className = "h-8 w-8" }: { className?: string }) {
 const NAV_LINKS = [
   { href: "/find/upgrade", matchPrefix: "/find", label: "Finder" },
   { href: "/rackets", matchPrefix: "/rackets", label: "Browse" },
+  { href: "/balls", matchPrefix: "/balls", label: "Balls" },
   { href: "/best", matchPrefix: "/best", label: "Guides" },
   { href: "/compare", matchPrefix: "/compare", label: "Compare" },
   { href: "/how-we-rank", matchPrefix: "/how-we-rank", label: "How we rank" },

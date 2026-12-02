@@ -1,6 +1,7 @@
 // Pure JSON-LD builders (schema.org). Only fields the catalogue actually knows are emitted:
 // unknown specs are omitted, never guessed. Imports are type-only and relative so vitest can load this file.
 import type { Racket } from "../../../engine/types";
+import type { Ball } from "../../../engine/balls";
 
 export type JsonLd = Record<string, unknown>;
 
@@ -107,4 +108,51 @@ export function buildItemListJsonLd(name: string, items: { name: string; path: s
 /** Safe to embed in <script type="application/ld+json">: escapes "<" so data can never close the tag. */
 export function serializeJsonLd(data: JsonLd | JsonLd[]): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+// ---- Padel balls ----
+
+/** Product JSON-LD for a ball: only stated fields; GBP offers only (in-stock ones when any are in stock). */
+export function buildBallProductJsonLd(b: Ball, abs: Abs, imageUrl?: string | null): JsonLd {
+  const s = b.specs;
+  const props: JsonLd[] = [];
+  if (s.type.value) props.push(prop("Type", s.type.value === "pressurised" ? "Pressurised" : "Pressureless"));
+  if (s.ballsPerCan.value != null) props.push(prop("Balls per can", s.ballsPerCan.value));
+  if (s.felt.value) props.push(prop("Felt", s.felt.value));
+  if (s.core.value) props.push(prop("Core", s.core.value));
+  if (s.approvals.value?.length) props.push(prop("Approvals", s.approvals.value.join(", ")));
+  if (s.altitude.value) props.push(prop("Altitude", s.altitude.value));
+  const gbp = b.prices.filter((p) => p.priceGbp != null);
+  const live = gbp.filter((p) => p.inStock);
+  const listed = live.length ? live : gbp;
+  const out: JsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: `${b.brand} ${b.model} padel balls`,
+    brand: { "@type": "Brand", name: b.brand },
+    category: "Padel balls",
+    description: `${b.brand} ${b.model} padel balls: stated specs, speed and durability evidence with sources, and dated UK prices per can and per ball.`,
+    url: abs(`/balls/${b.id}`),
+  };
+  if (imageUrl) out.image = abs(imageUrl);
+  if (props.length) out.additionalProperty = props;
+  if (listed.length) {
+    const prices = listed.map((p) => p.priceGbp!);
+    out.offers = {
+      "@type": "AggregateOffer",
+      priceCurrency: "GBP",
+      lowPrice: Number(Math.min(...prices).toFixed(2)),
+      highPrice: Number(Math.max(...prices).toFixed(2)),
+      offerCount: listed.length,
+      offers: listed.map((p) => ({
+        "@type": "Offer",
+        url: p.url,
+        priceCurrency: "GBP",
+        price: Number(p.priceGbp!.toFixed(2)),
+        availability: p.inStock ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+        seller: { "@type": "Organization", name: p.retailer },
+      })),
+    };
+  }
+  return out;
 }

@@ -1,0 +1,43 @@
+{
+ "_note": "Independent test evidence, entered by hand from the cited source. Numbers are copied exactly from the source table; nothing is estimated. 'matches' maps a tested ball to a RacketBrief ball id ONLY when the tested model name is the same model; near-names (e.g. Head Pro S vs Pro S+) are listed under 'unmatched' and not attached.",
+ "tests": [
+  {
+   "id": "testfakta-ibv-2023",
+   "publisher": "Testfakta (Sweden)",
+   "lab": "Instituto de Biomecánica de Valencia (IBV), FIP-accredited",
+   "title": "Lab test reveals the best padel balls",
+   "url": "https://www.testfakta.com/en/sports-leisure/article/lab-test-reveals-best-padel-balls?language_content_entity=en",
+   "tableUrl": "https://www.testfakta.se/sites/default/files/2023-08/Tabell_Padelbollar(230810_0).pdf",
+   "published": "2023-08-31",
+   "accessed": "2026-12-02",
+   "method": "Ten 'fast' balls, six per brand, measured new and again after 666 diagonal court strikes at 70 km/h (about one three-set match). Overall grade (1-10) weights change in weight/compression, bounce, court speed and friction 25% each, so it is a durability grade.",
+   "caveat": "Tested in 2023. Brands may have changed these balls since; the result applies to the version tested.",
+   "results": {
+    "Dunlop Pro":            {"overall": 9.2, "endurance": 8.9, "bounceCm": 149, "courtPaceRate": 44, "slowerAfterPct": -2,  "softerPct": 16, "courtSpeedNew": "medium"},
+    "Kuikma Speed":          {"overall": 8.4, "endurance": 8.6, "bounceCm": 149, "courtPaceRate": 46, "slowerAfterPct": -2,  "softerPct": 12, "courtSpeedNew": "fast"},
+    "Tretorn Series+ Tour":  {"overall": 8.4, "endurance": 8.7, "bounceCm": 153, "courtPaceRate": 42, "slowerAfterPct": -8,  "softerPct": 14, "courtSpeedNew": "slow"},
+    "Adidas Speed RX":       {"overall": 7.8, "endurance": 7.9, "bounceCm": 150, "courtPaceRate": 36, "slowerAfterPct": -6,  "softerPct": 19, "courtSpeedNew": "slow"},
+    "Head Pro S":            {"overall": 7.8, "endurance": 5.3, "bounceCm": 141, "courtPaceRate": 41, "slowerAfterPct": 0,   "softerPct": 27, "courtSpeedNew": "slow"},
+    "Wilson Performance Speed X3": {"overall": 7.2, "endurance": 8.3, "bounceCm": 153, "courtPaceRate": 45, "slowerAfterPct": -10, "softerPct": 18, "courtSpeedNew": "fast"},
+    "Nox Pro Titanium":      {"overall": 7.1, "endurance": 8.5, "bounceCm": 142, "courtPaceRate": 41, "slowerAfterPct": -14, "softerPct": 11, "courtSpeedNew": "slow"},
+    "Bullpadel FIP Next Pro":{"overall": 6.9, "endurance": 8.4, "bounceCm": 142, "courtPaceRate": 50, "slowerAfterPct": -9,  "softerPct": 16, "courtSpeedNew": "very fast"},
+    "RS Champions Choice":   {"overall": 6.5, "endurance": 7.7, "bounceCm": 142, "courtPaceRate": 45, "slowerAfterPct": -10, "softerPct": 15, "courtSpeedNew": "fast"},
+    "Babolat Padel Tour":    {"overall": 5.9, "endurance": 9.2, "bounceCm": 145, "courtPaceRate": 44, "slowerAfterPct": -16, "softerPct": 11, "courtSpeedNew": "medium"}
+   },
+   "matches": {
+    "Dunlop Pro": "dunlop-pro",
+    "Adidas Speed RX": "adidas-speed-rx",
+    "Nox Pro Titanium": "nox-pro-titanium",
+    "Bullpadel FIP Next Pro": "bullpadel-fip-next-pro",
+    "RS Champions Choice": "rs-champions-choice"
+   },
+   "unmatched": {
+    "Head Pro S": "Not attached: UK shops list the Head Pro S+ (a different model name).",
+    "Wilson Performance Speed X3": "Not attached: UK listings say 'X3', 'X3 Speed' or 'X3 Performance'; which one was tested is unclear.",
+    "Kuikma Speed": "Not in the catalogue (Kuikma is excluded).",
+    "Tretorn Series+ Tour": "Not sold by our UK sources.",
+    "Babolat Padel Tour": "Not sold by our UK sources (they list Babolat Court and Ace)."
+   }
+  }
+ ]
+}

@@ -59,6 +59,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/balls" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  Compare padel balls
+                </Link>
+              </li>
+              <li>
                 <Link href="/compare" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
                   Compare side by side
                 </Link>

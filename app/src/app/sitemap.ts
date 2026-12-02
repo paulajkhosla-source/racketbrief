@@ -1,10 +1,12 @@
 import type { MetadataRoute } from "next";
 import { getCatalogue } from "@/lib/catalogue";
+import { getBalls } from "@/lib/balls";
 import { getBrandPages, getComparePairs, getGuidePages } from "@/lib/seo";
 import { absUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const cat = getCatalogue();
+  const balls = getBalls();
   const lastModified = new Date(`${cat.generatedAt.slice(0, 10)}T00:00:00Z`);
   const entry = (path: string, priority: number, changeFrequency: "daily" | "weekly" | "monthly"): MetadataRoute.Sitemap[number] => ({
     url: absUrl(path),
@@ -20,6 +22,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getBrandPages().map((p) => entry(p.path, 0.7, "weekly")),
     entry("/rackets", 0.8, "weekly"),
     ...getComparePairs().map((p) => entry(`/compare/${p.slug}`, 0.5, "weekly")),
+    entry("/balls", 0.8, "weekly"),
+    ...balls.guides.map((g) => entry(g.path, 0.7, "weekly")),
+    ...balls.balls.map((b) => entry(`/balls/${b.id}`, 0.6, "weekly")),
     entry("/find/first", 0.7, "monthly"),
     entry("/find/upgrade", 0.7, "monthly"),
     entry("/find/like", 0.7, "monthly"),

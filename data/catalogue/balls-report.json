@@ -1,0 +1,98 @@
+{
+ "generatedAt": "2026-12-02",
+ "balls": 36,
+ "brands": 14,
+ "byBrand": {
+  "Dunlop": 5,
+  "Wilson": 5,
+  "HEAD": 4,
+  "Bullpadel": 3,
+  "NOX": 3,
+  "Adidas": 2,
+  "Babolat": 2,
+  "Oxdog": 2,
+  "Pallap": 2,
+  "RS": 2,
+  "Siux": 2,
+  "Tecnifibre": 2,
+  "Lok": 1,
+  "Stiga": 1
+ },
+ "sourceListings": 143,
+ "ukListings": 124,
+ "ukPriceOptions": 172,
+ "knownPct": {
+  "speedCategory": 66.7,
+  "type": 41.7,
+  "approvals": 33.3,
+  "durabilityEvidence": 94.4,
+  "independentTest": 13.9,
+  "felt": 41.7,
+  "core": 38.9,
+  "altitude": 16.7,
+  "ballsPerCan": 91.7,
+  "ukInStockPrice": 88.9,
+  "ukInStockPerBall": 83.3
+ },
+ "withUkInStockPrice": 32,
+ "droppedOptions": [
+  {
+   "source": "everythingpadel",
+   "title": "Nox Padel Balls Box (24X4)",
+   "reason": "model not named"
+  },
+  {
+   "source": "everythingpadel",
+   "title": "Nox Padel Balls Box (24X3)",
+   "reason": "model not named"
+  },
+  {
+   "source": "pdhsports",
+   "title": "Nox Pro Titanium Padel Balls - 3 Ball Can",
+   "option": "Default Title",
+   "reason": "title and URL disagree on pack size"
+  },
+  {
+   "source": "wilson",
+   "title": "Premier Padel Speed Ball",
+   "option": "Yellow / White",
+   "reason": "pack size not stated"
+  },
+  {
+   "source": "padelmarket",
+   "title": "Pack of 3 Cans with 3 Wilson Premier Speed Padel Balls",
+   "option": "Default Title",
+   "reason": "title and URL disagree on pack size"
+  },
+  {
+   "source": "wilson",
+   "title": "Premier Padel Ball",
+   "option": "Yellow / White",
+   "reason": "pack size not stated"
+  },
+  {
+   "source": "padelmarket",
+   "title": "Wilson Premier padel ball can 3-pack",
+   "option": "Default Title",
+   "reason": "title and URL disagree on pack size"
+  },
+  {
+   "source": "wilson",
+   "title": "X3 Padel Ball",
+   "option": "Yellow",
+   "reason": "pack size not stated"
+  },
+  {
+   "source": "padelmarket",
+   "title": "3-Can Pack Adidas Speed RX Balls",
+   "option": "Default Title",
+   "reason": "title and URL disagree on pack size"
+  },
+  {
+   "source": "padelmarket",
+   "title": "3-Can Pack Adidas World Cup Speed RX Balls",
+   "option": "Default Title",
+   "reason": "title and URL disagree on pack size"
+  }
+ ]
+}
