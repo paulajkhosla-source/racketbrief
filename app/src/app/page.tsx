@@ -10,6 +10,20 @@ import { RacketVisual } from "@/components/RacketVisual";
 import { CountUp } from "@/components/CountUp";
 import { CourtLinesHero } from "@/components/CourtLinesHero";
 import type { Shape } from "@engine/types";
+import type { Metadata } from "next";
+import { getBrandPages, getGuidePages } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE_NAME, absUrl, pageMetadata } from "@/lib/site";
+
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: "RacketBrief — Plain-English UK Padel Racket Finder",
+    description:
+      "Tell us the padel racket you love, or how you play, and we'll tell you in plain English what to buy in the UK today, why, and what you give up. Dated UK prices, open ranking rules.",
+    path: "/",
+  }),
+  title: { absolute: "RacketBrief — Plain-English UK Padel Racket Finder" },
+};
 
 function dayHash(seedStr: string): number {
   let h = 2166136261;
@@ -101,6 +115,8 @@ function pickDailyShowcase(items: SlimRacket[], dateSeed: string): SlimRacket[] 
 }
 
 export default function HomePage() {
+  const guides = getGuidePages().filter((g) => ["best-padel-rackets-for-beginners","best-padel-rackets-for-intermediate-players","best-padel-rackets-for-advanced-players","best-padel-rackets-under-100","best-padel-rackets-100-to-200","best-padel-rackets-over-200","best-padel-rackets-for-sore-arms","best-lightweight-padel-rackets","2026-padel-rackets-in-stock-uk","2027-padel-rackets-in-stock-uk"].includes(g.slug));
+  const brandPages = getBrandPages().sort((a, b) => b.total - a.total).slice(0, 6);
   const cat = getSlimCatalogue();
   const report = getCatalogueReport();
   const checkedDate = formatDateUk(report.lastRunDate);
@@ -337,6 +353,54 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Popular UK searches: internal links to the static buying guides */}
+      <section aria-labelledby="guides-heading" className="relative z-10 mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6">
+        <div className="space-y-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-faint)]">UK buying guides</p>
+          <h2 id="guides-heading" className="font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">
+            Popular UK racket searches, answered from the data.
+          </h2>
+          <ul className="flex flex-wrap gap-2">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link
+                  href={g.path}
+                  className="inline-block rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
+                >
+                  {g.h1.replace(/ \(UK\)$/, "")}
+                </Link>
+              </li>
+            ))}
+            {brandPages.map((b) => (
+              <li key={b.slug}>
+                <Link
+                  href={b.path}
+                  className="inline-block rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                >
+                  {b.navLabel}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link href="/best" className="inline-block px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] hover:underline">
+                All guides and comparisons
+              </Link>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: SITE_NAME,
+          url: absUrl("/"),
+          inLanguage: "en-GB",
+          description: "Independent plain-English UK padel racket finder with dated UK prices and open ranking rules.",
+        }}
+      />
     </div>
   );
 }

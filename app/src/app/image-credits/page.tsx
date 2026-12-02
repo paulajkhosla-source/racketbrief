@@ -1,17 +1,19 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { Camera, ShieldCheck } from "lucide-react";
 import { getCatalogue } from "@/lib/catalogue";
 import { getImageManifest } from "@/lib/images";
 import { formatDateUk } from "@/lib/format";
 import { ImageCreditsTable, type CreditTableRow } from "@/components/ImageCreditsTable";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Image Credits",
   description:
     "Full source attribution, ownership notice and removal commitment for every product photo shown on RacketBrief.",
-};
+  path: "/image-credits",
+});
 
 export default function ImageCreditsPage() {
   const catalogue = getCatalogue();

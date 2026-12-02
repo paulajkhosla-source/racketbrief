@@ -1,15 +1,17 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { Compass, Database, MessageSquareWarning, Shield } from "lucide-react";
 import { getCatalogueReport } from "@/lib/catalogue";
 import { formatDateUk } from "@/lib/format";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About RacketBrief",
   description:
     "An independent UK padel racket finder built on dated public specs, transparent rules and plain British English.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   const report = getCatalogueReport();

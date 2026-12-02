@@ -26,6 +26,16 @@ Later, on Neon (after Paul OKs a project): `psql "$DATABASE_URL" -f db/migration
 
 Sources excluded because their terms prohibit crawling/scraping: Express Padel, PadelHQ, StarVie (see `pipeline/sources.json`). Use them only with permission or an affiliate product feed.
 
+## Search (SEO)
+
+Static, data-driven pages, rebuilt on every deploy from `data/catalogue/rackets.json`:
+
+- `/best` hub, `/best/[slug]` guides (level, budget, shape, feel, 2026/2027 models) and `/brands/[slug]`: built by `app/src/lib/landing.ts`. A page with fewer than 8 eligible UK in-stock rackets is skipped, so none are thin.
+- `/compare/[pair]`: up to 50 curated head-to-heads (different brand, same shape and model year, prices within 25%).
+- `sitemap.xml` and `robots.txt` (Next metadata routes), canonical URLs, Open Graph, Product / ItemList / BreadcrumbList JSON-LD (only known fields; GBP offers).
+- Site origin is `https://racketbrief.vercel.app`; override with `NEXT_PUBLIC_SITE_URL` once a custom domain exists.
+- Search Console / Bing verification: set `GOOGLE_SITE_VERIFICATION` (and optionally `BING_SITE_VERIFICATION`) in Vercel and redeploy. The values render as meta tags.
+
 ## Hosting note
 The site is live at https://racketbrief.vercel.app on the Vercel Hobby plan, and auto-deploys from `main`. Static data app: no database is needed at runtime. The app reads `data/catalogue/*.json` and `data/images/*.json`. The Vercel root directory is `app/`, with "include source files outside the root directory" enabled.
 Photo takedown/swap: edit `data/images/takedown.json` / `overrides.json` and redeploy.

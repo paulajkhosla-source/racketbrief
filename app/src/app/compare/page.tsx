@@ -1,15 +1,17 @@
 import React from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { feel, feelWord, type FeelWord } from "@engine/feel";
 import { getCatalogue, getSlimCatalogue } from "@/lib/catalogue";
 import { getImageManifest } from "@/lib/images";
 import { CompareView, type CompareRacketBundle } from "@/components/CompareView";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Compare Padel Rackets",
   description:
     "Compare up to 4 UK padel rackets side by side with full spec provenance, conflicts, feel scores and dated prices.",
-};
+  path: "/compare",
+});
 
 const FEEL_WORD_KEYS: FeelWord[] = ["connection", "bite", "plush", "easy_power"];
 

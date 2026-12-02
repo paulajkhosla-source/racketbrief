@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { CompareProvider } from "@/components/CompareProvider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const displayFont = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -28,13 +29,38 @@ const monoFont = JetBrains_Mono({
   display: "swap",
 });
 
+const DESCRIPTION =
+  "Tell us the padel racket you love, or how you play, and we'll tell you in plain English what to buy in the UK today, why, and what you give up.";
+
+// Search Console / Bing Webmaster HTML-tag verification: set these env vars in Vercel, no code change needed.
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+const bingVerification = process.env.BING_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "RacketBrief — Plain-English UK Padel Racket Finder",
     template: "%s · RacketBrief",
   },
-  description:
-    "Tell us the padel racket you love, or how you play, and we'll tell you in plain English what to buy in the UK today, why, and what you give up.",
+  description: DESCRIPTION,
+  applicationName: SITE_NAME,
+  openGraph: {
+    title: "RacketBrief — Plain-English UK Padel Racket Finder",
+    description: DESCRIPTION,
+    siteName: SITE_NAME,
+    locale: "en_GB",
+    type: "website",
+    images: [OG_IMAGE],
+  },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
+  ...(googleVerification || bingVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+        },
+      }
+    : {}),
 };
 
 export const viewport: Viewport = {

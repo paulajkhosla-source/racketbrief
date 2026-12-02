@@ -1,13 +1,15 @@
 import React, { Suspense } from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { getSlimCatalogue } from "@/lib/catalogue";
 import { CatalogueBrowser } from "@/components/CatalogueBrowser";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Browse All UK Padel Rackets",
   description:
     "Search, filter and sort UK padel rackets by shape, balance, weight, face, core, touch and dated UK price.",
-};
+  path: "/rackets",
+});
 
 export default function RacketsPage() {
   const slim = getSlimCatalogue();

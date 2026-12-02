@@ -63,6 +63,31 @@ export function SiteFooter() {
                   Compare side by side
                 </Link>
               </li>
+              <li>
+                <Link href="/best" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  UK buying guides
+                </Link>
+              </li>
+              <li>
+                <Link href="/best/best-padel-rackets-for-beginners" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  Best for beginners
+                </Link>
+              </li>
+              <li>
+                <Link href="/best/best-padel-rackets-under-100" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  Rackets under £100
+                </Link>
+              </li>
+              <li>
+                <Link href="/brands" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  Rackets by brand
+                </Link>
+              </li>
+              <li>
+                <Link href="/best#comparisons" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  Popular comparisons
+                </Link>
+              </li>
             </ul>
           </div>
 

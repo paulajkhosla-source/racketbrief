@@ -1,16 +1,18 @@
 import React from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { decodeProfile, rankAll, recommend } from "@engine/engine";
 import { getCatalogue } from "@/lib/catalogue";
 import { getPhotoForRacket } from "@/lib/images";
 import type { RacketPhotoData } from "@/lib/photo";
 import { ResultsView } from "@/components/ResultsView";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Your Racket Recommendations",
   description:
     "Plain-English UK padel racket picks ranked transparently from published specs and dated retailer prices.",
-};
+  path: "/results", noindex: true,
+});
 
 export default async function ResultsPage({
   searchParams,

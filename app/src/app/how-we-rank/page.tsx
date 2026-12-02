@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { AlertCircle, BookOpen, Cpu, Scale, ShieldCheck, Sliders } from "lucide-react";
 import { FEEL_MODEL_VERSION, FEEL_WORDS, RULES, type FeelWord } from "@engine/feel";
 import { ENGINE_VERSION, WEIGHTS } from "@engine/engine";
@@ -12,11 +13,12 @@ import {
   SURFACE_LABEL,
 } from "@/lib/format";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "How We Rank & Feel Model",
   description:
     "Every rule, weight and feel-word definition behind RacketBrief's deterministic UK padel recommendations.",
-};
+  path: "/how-we-rank",
+});
 
 function fmtSigned(n: number, baseOnly = false): string {
   if (baseOnly) return String(n);

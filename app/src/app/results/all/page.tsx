@@ -1,5 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import {
   AXES,
   bestPrice,
@@ -16,11 +17,12 @@ import { getImageManifest } from "@/lib/images";
 import { getRacketConflictEntries } from "@/lib/format";
 import { RankedListView, type RankedRow } from "@/components/RankedListView";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Full Ranked List",
   description:
     "Complete deterministic ranking of every eligible UK padel racket matching your brief.",
-};
+  path: "/results/all", noindex: true,
+});
 
 const CHANGE_LABEL: Record<NonNullable<Profile["change"]>[number], string> = {
   more_power: "More power",

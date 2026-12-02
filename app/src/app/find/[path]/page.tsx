@@ -1,6 +1,7 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { decodeProfile, type Path } from "@engine/engine";
 import { getSlimCatalogue } from "@/lib/catalogue";
 import { QuizFlow } from "@/components/QuizFlow";
@@ -33,7 +34,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { path } = await params;
   if (!VALID_PATHS.includes(path as Path)) return {};
-  return PATH_META[path as Path];
+  return pageMetadata({ ...PATH_META[path as Path], path: `/find/${path}` });
 }
 
 export default async function FindPathPage({

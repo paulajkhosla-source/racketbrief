@@ -1,15 +1,17 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import { CalendarClock, Cookie, Link2Off, Lock, ShieldCheck, Tag } from "lucide-react";
 import { getCatalogueReport } from "@/lib/catalogue";
 import { formatDateUk } from "@/lib/format";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Disclosure & Privacy",
   description:
     "Commercial disclosure, ASA/CAP commitment and zero-tracking privacy policy for RacketBrief.",
-};
+  path: "/disclosure",
+});
 
 export default function DisclosurePage() {
   const report = getCatalogueReport();

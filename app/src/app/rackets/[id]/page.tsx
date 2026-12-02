@@ -2,6 +2,10 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { absUrl, pageMetadata } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
+import { buildBreadcrumbJsonLd, buildProductJsonLd, racketName } from "@/lib/jsonld";
+import { brandPageFor, comparePairsFor } from "@/lib/seo";
 import {
   ArrowLeft,
   ExternalLink,
@@ -68,10 +72,13 @@ export async function generateMetadata({
   const { id } = await params;
   const racket = getRacketById(id);
   if (!racket) return { title: "Racket not found" };
-  return {
-    title: `${racket.brand} ${racket.model}${racket.year ? ` (${racket.year})` : ""}`,
-    description: `Full specs with provenance, feel breakdown and UK prices for the ${racket.brand} ${racket.model}.`,
-  };
+  const bp = bestPrice(racket);
+  const price = bp?.priceGbp != null ? ` Best UK in-stock price ${formatPriceGbp(bp.priceGbp)}.` : "";
+  return pageMetadata({
+    title: `${racket.brand} ${racket.model}${racket.year ? ` (${racket.year})` : ""}: Specs and UK Price`,
+    description: `Full specs with provenance, feel breakdown and dated UK prices for the ${racketName(racket)} padel racket.${price} Unknown specs are marked, never guessed.`,
+    path: `/rackets/${racket.id}`,
+  });
 }
 
 export default async function RacketDetailPage({
@@ -110,9 +117,23 @@ export default async function RacketDetailPage({
   }
 
   const s = racket.specs;
+  const brandPage = brandPageFor(racket.brand);
+  const headToHeads = comparePairsFor(racket.id);
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Rackets", path: "/rackets" },
+    ...(brandPage ? [{ name: `${racket.brand} rackets`, path: brandPage.path }] : []),
+    { name: racketName(racket), path: `/rackets/${racket.id}` },
+  ];
 
   return (
     <div className="court-mesh min-h-[calc(100dvh-4rem)] overflow-x-clip">
+      <JsonLd
+        data={[
+          buildProductJsonLd(racket, absUrl, photo?.src800 ?? null),
+          buildBreadcrumbJsonLd(breadcrumbs, absUrl),
+        ]}
+      />
       <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 space-y-10">
         {/* Breadcrumb */}
         <div className="no-print flex flex-wrap items-center justify-between gap-3">
@@ -684,6 +705,44 @@ export default async function RacketDetailPage({
             </div>
           )}
         </section>
+
+        {(brandPage || headToHeads.length > 0) && (
+          <section aria-labelledby="related-guides-heading" className="space-y-3">
+            <h2 id="related-guides-heading" className="font-display text-lg font-bold text-[var(--ink)]">
+              Related UK guides
+            </h2>
+            <ul className="flex flex-wrap gap-2">
+              {brandPage && (
+                <li>
+                  <Link
+                    href={brandPage.path}
+                    className="inline-block rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
+                  >
+                    All {racket.brand} rackets in the UK
+                  </Link>
+                </li>
+              )}
+              {headToHeads.map((h) => {
+                const other = h.a.id === racket.id ? h.b : h.a;
+                return (
+                  <li key={h.slug}>
+                    <Link
+                      href={`/compare/${h.slug}`}
+                      className="inline-block rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    >
+                      vs {other.brand} {other.model}
+                    </Link>
+                  </li>
+                );
+              })}
+              <li>
+                <Link href="/best" className="inline-block px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] hover:underline">
+                  All buying guides
+                </Link>
+              </li>
+            </ul>
+          </section>
+        )}
       </div>
     </div>
   );
