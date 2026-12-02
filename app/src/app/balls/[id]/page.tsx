@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, ExternalLink, FlaskConical } from "lucide-react";
 import type { Sourced } from "@engine/types";
 import type { Ball, BallScore } from "@engine/balls";
-import { bestPerBall, bestPerCan, ballName, longevityScore, speedScore, TIER_LABEL } from "@engine/balls";
+import { bestPerBall, bestPerCan, ballName, isTemplateShopSpeed, longevityScore, speedScore, TIER_LABEL } from "@engine/balls";
 import { absUrl, pageMetadata } from "@/lib/site";
 import { getBalls, getBallById, getBallPhotos } from "@/lib/balls";
 import { formatPerBall, packLabel, SCORE_CONFIDENCE_LABEL } from "@/lib/ballView";
@@ -144,6 +144,9 @@ export default async function BallPage({ params }: { params: Promise<{ id: strin
                       <td className={`px-4 py-2.5 ${s.value == null ? "text-[var(--ink-faint)]" : "font-medium text-[var(--ink)]"}`}>
                         {show(k, s.value)}
                         {s.raw && s.value != null && <div className="mt-0.5 text-[11px] italic text-[var(--ink-faint)]">&ldquo;{s.raw.slice(0, 140)}&rdquo;</div>}
+                        {k === "speedCategory" && isTemplateShopSpeed(s) && (
+                          <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">Shop label, low confidence — not used for the speed score.</div>
+                        )}
                         {s.conflict?.length ? <div className="mt-0.5 text-[11px] text-[var(--amber)]">Other sources say: {s.conflict.map((c) => `${show(k, c.value)} (${c.source})`).join("; ")}</div> : null}
                       </td>
                       <td className="px-4 py-2.5 text-[11px] text-[var(--ink-muted)]">
@@ -179,7 +182,10 @@ export default async function BallPage({ params }: { params: Promise<{ id: strin
                   <li>Softer after 666 hits: <strong className="text-[var(--ink)]">{l.softerPct}%</strong></li>
                   <li>Court speed after 666 hits: <strong className="text-[var(--ink)]">{l.slowerAfterPct}%</strong></li>
                 </ul>
-                {l.caveat && <p className="text-xs">{l.caveat}</p>}
+                <p className="text-xs" data-testid="lab-caveat">
+                  Test published {formatDateUk(l.published)}. Newer versions of the same ball may differ; the result applies to the version tested.
+                </p>
+                {l.caveat && !/newer versions may differ/i.test(l.caveat) && <p className="text-xs">{l.caveat}</p>}
               </div>
             ))}
           </section>

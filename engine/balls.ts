@@ -94,19 +94,27 @@ export function ratingTier(n: number): SpeedTier {
   return n >= 8 ? "fast" : n >= 5 ? "medium" : "slow";
 }
 
-/** What the brand or shop says about speed, before any lab data. */
+/** Templated shop labels such as Everything Padel's "Fast/Medium/Slow Padel Ball". Shown on the page, never scored. */
+export const TEMPLATE_SHOP_SPEED = /^(fast|medium[- ]speed|slow)\s+padel ball\b/i;
+
+export function isTemplateShopSpeed(s: { value: unknown; raw?: string | null; confidence?: string | null }): boolean {
+  if (!s.value || s.confidence === "published") return false;
+  return TEMPLATE_SHOP_SPEED.test((s.raw ?? "").trim());
+}
+
+/** What the brand or a shop (non-template wording only) says about speed, before any lab data. */
 export function statedSpeed(b: Ball): { tier: SpeedTier; basis: string; confidence: ScoreConfidence; url: string | null } | null {
   const r = b.specs.speedRating;
   if (r.value != null) return { tier: ratingTier(r.value), basis: `${b.brand} rates speed ${r.value}/10 on its own product page`, confidence: "brand", url: r.url };
   const c = b.specs.speedCategory;
-  if (c.value) {
+  if (c.value && !isTemplateShopSpeed(c)) {
     const who = c.confidence === "published" ? `${b.brand}'s own page` : `UK shop listing (${c.source})`;
     return { tier: c.value, basis: `${who} says: "${(c.raw ?? "").slice(0, 90)}"`, confidence: c.confidence === "published" ? "brand" : "retailer", url: c.url };
   }
   return null;
 }
 
-/** Speed tier. Independent lab measurement first, then the brand's own rating or words, then a shop's words. */
+/** Speed tier. Independent lab first, then the brand's own rating or words, then a shop's own (non-template) wording. */
 export function speedScore(b: Ball): BallScore {
   const lab = b.lab[0];
   const stated = statedSpeed(b);
@@ -123,7 +131,17 @@ export function speedScore(b: Ball): BallScore {
     };
   }
   if (stated) return { value: TIER_VALUE[stated.tier], label: TIER_LABEL[stated.tier], basis: stated.basis, confidence: stated.confidence, url: stated.url };
-  return { value: null, label: NOT_ENOUGH, basis: "No brand, shop or lab states this ball's speed.", confidence: null, url: null };
+  const c = b.specs.speedCategory;
+  if (isTemplateShopSpeed(c)) {
+    return {
+      value: null,
+      label: NOT_ENOUGH,
+      basis: `A UK shop (${c.source}) lists this as "${(c.raw ?? "").slice(0, 90)}", but that is a low-confidence template label and is not used for the score.`,
+      confidence: null,
+      url: null,
+    };
+  }
+  return { value: null, label: NOT_ENOUGH, basis: "No lab measurement, brand rating or usable wording states this ball's speed.", confidence: null, url: null };
 }
 
 /** Longevity grade 0-10. Independent lab grade first, else the brand's own durability rating. Marketing claims alone do not score. */
@@ -213,9 +231,9 @@ export function buildBallGuides(balls: Ball[]): BallGuide[] {
     {
       slug: "fast-padel-balls", path: "/balls/best/fast-padel-balls", title: "Fast Padel Balls in UK Stock",
       h1: "Fast padel balls (UK)",
-      description: `${fast.length} padel balls rated fast by a lab, the brand or a UK shop, with the basis for each and the lowest UK price per ball.`,
-      intro: `${fast.length} balls in UK stock are rated fast. Lab-measured balls come first, then the brand's own rating, then shop wording.`,
-      basis: "Speed comes only from stated data: an independent lab measurement, the brand's own rating or words, or a UK shop's words. Each row shows which.",
+      description: `${fast.length} padel balls rated fast by a lab or the brand, with the basis for each and the lowest UK price per ball.`,
+      intro: `${fast.length} balls in UK stock are rated fast. Lab-measured balls come first, then the brand's own rating or words. Template shop labels such as "Fast Padel Ball" are shown on each ball's page but are not scored.`,
+      basis: "Speed comes only from stated data: an independent lab measurement, the brand's own rating or words, or a shop's own (non-template) wording. Template shop labels are shown but not scored. Each row shows which.",
       ranked: fast, alsoListed: [],
     },
     {

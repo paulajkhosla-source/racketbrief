@@ -144,7 +144,9 @@ export default function DisclosurePage() {
               Testfakta, &ldquo;Lab test reveals the best padel balls&rdquo; (Aug 2023)
             </a>
             , tested by the FIP-accredited IBV laboratory in Valencia. We attach a result only where the tested model name matches the ball sold
-            today, and we show the test date because brands update balls. Marketing claims such as &ldquo;long-lasting&rdquo; are quoted but never scored.
+            today, and we show the test date on each ball&apos;s page. Newer versions of the same ball may differ; the result applies to the version tested.
+            Template shop speed labels (for example Everything Padel&apos;s Fast / Medium / Slow) are shown as a low-confidence shop label but are not used
+            for the speed score. Marketing claims such as &ldquo;long-lasting&rdquo; are quoted but never scored.
           </p>
         </section>
 

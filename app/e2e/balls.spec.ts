@@ -69,6 +69,8 @@ test.describe("Padel balls", () => {
     await expect(speed).toContainText(/court pace rate 50/i);
     await expect(page.getByTestId("longevity-score")).toContainText("6.9/10");
     await expect(page.getByTestId("lab-result")).toContainText("Testfakta");
+    await expect(page.getByTestId("lab-caveat")).toContainText("31 Aug 2023");
+    await expect(page.getByTestId("lab-caveat")).toContainText("Newer versions of the same ball may differ");
     const specs = page.getByTestId("ball-specs");
     await expect(specs.getByRole("row", { name: /Approvals/ })).toContainText("FIP");
     await expect(specs.getByRole("row", { name: /^Rebound/ })).toContainText("Not published");
@@ -83,6 +85,13 @@ test.describe("Padel balls", () => {
 
     await page.goto("/balls/lok-fresh");
     await expect(page.getByTestId("longevity-score")).toContainText("Not enough data");
+
+    await page.goto("/balls/babolat-ace");
+    await expect(page.getByTestId("speed-score")).toContainText("Not enough data");
+    await expect(page.getByTestId("speed-score")).toContainText(/template label/);
+    const stated = page.getByTestId("ball-specs").getByRole("row", { name: /Speed \(stated\)/ });
+    await expect(stated).toContainText("Medium");
+    await expect(stated).toContainText("not used for the speed score");
   });
 
   test("compare: tick two balls on the list, then see them side by side", async ({ page }) => {

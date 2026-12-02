@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
 import type { Ball, BallPrice } from "../engine/balls";
-import { bestPerBall, bestPerCan, buildBallGuides, longevityScore, NOT_ENOUGH, ratingTier, sortBalls, speedScore } from "../engine/balls";
+import { bestPerBall, bestPerCan, buildBallGuides, isTemplateShopSpeed, longevityScore, NOT_ENOUGH, ratingTier, sortBalls, speedScore } from "../engine/balls";
 import { buildBallProductJsonLd } from "../app/src/lib/jsonld";
 import { toBallRow } from "../app/src/lib/ballView";
 
@@ -118,13 +118,25 @@ describe("ball scoring", () => {
     expect(s.note).toMatch(/lab measured slow/);
     expect(longevityScore(b)).toMatchObject({ value: 7.8, confidence: "independent", label: "7.8/10" });
   });
-  it("uses the brand's own 1-10 rating next, then brand words, then shop words", () => {
+  it("uses the brand's own 1-10 rating next, then brand words, then a shop's own (non-template) wording", () => {
     expect(ratingTier(9)).toBe("fast");
     expect(ratingTier(6)).toBe("medium");
     expect(ratingTier(3)).toBe("slow");
     expect(speedScore(fixture({ specs: { speedRating: src(9), speedCategory: src("slow", "retailer") } }))).toMatchObject({ value: 3, confidence: "brand" });
-    expect(speedScore(fixture({ specs: { speedCategory: src("medium", "retailer", "Medium-Speed Padel Ball") } }))).toMatchObject({ value: 2, confidence: "retailer" });
+    expect(speedScore(fixture({ specs: { speedCategory: src("medium", "retailer", "Fast but not too fast, and offering excellent control") } }))).toMatchObject({ value: 2, confidence: "retailer" });
     expect(longevityScore(fixture({ specs: { durabilityRating: src(8) } }))).toMatchObject({ value: 8, confidence: "brand" });
+  });
+  it("does not score template shop speed labels, and still lists them as a low-confidence shop label", () => {
+    for (const raw of ["Fast Padel Ball", "Medium-Speed Padel Ball", "Slow Padel Ball"]) {
+      expect(isTemplateShopSpeed(src("fast", "retailer", raw))).toBe(true);
+      const s = speedScore(fixture({ specs: { speedCategory: src("fast", "retailer", raw) } }));
+      expect(s).toMatchObject({ value: null, label: NOT_ENOUGH, confidence: null });
+      expect(s.basis).toMatch(/template label/);
+    }
+    expect(isTemplateShopSpeed(src("fast", "published", "Fast Padel Ball"))).toBe(false);
+    const onlyTemplate = balls.filter((b) => isTemplateShopSpeed(b.specs.speedCategory) && b.specs.speedRating.value == null && !b.lab.length);
+    expect(onlyTemplate.length).toBeGreaterThan(5);
+    for (const b of onlyTemplate) expect(speedScore(b).value).toBeNull();
   });
   it("finds the lowest in-stock UK price per ball and per can, skipping unknown packs and out-of-stock", () => {
     const b = fixture({
