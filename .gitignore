@@ -1,0 +1,10 @@
+node_modules
+.next
+data/cache/
+data/racketbrief.sqlite
+data/*.log
+screenshots-review/
+app/test-results/
+app/playwright-report/
+__pycache__/
+*.tsbuildinfo

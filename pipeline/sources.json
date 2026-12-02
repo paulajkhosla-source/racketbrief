@@ -1,0 +1,127 @@
+[
+ {
+  "id": "pdhsports",
+  "name": "PDHSports",
+  "base": "https://pdhsports.com",
+  "path": "/products.json",
+  "kind": "retailer",
+  "country": "GB",
+  "currency": "GBP",
+  "ships_from": "UK",
+  "terms_ok": true,
+  "terms_note": "Terms of service checked 2 Dec 2026: no anti-crawling clause found; robots.txt allows /products.json."
+ },
+ {
+  "id": "everythingpadel",
+  "name": "Everything Padel",
+  "base": "https://everythingpadel.co.uk",
+  "path": "/products.json",
+  "kind": "retailer",
+  "country": "GB",
+  "currency": "GBP",
+  "ships_from": "UK",
+  "terms_ok": true,
+  "terms_note": "Terms of service checked 2 Dec 2026: no anti-crawling clause found; robots.txt allows /products.json."
+ },
+ {
+  "id": "expresspadel",
+  "name": "Express Padel",
+  "base": "https://www.expresspadel.co.uk",
+  "path": "/products.json",
+  "kind": "retailer",
+  "country": "GB",
+  "currency": "GBP",
+  "ships_from": "UK",
+  "terms_ok": false,
+  "terms_note": "Terms of service prohibit spidering/crawling/scraping (checked 2 Dec 2026). Excluded; needs written permission or an affiliate/product feed."
+ },
+ {
+  "id": "padelmarket",
+  "name": "Padel Market",
+  "base": "https://padelmarket.com",
+  "path": "/en-gb/products.json",
+  "kind": "retailer",
+  "country": "GB",
+  "currency": "GBP",
+  "ships_from": "ES",
+  "terms_ok": true,
+  "terms_note": "Terms of service checked 2 Dec 2026: no anti-crawling clause found; robots.txt allows /products.json."
+ },
+ {
+  "id": "nox",
+  "name": "NOX (brand)",
+  "base": "https://noxsport.com",
+  "path": "/en/products.json",
+  "kind": "brand",
+  "currency": "EUR",
+  "terms_ok": true,
+  "terms_note": "Terms of service checked 2 Dec 2026: no anti-crawling clause found; robots.txt allows /products.json."
+ },
+ {
+  "id": "siux",
+  "name": "Siux (brand)",
+  "base": "https://www.siuxpadel.com",
+  "path": "/en/products.json",
+  "kind": "brand",
+  "currency": "EUR",
+  "terms_ok": true,
+  "terms_note": "Terms of service checked 2 Dec 2026: no anti-crawling clause found; robots.txt allows /products.json."
+ },
+ {
+  "id": "starvie",
+  "name": "StarVie (brand)",
+  "base": "https://www.starvie.com",
+  "path": "/products.json",
+  "kind": "brand",
+  "currency": "EUR",
+  "terms_ok": false,
+  "terms_note": "Terms of service prohibit spidering/crawling/scraping (checked 2 Dec 2026). Excluded; needs written permission or an affiliate/product feed."
+ },
+ {
+  "id": "padelhq",
+  "name": "PadelHQ",
+  "base": "https://www.padelhq.co.uk",
+  "path": "/products.json",
+  "kind": "retailer",
+  "country": "GB",
+  "currency": "GBP",
+  "ships_from": "UK",
+  "terms_ok": false,
+  "terms_note": "Terms of service prohibit spidering/crawling/scraping (checked 2 Dec 2026). Excluded; needs written permission or an affiliate/product feed."
+ },
+ {
+  "id": "cortapadel",
+  "name": "Corta Padel",
+  "base": "https://cortapadel.com",
+  "path": "/products.json",
+  "kind": "retailer",
+  "country": "GB",
+  "currency": "GBP",
+  "ships_from": "UK",
+  "terms_ok": true,
+  "terms_note": "Terms of service checked 2 Dec 2026: no anti-crawling clause found; robots.txt allows /products.json."
+ },
+ {
+  "id": "wilson",
+  "name": "Wilson (brand, UK store)",
+  "base": "https://www.wilson.com",
+  "path": "/en-gb/collections/padel/products.json",
+  "kind": "brand",
+  "country": "GB",
+  "currency": "GBP",
+  "ships_from": "UK",
+  "terms_ok": true,
+  "terms_note": "Terms checked 2 Dec 2026: no anti-crawling clause; robots allows collections JSON. Content (incl. images) may not be reproduced without written permission: specs used as facts with a link; images local preview only."
+ },
+ {
+  "id": "bullpadel",
+  "name": "Bullpadel (brand)",
+  "base": "https://www.bullpadel.com",
+  "path": "/1_gb_0_sitemap.xml",
+  "fetcher": "brandpages",
+  "kind": "brand",
+  "currency": "EUR",
+  "terms_ok": true,
+  "terms_note": "robots.txt allows our agent (Content-Signal: search=yes, ai-train=no, use=reference); terms forbid reproducing site content without authorisation, so only factual specs are recorded with a link; images local preview only. Checked 2 Dec 2026."
+ }
+]

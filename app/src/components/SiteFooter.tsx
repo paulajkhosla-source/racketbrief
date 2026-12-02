@@ -1,0 +1,103 @@
+import React from "react";
+import Link from "next/link";
+import { BrandMark } from "./SiteHeader";
+import { getCatalogueReport } from "@/lib/catalogue";
+import { formatDateUk } from "@/lib/format";
+
+export function SiteFooter() {
+  const report = getCatalogueReport();
+  const checkedDate = formatDateUk(report.lastRunDate);
+
+  return (
+    <footer className="no-print mt-20 border-t border-[var(--border)] bg-[var(--bg-elevated)]">
+      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="grid gap-10 md:grid-cols-12">
+          <div className="md:col-span-6 space-y-3.5">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <BrandMark className="h-8 w-8" />
+              <span className="font-display text-lg font-bold text-[var(--ink)]">RacketBrief</span>
+            </Link>
+            <p className="max-w-md text-sm leading-relaxed text-[var(--ink-muted)]">
+              Prices are a dated snapshot from public retailer pages. Specs come from brand and
+              retailer pages; unknowns are marked, never guessed.
+            </p>
+            <p className="font-mono-num text-xs text-[var(--ink-muted)]">
+              Last pipeline run: <strong className="text-[var(--ink)]">{checkedDate}</strong> ·{" "}
+              {report.rackets} rackets · {report.brands} brands · {report.sourcesCount} public{" "}
+              {report.sourcesCount === 1 ? "source" : "sources"} ({report.sourceListings} listings).
+            </p>
+            <p className="text-xs leading-relaxed text-[var(--ink-faint)]">
+              Some UK shops are not included because their terms don&apos;t allow automated
+              collection. Independent UK padel guide: rules choose, nothing is paid placement, no
+              cookies or tracking.
+            </p>
+          </div>
+
+          <div className="md:col-span-3 space-y-3">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-faint)]">
+              Find &amp; browse
+            </h2>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link href="/find/first" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  Buying my first racket
+                </Link>
+              </li>
+              <li>
+                <Link href="/find/upgrade" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  Ready to upgrade
+                </Link>
+              </li>
+              <li>
+                <Link href="/find/like" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  Like my racket
+                </Link>
+              </li>
+              <li>
+                <Link href="/rackets" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  Browse all rackets
+                </Link>
+              </li>
+              <li>
+                <Link href="/compare" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  Compare side by side
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="md:col-span-3 space-y-3">
+            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-faint)]">
+              Transparency
+            </h2>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link href="/how-we-rank" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  How we rank &amp; feel model
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  About RacketBrief
+                </Link>
+              </li>
+              <li>
+                <Link href="/disclosure" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  Disclosure &amp; privacy
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/image-credits"
+                  className="text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                >
+                  Image credits
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

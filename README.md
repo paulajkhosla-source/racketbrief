@@ -1,0 +1,31 @@
+# RacketBrief (local build, not deployed)
+
+UK padel racket finder. Everything here runs on the box; nothing is pushed, deployed or registered.
+
+| Part | Path | Built by |
+|---|---|---|
+| Polite fetcher (robots.txt, terms-checked sources, 3 s/request, cached, resumable) | `pipeline/fetch.py`, `pipeline/sources.json` | Builder |
+| Product-page enrichment (spec "Label: value" lines only) | `pipeline/enrich.py` | Builder |
+| Normaliser/merger (source + URL + date + confidence + conflicts on every field) | `pipeline/extract.py` → `data/catalogue/rackets.json`, `report.json` | Builder |
+| Neon-ready SQL | `db/migrations/001_init.sql`, `db/seed.sql` (generated), `db/build_seed.py`, `db/verify_pg.mjs` | Builder |
+| Feel model + engine (deterministic, no LLM) | `engine/*.ts` | Builder |
+| Tests: Callan AT10 regression + engine invariants | `tests/*.test.ts` (`pnpm test`) | Builder |
+| Next.js app (UI, pages, e2e) | `app/` | Neon (Gemini via T3), reviewed by Builder |
+
+## Refresh / resume the data
+```
+python3 pipeline/fetch.py            # skips cached pages; --refresh to refetch; --only <source>
+python3 pipeline/extract.py          # first pass
+python3 pipeline/enrich.py           # fetches product pages only for rackets still missing weight/balance; resumable
+python3 pipeline/extract.py          # re-merge with page specs
+python3 db/build_seed.py             # seed.sql + data/racketbrief.sqlite
+node db/verify_pg.mjs                # loads schema + seed into in-memory Postgres
+pnpm test
+```
+Later, on Neon (after Paul OKs a project): `psql "$DATABASE_URL" -f db/migrations/001_init.sql -f db/seed.sql`.
+
+Sources excluded because their terms prohibit crawling/scraping: Express Padel, PadelHQ, StarVie (see `pipeline/sources.json`). Use them only with permission or an affiliate product feed.
+
+## Hosting note
+Static data app: no database is needed at runtime. The app reads `data/catalogue/*.json` and `data/images/*.json`. Deploy with the Vercel root directory set to `app/` and "include source files outside the root directory" enabled.
+Photo takedown/swap: edit `data/images/takedown.json` / `overrides.json` and redeploy.

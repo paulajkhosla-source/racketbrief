@@ -1,0 +1,345 @@
+{
+ "generatedAt": "2026-12-02",
+ "sample": true,
+ "rackets": [
+  {
+   "id": "nox-at10-genius-18k-alum-2026",
+   "brand": "NOX",
+   "model": "AT10 Genius 18K Alum",
+   "year": 2026,
+   "audience": "unisex",
+   "titleSeen": [
+    "NOX AT10 Genius 18K Alum 2026"
+   ],
+   "imageUrl": null,
+   "specs": {
+    "shape": {
+     "value": "teardrop",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "balance": {
+     "value": "medium",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "weightMin": {
+     "value": 360,
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "weightMax": {
+     "value": 375,
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "face": {
+     "value": "aluminised_carbon",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "carbonK": {
+     "value": 18,
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "core": {
+     "value": "eva_multi",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "surface": {
+     "value": "rough_sand",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "level": {
+     "value": "pro",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "thicknessMm": {
+     "value": 38,
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "statedFeel": {
+     "value": null,
+     "source": null,
+     "url": null,
+     "checked": null,
+     "confidence": null
+    },
+    "adjustableWeight": {
+     "value": null,
+     "source": null,
+     "url": null,
+     "checked": null,
+     "confidence": null
+    }
+   },
+   "prices": [
+    {
+     "retailer": "PDHSports",
+     "retailerId": "pdhsports",
+     "priceGbp": 220,
+     "priceRaw": 220,
+     "currency": "GBP",
+     "inStock": true,
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "shipsFrom": "UK"
+    }
+   ],
+   "sources": [
+    "pdhsports"
+   ]
+  },
+  {
+   "id": "head-gravity-evo-2027",
+   "brand": "HEAD",
+   "model": "Gravity Evo",
+   "year": 2027,
+   "audience": "unisex",
+   "titleSeen": [
+    "HEAD Gravity Evo 2027"
+   ],
+   "imageUrl": null,
+   "specs": {
+    "shape": {
+     "value": "round",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "balance": {
+     "value": "low",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "weightMin": {
+     "value": 345,
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "weightMax": {
+     "value": 360,
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "face": {
+     "value": "hybrid",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "carbonK": {
+     "value": null,
+     "source": null,
+     "url": null,
+     "checked": null,
+     "confidence": null
+    },
+    "core": {
+     "value": "eva_soft",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "surface": {
+     "value": "smooth",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "level": {
+     "value": "beginner",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "thicknessMm": {
+     "value": 38,
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "statedFeel": {
+     "value": "soft",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "adjustableWeight": {
+     "value": null,
+     "source": null,
+     "url": null,
+     "checked": null,
+     "confidence": null
+    }
+   },
+   "prices": [
+    {
+     "retailer": "PDHSports",
+     "retailerId": "pdhsports",
+     "priceGbp": 89.99,
+     "priceRaw": 89.99,
+     "currency": "GBP",
+     "inStock": true,
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "shipsFrom": "UK"
+    }
+   ],
+   "sources": [
+    "pdhsports"
+   ]
+  },
+  {
+   "id": "bullpadel-vertex-05-2027",
+   "brand": "Bullpadel",
+   "model": "Vertex 05",
+   "year": 2027,
+   "audience": "unisex",
+   "titleSeen": [
+    "Bullpadel Vertex 05 2027"
+   ],
+   "imageUrl": null,
+   "specs": {
+    "shape": {
+     "value": "diamond",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "balance": {
+     "value": "high",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "weightMin": {
+     "value": 365,
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "weightMax": {
+     "value": 375,
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "face": {
+     "value": "carbon",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "carbonK": {
+     "value": 12,
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "core": {
+     "value": "eva_multi",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "surface": {
+     "value": "rough_3d",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "level": {
+     "value": "pro",
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "thicknessMm": {
+     "value": 38,
+     "source": "pdhsports",
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "confidence": "retailer"
+    },
+    "statedFeel": {
+     "value": null,
+     "source": null,
+     "url": null,
+     "checked": null,
+     "confidence": null
+    },
+    "adjustableWeight": {
+     "value": null,
+     "source": null,
+     "url": null,
+     "checked": null,
+     "confidence": null
+    }
+   },
+   "prices": [
+    {
+     "retailer": "PDHSports",
+     "retailerId": "pdhsports",
+     "priceGbp": 239.99,
+     "priceRaw": 239.99,
+     "currency": "GBP",
+     "inStock": true,
+     "url": "https://pdhsports.com/products/example",
+     "checked": "2026-12-02",
+     "shipsFrom": "UK"
+    }
+   ],
+   "sources": [
+    "pdhsports"
+   ]
+  }
+ ]
+}

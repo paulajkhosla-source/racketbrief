@@ -1,0 +1,15 @@
+{
+  "name": "racketbrief-core",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "pipeline": "python3 pipeline/fetch.py && python3 pipeline/enrich.py && python3 pipeline/extract.py && python3 db/build_seed.py"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.4"
+  }
+}

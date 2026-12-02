@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f6f5f0;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #eeece4;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --border: rgba(10, 22, 40, 0.09);
+  --border-strong: rgba(10, 22, 40, 0.18);
+  --ink: #0a1628;
+  --ink-muted: #475569;
+  --ink-faint: #64748b;
+
+  /* Signature court volt (always paired with dark ink on solid fills) */
+  --volt: #c4f82a;
+  --volt-hover: #b4ec14;
+  --volt-ink: #0a1628;
+
+  /* Accessible text/icon accents in light mode */
+  --accent: #0f4db8;
+  --accent-soft: rgba(15, 77, 184, 0.1);
+  --emerald: #0e7245;
+  --emerald-soft: rgba(14, 114, 69, 0.11);
+  --amber: #b45309;
+  --amber-soft: rgba(180, 83, 9, 0.12);
+  --rose: #be123c;
+  --rose-soft: rgba(190, 18, 60, 0.1);
+
+  --shadow-card: 0 1px 2px rgba(10, 22, 40, 0.04), 0 8px 28px -12px rgba(10, 22, 40, 0.08);
+  --shadow-float: 0 14px 40px -12px rgba(10, 22, 40, 0.18);
+
+  --font-display-stack: var(--font-display), system-ui, -apple-system, sans-serif;
+  --font-sans-stack: var(--font-sans), system-ui, -apple-system, sans-serif;
+  --font-mono-stack: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --bg: #070d19;
+  --bg-elevated: #0e172a;
+  --bg-subtle: #14213b;
+  --bg-glass: rgba(14, 23, 42, 0.76);
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --ink: #f4f7fb;
+  --ink-muted: #9aa9c0;
+  --ink-faint: #7787a1;
+
+  --volt: #ccff33;
+  --volt-hover: #d8ff61;
+  --volt-ink: #070d19;
+
+  --accent: #7dd3fc;
+  --accent-soft: rgba(125, 211, 252, 0.12);
+  --emerald: #34d399;
+  --emerald-soft: rgba(52, 211, 153, 0.13);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.13);
+  --rose: #fb7185;
+  --rose-soft: rgba(251, 113, 133, 0.13);
+
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 16px 40px -20px rgba(0, 0, 0, 0.75);
+  --shadow-float: 0 20px 50px -16px rgba(0, 0, 0, 0.85);
+}
+
+@theme inline {
+  --font-sans: var(--font-sans-stack);
+  --font-display: var(--font-display-stack);
+  --font-mono: var(--font-mono-stack);
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans-stack);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle architectural court mesh & ambient glow */
+.court-mesh {
+  background-image:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(196, 248, 42, 0.16), transparent 62%),
+    radial-gradient(ellipse 60% 45% at 88% 12%, rgba(29, 78, 216, 0.11), transparent 60%),
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+  background-position: top center, top right, center top, center top;
+}
+
+.dark .court-mesh {
+  background-image:
+    radial-gradient(ellipse 75% 50% at 50% -10%, rgba(204, 255, 51, 0.12), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 85% 8%, rgba(56, 189, 248, 0.13), transparent 58%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+}
+
+/* Fine film grain texture via inline SVG data URI (no network request) */
+.grain-overlay::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark .grain-overlay::before {
+  opacity: 0.04;
+}
+
+.font-display {
+  font-family: var(--font-display-stack);
+  letter-spacing: -0.025em;
+}
+
+.font-mono-num {
+  font-family: var(--font-mono-stack);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile card surface */
+.rb-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.rb-card-glow {
+  transition:
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rb-card-glow:hover {
+  border-color: rgba(163, 230, 53, 0.55);
+  box-shadow:
+    0 0 0 1px rgba(196, 248, 42, 0.25),
+    0 16px 38px -16px rgba(132, 204, 22, 0.26),
+    var(--shadow-card);
+}
+
+.dark .rb-card-glow:hover {
+  border-color: rgba(204, 255, 51, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(204, 255, 51, 0.22),
+    0 18px 44px -16px rgba(204, 255, 51, 0.18),
+    var(--shadow-float);
+}
+
+.rb-glass {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+/* Horizontal chip scroll strip without visible scrollbar */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle court-line hero animation */
+@keyframes courtLineDash {
+  0% {
+    stroke-dashoffset: 640;
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.32;
+  }
+}
+
+@keyframes courtPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.06);
+  }
+}
+
+.court-line-draw {
+  stroke-dasharray: 640;
+  animation: courtLineDash 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.court-ball-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: courtPulse 5s ease-in-out infinite;
+}
+
+/* Focus rings for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.dark :focus-visible {
+  outline-color: var(--volt);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean Print / Save as PDF stylesheet for Results & Racket pages (1–2 A4 pages) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm 12mm;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0a1628 !important;
+    font-size: 9.5pt;
+    line-height: 1.35;
+  }
+  header,
+  footer,
+  .grain-overlay::before,
+  .no-print {
+    display: none !important;
+  }
+  .court-mesh {
+    background-image: none !important;
+  }
+  .rb-card,
+  .rb-glass {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-pick-card {
+    margin-bottom: 6pt !important;
+  }
+  a[href]::after {
+    content: none !important;
+  }
+}
