@@ -66,9 +66,8 @@ describe("legal pages and public contact details", () => {
 
   it("puts Impact's site-verification tag in the root layout with a value attribute", () => {
     const layout = read("app/src/app/layout.tsx");
-    expect(layout).toContain(
-      '<meta name="impact-site-verification" value="f4524a29-27df-4ee2-9bfb-92015967267c" />',
-    );
+    expect(layout).toContain('name="impact-site-verification"');
+    expect(layout).toContain('value: "f4524a29-27df-4ee2-9bfb-92015967267c"');
     expect(layout).not.toMatch(/name=["']impact-site-verification["'][^>]*content=/);
   });
 });

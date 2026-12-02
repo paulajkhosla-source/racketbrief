@@ -83,7 +83,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}
     >
       <head>
-        <meta name="impact-site-verification" value="f4524a29-27df-4ee2-9bfb-92015967267c" />
+        {/* Impact looks for value=, which is not in React's MetaHTMLAttributes, so the prop is asserted. */}
+        <meta
+          name="impact-site-verification"
+          {...({ value: "f4524a29-27df-4ee2-9bfb-92015967267c" } as React.MetaHTMLAttributes<HTMLMetaElement>)}
+        />
       </head>
       <body className="grain-overlay flex min-h-dvh flex-col antialiased selection:bg-[var(--volt)] selection:text-[var(--volt-ink)]">
         <Script id="rb-theme-init" strategy="beforeInteractive">
