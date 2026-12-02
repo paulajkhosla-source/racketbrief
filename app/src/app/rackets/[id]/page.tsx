@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { absUrl, pageMetadata } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import { buildBreadcrumbJsonLd, buildProductJsonLd, racketName } from "@/lib/jsonld";
-import { brandPageFor, comparePairsFor } from "@/lib/seo";
+import { brandPageFor, comparePairsFor, upgradePairsFrom, upgradePairsTo } from "@/lib/seo";
 import {
   ArrowLeft,
   ExternalLink,
@@ -119,6 +119,8 @@ export default async function RacketDetailPage({
   const s = racket.specs;
   const brandPage = brandPageFor(racket.brand);
   const headToHeads = comparePairsFor(racket.id);
+  const upgradesFrom = upgradePairsFrom(racket.id);
+  const upgradesTo = upgradePairsTo(racket.id);
   const breadcrumbs = [
     { name: "Home", path: "/" },
     { name: "Rackets", path: "/rackets" },
@@ -703,6 +705,45 @@ export default async function RacketDetailPage({
             <div className="rounded-2xl rb-card p-6 text-sm text-[var(--ink-muted)]">
               Not enough other rackets in the current catalogue snapshot to list similar models.
             </div>
+          )}
+        </section>
+
+        <section aria-labelledby="switch-heading" className="space-y-3 rounded-3xl rb-card p-5 sm:p-6" data-testid="switch-section">
+          <h2 id="switch-heading" className="font-display text-lg font-bold text-[var(--ink)]">Thinking of switching from this?</h2>
+          <p className="text-sm text-[var(--ink-muted)]">
+            See what changes in balance, weight, stiffness, sweet spot, power, control and UK price, in plain English.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href={`/upgrade?y=${encodeURIComponent(racket.id)}`}
+              className="inline-flex rounded-xl bg-[var(--volt)] px-4 py-2 text-sm font-bold text-[var(--volt-ink)] hover:bg-[var(--volt-hover)]"
+            >
+              I have this: what should I check against?
+            </Link>
+            <Link
+              href={`/upgrade?x=${encodeURIComponent(racket.id)}`}
+              className="inline-flex rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-sm font-semibold text-[var(--ink)]"
+            >
+              I&apos;m thinking of buying this: compare with my racket
+            </Link>
+          </div>
+          {(upgradesFrom.length > 0 || upgradesTo.length > 0) && (
+            <ul className="flex flex-wrap gap-2 pt-1">
+              {upgradesFrom.map((u) => (
+                <li key={u.slug}>
+                  <Link href={`/upgrade/${u.slug}`} className="inline-block rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                    Switch to {u.x.brand} {u.x.model} {u.x.year ?? ""}
+                  </Link>
+                </li>
+              ))}
+              {upgradesTo.map((u) => (
+                <li key={u.slug}>
+                  <Link href={`/upgrade/${u.slug}`} className="inline-block rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                    Coming from {u.y.brand} {u.y.model} {u.y.year ?? ""}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           )}
         </section>
 

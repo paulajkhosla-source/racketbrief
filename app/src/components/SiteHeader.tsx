@@ -55,6 +55,7 @@ const NAV_LINKS = [
   { href: "/balls", matchPrefix: "/balls", label: "Balls" },
   { href: "/best", matchPrefix: "/best", label: "Guides" },
   { href: "/compare", matchPrefix: "/compare", label: "Compare" },
+  { href: "/upgrade", matchPrefix: "/upgrade", label: "Upgrade check" },
   { href: "/how-we-rank", matchPrefix: "/how-we-rank", label: "How we rank" },
   { href: "/about", matchPrefix: "/about", label: "About" },
 ];

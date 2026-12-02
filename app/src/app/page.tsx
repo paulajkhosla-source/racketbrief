@@ -205,6 +205,19 @@ export default function HomePage() {
         </div>
 
         <HomeEntryCards />
+
+        <Link
+          href="/upgrade"
+          data-testid="home-upgrade-link"
+          className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-3xl rb-card px-6 py-5 hover:-translate-y-0.5"
+        >
+          <span>
+            <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">Upgrade check</span>
+            <span className="block font-display text-lg font-bold text-[var(--ink)]">I have a racket and I&apos;m thinking of buying another</span>
+            <span className="block text-sm text-[var(--ink-muted)]">See what changes: balance, weight, stiffness, sweet spot, power, control and price.</span>
+          </span>
+          <span className="text-sm font-bold text-[var(--accent)]">Check the upgrade →</span>
+        </Link>
       </section>
 
       {/* Transparency / Catalogue Trust Strip powered by report.json */}
