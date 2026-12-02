@@ -31,7 +31,7 @@ export async function GET() {
             Dated UK prices. Open ranking rules. Unknown specs marked, never guessed.
           </div>
         </div>
-        <div style={{ fontSize: 28, color: "#CCFF33" }}>racketbrief.vercel.app</div>
+        <div style={{ fontSize: 28, color: "#CCFF33" }}>racketbrief.xyz</div>
       </div>
     ),
     { width: 1200, height: 630 }

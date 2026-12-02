@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
-/** Canonical origin. Override with NEXT_PUBLIC_SITE_URL once a custom domain exists. */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://racketbrief.vercel.app").replace(/\/+$/, "");
+/** Canonical origin. Override with NEXT_PUBLIC_SITE_URL. */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://racketbrief.xyz").replace(/\/+$/, "");
 export const SITE_NAME = "RacketBrief";
 export const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "RacketBrief: plain-English UK padel racket advice" };
 

@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 
-const ORIGIN = "https://racketbrief.vercel.app";
+const ORIGIN = "https://racketbrief.xyz";
 
 async function jsonLd(page: Page): Promise<Record<string, any>[]> {
   const raw = await page.locator('script[type="application/ld+json"]').allTextContents();
