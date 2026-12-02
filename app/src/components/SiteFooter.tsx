@@ -28,8 +28,9 @@ export function SiteFooter() {
             </p>
             <p className="text-xs leading-relaxed text-[var(--ink-faint)]">
               Some UK shops are not included because their terms don&apos;t allow automated
-              collection. Independent UK padel guide: rules choose, nothing is paid placement, and
-              no cookies. Visit counts use anonymous, cookieless Vercel analytics only.
+              collection. Independent UK padel guide: rules choose, nothing is paid placement.
+              RacketBrief itself sets no cookies; shops you click through to may set their own.
+              Visit counts use anonymous, cookieless Vercel analytics only.
             </p>
           </div>
 
@@ -113,7 +114,17 @@ export function SiteFooter() {
               </li>
               <li>
                 <Link href="/disclosure" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
-                  Disclosure &amp; privacy
+                  Disclosure
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  Privacy
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  Contact
                 </Link>
               </li>
               <li>

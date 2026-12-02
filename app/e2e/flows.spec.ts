@@ -175,17 +175,32 @@ test.describe("RacketBrief core UK padel flows", () => {
     await page.goto("/about");
     await expect(page.getByRole("heading", { name: /Honest UK padel/i })).toBeVisible();
     await expect(page.getByText(/Current catalogue snapshot/i)).toBeVisible();
+    await expect(page.getByText(/run by Paul Khosla/i)).toBeVisible();
+    await expect(page.getByRole("link", { name: "hello@racketbrief.xyz" })).toHaveAttribute(
+      "href",
+      "mailto:hello@racketbrief.xyz"
+    );
     await expect(
       page.getByText(/Some UK shops are not included because their terms don't allow automated collection/i).first()
     ).toBeVisible();
 
     await page.goto("/disclosure");
     await expect(
+      page.getByText(/We don't earn anything from links today/i)
+    ).toBeVisible();
+    await expect(
       page.getByText(/No affiliate links are live in this build/i)
     ).toBeVisible();
     await expect(
       page.getByText(/labelled .Ad. upfront/i)
     ).toBeVisible();
+    await expect(
+      page.locator("main").getByText(/RacketBrief itself sets no cookies; shops you click through to may set their own/i)
+    ).toBeVisible();
+    await expect(page.getByRole("link", { name: /privacy policy/i }).first()).toHaveAttribute(
+      "href",
+      "/privacy"
+    );
     await expect(page.getByRole("link", { name: /image credits/i }).first()).toBeVisible();
 
     await page.goto("/image-credits");
@@ -204,6 +219,52 @@ test.describe("RacketBrief core UK padel flows", () => {
       document.documentElement.classList.contains("dark")
     );
     expect(hasDarkAfter).not.toBe(hadDarkBefore);
+  });
+
+  test("contact and privacy pages return 200, show the public email, and are linked from the footer", async ({
+    page,
+    request,
+  }) => {
+    expect((await request.get("/contact")).status()).toBe(200);
+    expect((await request.get("/privacy")).status()).toBe(200);
+
+    await page.goto("/contact");
+    await expect(page.getByRole("heading", { name: /Get in touch/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /General questions/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Corrections/i })).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Photo takedowns/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: "hello@racketbrief.xyz" }).first()).toHaveAttribute(
+      "href",
+      "mailto:hello@racketbrief.xyz"
+    );
+
+    await page.goto("/privacy");
+    await expect(page.getByRole("heading", { name: /Privacy policy/i })).toBeVisible();
+    await expect(page.getByText(/data controller is Paul Khosla/i)).toBeVisible();
+    await expect(page.getByText(/legitimate interests/i)).toBeVisible();
+    await expect(page.getByRole("link", { name: /ico\.org\.uk/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: "hello@racketbrief.xyz" }).first()).toHaveAttribute(
+      "href",
+      "mailto:hello@racketbrief.xyz"
+    );
+    await expect(page.getByText(/does not run accounts/i)).toBeVisible();
+    await expect(
+      page.locator("main").getByText(/RacketBrief itself sets no cookies; shops you click through to may set their own/i)
+    ).toBeVisible();
+
+    await page.goto("/");
+    const footer = page.locator("footer");
+    await expect(footer.getByRole("link", { name: "Contact", exact: true })).toHaveAttribute(
+      "href",
+      "/contact"
+    );
+    await expect(footer.getByRole("link", { name: "Privacy", exact: true })).toHaveAttribute(
+      "href",
+      "/privacy"
+    );
+    await footer.getByRole("link", { name: "Contact", exact: true }).click();
+    await page.waitForURL("/contact");
+    await expect(page.getByRole("heading", { name: /Get in touch/i })).toBeVisible();
   });
 
   test("no horizontal viewport overflow at 390px on /results, /rackets, /compare, and /rackets/[id]", async ({

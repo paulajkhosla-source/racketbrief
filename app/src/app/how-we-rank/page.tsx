@@ -424,7 +424,13 @@ export default function HowWeRankPage() {
             href="/disclosure"
             className="text-sm font-semibold text-[var(--accent)] hover:underline"
           >
-            Read our commercial disclosure &amp; privacy policy
+            Read our commercial disclosure
+          </Link>
+          <Link
+            href="/privacy"
+            className="text-sm font-semibold text-[var(--ink)] hover:text-[var(--accent)] hover:underline"
+          >
+            Privacy policy
           </Link>
         </div>
       </div>

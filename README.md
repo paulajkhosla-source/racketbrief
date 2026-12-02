@@ -25,8 +25,8 @@ python3 pipeline/balls.py            # padel balls from the same cached feeds; -
 python3 pipeline/images.py --balls   # ball photos (only for new balls; honours takedown/overrides)
 python3 db/build_seed.py             # seed.sql + data/racketbrief.sqlite
 node db/verify_pg.mjs                # loads schema + seed into in-memory Postgres
-pnpm test                            # expect >= 74 unit tests
-cd app && npx playwright test        # expect >= 52 e2e tests
+pnpm test                            # expect >= 80 unit tests
+cd app && npx playwright test        # expect >= 54 e2e tests
 ```
 Later, on Neon (after Paul OKs a project): `psql "$DATABASE_URL" -f db/migrations/001_init.sql -f db/seed.sql`.
 

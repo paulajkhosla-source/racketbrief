@@ -202,7 +202,7 @@ export function SiteHeader() {
                 onClick={() => setMobileOpen(false)}
                 className="rounded-xl px-4 py-3 text-base font-medium text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)]"
               >
-                Disclosure &amp; privacy
+                Disclosure
               </Link>
             </nav>
           </motion.div>

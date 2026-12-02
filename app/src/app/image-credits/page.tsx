@@ -79,14 +79,21 @@ export default function ImageCreditsPage() {
           </div>
           <p className="text-sm sm:text-base leading-relaxed text-[var(--ink)]">
             Product photos are the property of the brands and shops named. They are shown for
-            identification only. To request removal or a change, contact us;
-            we remove images within 48 hours.
+            identification only. To request removal or a change,{" "}
+            <Link href="/contact" className="font-semibold text-[var(--accent)] hover:underline">
+              contact us
+            </Link>
+            ; we remove images within 48 hours.
           </p>
           <p className="text-xs text-[var(--ink-muted)]">
             Every entry below links back to the public page the image was read from and records the
             date it was fetched. See also our{" "}
             <Link href="/disclosure" className="font-semibold text-[var(--accent)] hover:underline">
-              commercial disclosure &amp; privacy page
+              commercial disclosure
+            </Link>
+            {" "}and{" "}
+            <Link href="/privacy" className="font-semibold text-[var(--accent)] hover:underline">
+              privacy policy
             </Link>
             .
           </p>

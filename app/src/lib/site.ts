@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 /** Canonical origin. Override with NEXT_PUBLIC_SITE_URL. */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://racketbrief.xyz").replace(/\/+$/, "");
 export const SITE_NAME = "RacketBrief";
+export const OPERATOR_NAME = "Paul Khosla";
+export const PUBLIC_EMAIL = "hello@racketbrief.xyz";
+export const PUBLIC_MAILTO = `mailto:${PUBLIC_EMAIL}`;
 export const OG_IMAGE = { url: "/og.png", width: 1200, height: 630, alt: "RacketBrief: plain-English UK padel racket advice" };
 
 export function absUrl(path: string): string {

@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/site";
+import { OPERATOR_NAME, PUBLIC_EMAIL, PUBLIC_MAILTO, pageMetadata } from "@/lib/site";
 import { Compass, Database, MessageSquareWarning, Shield } from "lucide-react";
 import { getCatalogueReport } from "@/lib/catalogue";
 import { formatDateUk } from "@/lib/format";
@@ -31,6 +31,14 @@ export default function AboutPage() {
             Buying a padel racket in the UK is noisier than it needs to be: hundreds of annual
             re-skins, vague claims about &ldquo;ultimate power and control&rdquo;, and specs that
             disagree from shop to shop. RacketBrief cuts through that in plain English.
+          </p>
+          <p className="text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+            RacketBrief is run by {OPERATOR_NAME}. It is an independent UK guide, not a shop,
+            distributor or brand partner. Contact:{" "}
+            <a href={PUBLIC_MAILTO} className="font-semibold text-[var(--accent)] hover:underline">
+              {PUBLIC_EMAIL}
+            </a>
+            .
           </p>
         </header>
 
@@ -153,7 +161,19 @@ export default function AboutPage() {
             href="/disclosure"
             className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-5 py-3 text-sm font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
           >
-            Read our disclosure &amp; privacy note
+            Read our disclosure
+          </Link>
+          <Link
+            href="/privacy"
+            className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-5 py-3 text-sm font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
+          >
+            Privacy policy
+          </Link>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-5 py-3 text-sm font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
+          >
+            Contact
           </Link>
         </div>
       </div>

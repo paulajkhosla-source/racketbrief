@@ -9,7 +9,7 @@ import { formatDateUk } from "@/lib/format";
 export const metadata: Metadata = pageMetadata({
   title: "Disclosure & Privacy",
   description:
-    "Commercial disclosure, ASA/CAP commitment and privacy policy for RacketBrief.",
+    "Commercial disclosure and ASA/CAP commitment for RacketBrief. The privacy policy is at /privacy.",
   path: "/disclosure",
 });
 
@@ -82,10 +82,11 @@ export default function DisclosurePage() {
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--emerald-soft)] text-[var(--emerald)]">
               <Cookie className="h-4 w-4" aria-hidden="true" />
             </span>
-            <h2 className="font-display text-lg font-bold text-[var(--ink)]">No cookies</h2>
+            <h2 className="font-display text-lg font-bold text-[var(--ink)]">Cookies</h2>
             <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
-              We set zero cookies. Theme preference uses local browser storage only, and your
-              temporary compare tray uses session storage that clears when you close the tab.
+              RacketBrief itself sets no cookies; shops you click through to may set their own.
+              Theme preference uses local browser storage only, and your temporary compare tray
+              uses session storage that clears when you close the tab.
             </p>
           </section>
 
@@ -152,8 +153,20 @@ export default function DisclosurePage() {
 
         <div className="flex flex-wrap items-center gap-5 pt-2">
           <Link
-            href="/how-we-rank"
+            href="/privacy"
             className="text-sm font-semibold text-[var(--accent)] hover:underline"
+          >
+            Read the privacy policy →
+          </Link>
+          <Link
+            href="/contact"
+            className="text-sm font-semibold text-[var(--ink)] hover:text-[var(--accent)] hover:underline"
+          >
+            Contact us →
+          </Link>
+          <Link
+            href="/how-we-rank"
+            className="text-sm font-semibold text-[var(--ink)] hover:text-[var(--accent)] hover:underline"
           >
             See how the recommendation rules work →
           </Link>

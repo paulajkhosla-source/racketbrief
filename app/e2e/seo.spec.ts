@@ -88,7 +88,7 @@ test.describe("SEO: landing pages, sitemap, structured data", () => {
     expect(locs.length).toBeGreaterThan(300);
     expect(new Set(locs).size).toBe(locs.length);
     for (const l of locs) expect(l.startsWith(ORIGIN)).toBe(true);
-    for (const must of ["/", "/best", "/brands", "/best/best-padel-rackets-under-100", "/brands/bullpadel", "/rackets/bullpadel-vertex-05-geo-2026"]) {
+    for (const must of ["/", "/best", "/brands", "/best/best-padel-rackets-under-100", "/brands/bullpadel", "/rackets/bullpadel-vertex-05-geo-2026", "/contact", "/privacy"]) {
       expect(locs).toContain(`${ORIGIN}${must === "/" ? "/" : must}`);
     }
     expect(locs.some((l) => l.includes("/compare/") && l.includes("-vs-"))).toBe(true);
@@ -107,6 +107,8 @@ test.describe("SEO: landing pages, sitemap, structured data", () => {
     await expect(footer.locator('a[href="/best"]')).toBeVisible();
     await expect(footer.locator('a[href="/brands"]')).toBeVisible();
     await expect(footer.locator('a[href="/best/best-padel-rackets-under-100"]')).toBeVisible();
+    await expect(footer.locator('a[href="/contact"]')).toBeVisible();
+    await expect(footer.locator('a[href="/privacy"]')).toBeVisible();
     const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
     expect(canonical).toMatch(new RegExp(`^${ORIGIN}/?$`));
   });
