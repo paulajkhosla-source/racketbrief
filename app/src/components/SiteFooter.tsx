@@ -28,8 +28,8 @@ export function SiteFooter() {
             </p>
             <p className="text-xs leading-relaxed text-[var(--ink-faint)]">
               Some UK shops are not included because their terms don&apos;t allow automated
-              collection. Independent UK padel guide: rules choose, nothing is paid placement, no
-              cookies or tracking.
+              collection. Independent UK padel guide: rules choose, nothing is paid placement, and
+              no cookies. Visit counts use anonymous, cookieless Vercel analytics only.
             </p>
           </div>
 

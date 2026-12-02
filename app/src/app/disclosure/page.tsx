@@ -9,7 +9,7 @@ import { formatDateUk } from "@/lib/format";
 export const metadata: Metadata = pageMetadata({
   title: "Disclosure & Privacy",
   description:
-    "Commercial disclosure, ASA/CAP commitment and zero-tracking privacy policy for RacketBrief.",
+    "Commercial disclosure, ASA/CAP commitment and privacy policy for RacketBrief.",
   path: "/disclosure",
 });
 
@@ -93,10 +93,12 @@ export default function DisclosurePage() {
             <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
               <Link2Off className="h-4 w-4" aria-hidden="true" />
             </span>
-            <h2 className="font-display text-lg font-bold text-[var(--ink)]">No tracking</h2>
+            <h2 className="font-display text-lg font-bold text-[var(--ink)]">Anonymous analytics</h2>
             <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
-              No analytics scripts, no advertising pixels, no external font CDNs at runtime, and no
-              account sign-ups.
+              We use Vercel Web Analytics and Speed Insights. Both are anonymous and cookieless:
+              they count visits, page views and load performance without cookies, advertising
+              identifiers or a consent banner, and cannot identify you. There are no advertising
+              pixels, no account sign-ups, and fonts are self-hosted.
             </p>
           </section>
 
