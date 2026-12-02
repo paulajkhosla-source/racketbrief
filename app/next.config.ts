@@ -20,7 +20,6 @@ const nextConfig: NextConfig = {
         has: [{ type: "host", value: "racketbrief.vercel.app" }],
         destination: "https://racketbrief.xyz/:path",
         permanent: true,
-        statusCode: 308,
       },
     ];
   },
