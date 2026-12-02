@@ -71,7 +71,7 @@ export default function ImageCreditsPage() {
           </div>
           <p className="text-sm sm:text-base leading-relaxed text-[var(--ink)]">
             Product photos are the property of the brands and shops named. They are shown for
-            identification only in this private preview. To request removal or a change, contact us;
+            identification only. To request removal or a change, contact us;
             we remove images within 48 hours.
           </p>
           <p className="text-xs text-[var(--ink-muted)]">

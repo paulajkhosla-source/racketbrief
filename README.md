@@ -1,6 +1,6 @@
-# RacketBrief (local build, not deployed)
+# RacketBrief
 
-UK padel racket finder. Everything here runs on the box; nothing is pushed, deployed or registered.
+UK padel racket finder. The site is live at https://racketbrief.vercel.app, hosted on the Vercel Hobby plan, and auto-deploys from `main`.
 
 | Part | Path | Built by |
 |---|---|---|
@@ -27,5 +27,5 @@ Later, on Neon (after Paul OKs a project): `psql "$DATABASE_URL" -f db/migration
 Sources excluded because their terms prohibit crawling/scraping: Express Padel, PadelHQ, StarVie (see `pipeline/sources.json`). Use them only with permission or an affiliate product feed.
 
 ## Hosting note
-Static data app: no database is needed at runtime. The app reads `data/catalogue/*.json` and `data/images/*.json`. Deploy with the Vercel root directory set to `app/` and "include source files outside the root directory" enabled.
+The site is live at https://racketbrief.vercel.app on the Vercel Hobby plan, and auto-deploys from `main`. Static data app: no database is needed at runtime. The app reads `data/catalogue/*.json` and `data/images/*.json`. The Vercel root directory is `app/`, with "include source files outside the root directory" enabled.
 Photo takedown/swap: edit `data/images/takedown.json` / `overrides.json` and redeploy.

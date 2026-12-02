@@ -8,3 +8,4 @@ app/test-results/
 app/playwright-report/
 __pycache__/
 *.tsbuildinfo
+live-shots/
