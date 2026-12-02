@@ -99,6 +99,13 @@ test.describe("SEO: landing pages, sitemap, structured data", () => {
     expect(robots).toContain(`Sitemap: ${ORIGIN}/sitemap.xml`);
   });
 
+  test("home includes Impact site-verification meta with a value attribute", async ({ page }) => {
+    await page.goto("/");
+    const tag = page.locator('meta[name="impact-site-verification"]');
+    await expect(tag).toHaveAttribute("value", "f4524a29-27df-4ee2-9bfb-92015967267c");
+    expect(await tag.getAttribute("content")).toBeNull();
+  });
+
   test("home, nav and footer link to the new pages", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator('#guides-heading')).toBeVisible();

@@ -82,7 +82,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
       className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}
     >
-      <head />
+      <head>
+        <meta name="impact-site-verification" value="f4524a29-27df-4ee2-9bfb-92015967267c" />
+      </head>
       <body className="grain-overlay flex min-h-dvh flex-col antialiased selection:bg-[var(--volt)] selection:text-[var(--volt-ink)]">
         <Script id="rb-theme-init" strategy="beforeInteractive">
           {THEME_INIT_SCRIPT}
