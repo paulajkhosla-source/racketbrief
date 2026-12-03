@@ -110,4 +110,22 @@ describe("GB top 10 data", () => {
     const filled = { ...blank, racketBrand: "Bullpadel" };
     expect(shownPlayers([...gb.men.filter((p) => p !== blank), filled]).map((p) => p.rank)).toContain(blank.rank);
   });
+  it("hides Sam Jones (conflicting HEAD vs Bullpadel evidence) and keeps both sources in his note", () => {
+    const sj = gb.men.find((p) => p.player === "Samuel Jones")!;
+    expect(sj.racketBrand).toBeNull();
+    expect(sj.racketModel).toBeNull();
+    expect(sj.confidence).toBe("none");
+    expect(sj.note).toContain("samjonespadel.com");
+    expect(sj.note).toContain("2v0PZkQon6M");
+    expect(shownPlayers(gb.men).map((p) => p.player)).not.toContain("Samuel Jones");
+    expect(shownPlayers(gb.men)).toHaveLength(5);
+  });
+
+  it("keeps Nikhil's and Catherine's extra YouTube evidence in the data without displaying it", () => {
+    const n = gb.men.find((p) => p.player === "Nikhil Mohindra")!;
+    expect(n.racketModel).toBe("Hack 05");
+    expect(n.extraEvidence?.[0].url).toContain("BZpqefnApxw");
+    const r = gb.women.find((p) => p.player === "Catherine Rose")!;
+    expect(r.extraEvidence?.[0].url).toContain("UgiByEpg5jg");
+  });
 });

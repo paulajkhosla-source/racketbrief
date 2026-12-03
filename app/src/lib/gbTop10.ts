@@ -15,6 +15,8 @@ export interface GbPlayer {
   sourceDate: string | null;
   checked: string;
   note: string;
+  /** Extra sourced evidence kept in the data but never displayed. */
+  extraEvidence?: { claim: string; url: string; date: string; status: string }[];
 }
 
 export interface GbTop10Data {

@@ -120,15 +120,15 @@
     {
       "rank": 7,
       "player": "Samuel Jones",
-      "racketBrand": "HEAD",
+      "racketBrand": null,
       "racketModel": null,
       "catalogueId": null,
       "linkNote": null,
-      "confidence": "low",
-      "sourceUrl": "https://www.samjonespadel.com/about",
-      "sourceDate": null,
+      "confidence": "none",
+      "sourceUrl": "https://www.youtube.com/watch?v=2v0PZkQon6M",
+      "sourceDate": "2025-12-12",
       "checked": "2026-12-03",
-      "note": "His own site says 'sponsored by HEAD since the age of 16' (HEAD announced the deal in June 2017). He is also on R3 Sport's roster, so this may be out of date. A third-party site claiming a Wilson Pro Staff Team is auto-generated and was not used. In a Padel United UK piece (2 Jul 2022) he named the HEAD Alpha Elite as his favourite and the one he was using then; that is too old to show his current racket, so no model is shown. His August 2026 coaching video with EverythingPadel promotes an EP x Pallap racket in its description only, which says nothing about what he plays."
+      "note": "Moved to not confirmed on 3 Dec 2026 (Paul's call). Conflict: his own site says 'sponsored by HEAD since the age of 16' (https://www.samjonespadel.com/about; HEAD announced the deal in June 2017), but a reviewer saw him playing with a Bullpadel, model unreadable, at about 4:00 in EverythingPadel's 'The HARDEST Padel Match I ever played... (GB PROS)' (https://www.youtube.com/watch?v=2v0PZkQon6M, 12 Dec 2025). He is also on R3 Sport's roster (Bullpadel's UK distributor). Neither source names a model, and the visual sighting alone does not confirm a brand, so nothing is shown. Earlier notes: in a 2 Jul 2022 Padel United UK piece he named the HEAD Alpha Elite as his favourite and current racket (too old to use); a third-party site claiming a Wilson Pro Staff Team is auto-generated and was not used; his Aug 2026 EverythingPadel coaching video promotes an EP x Pallap racket in its description only."
     },
     {
       "rank": 8,
@@ -155,7 +155,15 @@
       "sourceDate": "2026-12-03",
       "checked": "2026-12-03",
       "note": "Paul Khosla says Nikhil plays the new Bullpadel Hack. The newest Hack is the Hack 05 (2027 model year, in shops since early September 2026; Bullpadel's page is the sourceUrl). The Hack 04 is the 2026 model. Variant (diamond, Hybrid or Comfort) not stated; linked to the standard Hack 05 2027.",
-      "sourceLabel": "Paul Khosla (personal knowledge)"
+      "sourceLabel": "Paul Khosla (personal knowledge)",
+      "extraEvidence": [
+        {
+          "claim": "Vertex 04, said aloud at 0:13",
+          "url": "https://www.youtube.com/watch?v=BZpqefnApxw",
+          "date": "2024-10-24",
+          "status": "superseded by Paul Khosla's Hack 05 information (3 Dec 2026); not displayed"
+        }
+      ]
     },
     {
       "rank": 10,
@@ -183,7 +191,15 @@
       "sourceUrl": "https://www.ltapadel.org.uk/news/catherine-rose-wins-fip-silver-title-in-dubai/",
       "sourceDate": "2026-06-07",
       "checked": "2026-12-03",
-      "note": "She thanks Bullpadel among her sponsors. A 2027 Vertex 05 is the prize in a lesson draw with her, which does not show it is her match racket. On Bricks to Riches (29 Jun 2026) she names R3 Sport's owner as a sponsor, with no racket named."
+      "note": "She thanks Bullpadel among her sponsors. A 2027 Vertex 05 is the prize in a lesson draw with her, which does not show it is her match racket. On Bricks to Riches (29 Jun 2026) she names R3 Sport's owner as a sponsor, with no racket named.",
+      "extraEvidence": [
+        {
+          "claim": "'R3 and Bull Paddle', said at 0:10",
+          "url": "https://www.youtube.com/watch?v=UgiByEpg5jg",
+          "date": "2025-04-30",
+          "status": "names sponsors only, no racket model; not displayed"
+        }
+      ]
     },
     {
       "rank": 2,

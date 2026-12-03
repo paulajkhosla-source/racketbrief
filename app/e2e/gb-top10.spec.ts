@@ -31,6 +31,8 @@ test.describe("Homepage: What GB's top players use", () => {
     const men = page.getByTestId("gb-top10-men");
     for (const p of gb.men.filter((q) => !q.racketBrand)) await expect(men).not.toContainText(p.player);
     await expect(men.getByText("Not confirmed", { exact: true })).toHaveCount(0);
+    await expect(men).not.toContainText("Samuel Jones");
+    await expect(men.getByTestId("gb-top10-row")).toHaveCount(5);
     const menTags = await men.getByTestId("gb-top10-rank").allTextContents();
     expect(menTags).toEqual(shownMen.map((p) => `M${p.rank}`));
     await page.getByRole("tab", { name: "Women", exact: true }).click();
