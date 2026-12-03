@@ -59,7 +59,7 @@ test.describe("RacketBrief core UK padel flows", () => {
 
     const section = page.locator("#find-options");
     await expect(section).toBeVisible();
-    await expect(page.getByRole("heading", { name: /Three quick ways to a shortlist/i })).toBeInViewport();
+    await expect(page.getByRole("heading", { name: /Four ways to a shortlist/i })).toBeInViewport();
 
     await expect(async () => {
       const headerBox = await page.locator("header").boundingBox();
@@ -337,5 +337,28 @@ test.describe("RacketBrief core UK padel flows", () => {
         `Horizontal overflow on ${url}: scrollWidth=${scrollWidth} > innerWidth=${innerWidth}`
       ).toBeLessThanOrEqual(innerWidth);
     }
+  });
+
+  test("retailer prices stack at 390px with no horizontal scroll", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/rackets/nox-at10-genius-18k-alum-2026", { waitUntil: "networkidle" });
+
+    const section = page
+      .locator("section")
+      .filter({ has: page.getByRole("heading", { name: /Retailer prices/i }) });
+    await expect(section.getByTestId("retailer-prices-list")).toBeVisible();
+    await expect(section.locator("table")).toBeHidden();
+
+    const overflow = await section.evaluate((el) => el.scrollWidth - el.clientWidth);
+    expect(overflow, `Retailer prices section scrolls sideways by ${overflow}px`).toBeLessThanOrEqual(0);
+
+    const { scrollWidth, innerWidth } = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+    }));
+    expect(
+      scrollWidth,
+      `Horizontal overflow on racket page: scrollWidth=${scrollWidth} > innerWidth=${innerWidth}`
+    ).toBeLessThanOrEqual(innerWidth);
   });
 });

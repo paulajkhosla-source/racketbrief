@@ -12,7 +12,7 @@ import {
   HeartHandshake,
   Info,
 } from "lucide-react";
-import type { Racket, Sourced } from "@engine/types";
+import type { PriceSnapshot, Racket, Sourced } from "@engine/types";
 import { FEEL_WORDS, feel, feelWord, type FeelWord } from "@engine/feel";
 import { bestPrice, recommend } from "@engine/engine";
 import { RetailerLink, PriceDisclosure } from "@/components/RetailerLink";
@@ -81,6 +81,37 @@ export async function generateMetadata({
     description: `Full specs with provenance, feel breakdown and dated UK prices for the ${racketName(racket)} padel racket.${price} Unknown specs are marked, never guessed.`,
     path: `/rackets/${racket.id}`,
   });
+}
+
+
+function OfferPrice({ p }: { p: PriceSnapshot }) {
+  const isEurBrandList = p.priceGbp == null && p.currency.toUpperCase() === "EUR";
+  if (p.priceGbp != null) {
+    return <span className="font-mono-num font-bold text-[var(--ink)]">{formatPriceGbp(p.priceGbp)}</span>;
+  }
+  if (isEurBrandList) {
+    return (
+      <span className="text-xs text-[var(--ink-muted)]">
+        <strong className="font-mono-num text-sm text-[var(--ink)]">
+          {formatRawPrice(p.priceRaw, p.currency)}
+        </strong>{" "}
+        brand list price (EU store, not a UK price)
+      </span>
+    );
+  }
+  return (
+    <span className="font-mono-num font-bold text-[var(--ink)]">
+      {formatRawPrice(p.priceRaw, p.currency)}
+    </span>
+  );
+}
+
+function StockLabel({ inStock }: { inStock: boolean }) {
+  return (
+    <span className={inStock ? "font-semibold text-[var(--emerald)]" : "text-[var(--ink-faint)]"}>
+      {inStock ? "In stock" : "Out of stock"}
+    </span>
+  );
 }
 
 export default async function RacketDetailPage({
@@ -349,8 +380,54 @@ export default async function RacketDetailPage({
               No retailer prices are currently recorded for this model.
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+            <>
+            <ul
+              data-testid="retailer-prices-list"
+              className="divide-y divide-[var(--border)] sm:hidden"
+            >
+              {listedPrices.map((p, idx) => (
+                <li key={`${p.retailerId}-${idx}`} className="flex flex-col gap-3 px-5 py-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-semibold text-[var(--ink)]">{p.retailer}</p>
+                      <p className="mt-1">
+                        <OfferPrice p={p} />
+                      </p>
+                    </div>
+                    <RetailerLink
+                      url={p.url}
+                      retailerId={p.retailerId}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
+                    >
+                      Open
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </RetailerLink>
+                  </div>
+                  <dl className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
+                    <div>
+                      <dt className="text-[var(--ink-faint)]">Stock</dt>
+                      <dd className="mt-0.5">
+                        <StockLabel inStock={p.inStock} />
+                      </dd>
+                    </div>
+                    <div className="min-w-0">
+                      <dt className="text-[var(--ink-faint)]">Ships from</dt>
+                      <dd className="mt-0.5">
+                        <ShipsFromBadge shipsFrom={p.shipsFrom} />
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-[var(--ink-faint)]">Checked</dt>
+                      <dd className="mt-0.5 font-mono-num text-[var(--ink-muted)]">
+                        {formatDateUk(p.checked)}
+                      </dd>
+                    </div>
+                  </dl>
+                </li>
+              ))}
+            </ul>
+            <div className="hidden overflow-x-auto sm:block">
+              <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-[var(--border)] bg-[var(--bg-subtle)]/55 text-xs uppercase tracking-[0.1em] text-[var(--ink-faint)]">
                     <th className="px-6 py-3 font-semibold">Retailer</th>
@@ -362,63 +439,37 @@ export default async function RacketDetailPage({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border)]">
-                  {listedPrices.map((p, idx) => {
-                    const isEurBrandList =
-                      p.priceGbp == null && p.currency.toUpperCase() === "EUR";
-                    return (
-                      <tr key={`${p.retailerId}-${idx}`}>
-                        <td className="px-6 py-3.5 font-semibold text-[var(--ink)]">{p.retailer}</td>
-                        <td className="px-6 py-3.5">
-                          {p.priceGbp != null ? (
-                            <span className="font-mono-num font-bold text-[var(--ink)]">
-                              {formatPriceGbp(p.priceGbp)}
-                            </span>
-                          ) : isEurBrandList ? (
-                            <span className="text-xs text-[var(--ink-muted)]">
-                              <strong className="font-mono-num text-sm text-[var(--ink)]">
-                                {formatRawPrice(p.priceRaw, p.currency)}
-                              </strong>{" "}
-                              brand list price (EU store, not a UK price)
-                            </span>
-                          ) : (
-                            <span className="font-mono-num font-bold text-[var(--ink)]">
-                              {formatRawPrice(p.priceRaw, p.currency)}
-                            </span>
-                          )}
-                        </td>
-                        <td className="px-6 py-3.5 text-xs">
-                          <span
-                            className={
-                              p.inStock
-                                ? "font-semibold text-[var(--emerald)]"
-                                : "text-[var(--ink-faint)]"
-                            }
-                          >
-                            {p.inStock ? "In stock" : "Out of stock"}
-                          </span>
-                        </td>
-                        <td className="px-6 py-3.5">
-                          <ShipsFromBadge shipsFrom={p.shipsFrom} />
-                        </td>
-                        <td className="px-6 py-3.5 font-mono-num text-xs text-[var(--ink-muted)]">
-                          {formatDateUk(p.checked)}
-                        </td>
-                        <td className="px-6 py-3.5 text-right">
-                          <RetailerLink
-                            url={p.url}
-                            retailerId={p.retailerId}
-                            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
-                          >
-                            Open
-                            <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                          </RetailerLink>
-                        </td>
-                      </tr>
-                    );
-                  })}
+                  {listedPrices.map((p, idx) => (
+                    <tr key={`${p.retailerId}-${idx}`}>
+                      <td className="px-6 py-3.5 font-semibold text-[var(--ink)]">{p.retailer}</td>
+                      <td className="px-6 py-3.5">
+                        <OfferPrice p={p} />
+                      </td>
+                      <td className="px-6 py-3.5 text-xs">
+                        <StockLabel inStock={p.inStock} />
+                      </td>
+                      <td className="px-6 py-3.5">
+                        <ShipsFromBadge shipsFrom={p.shipsFrom} />
+                      </td>
+                      <td className="px-6 py-3.5 font-mono-num text-xs text-[var(--ink-muted)]">
+                        {formatDateUk(p.checked)}
+                      </td>
+                      <td className="px-6 py-3.5 text-right">
+                        <RetailerLink
+                          url={p.url}
+                          retailerId={p.retailerId}
+                          className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
+                        >
+                          Open
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        </RetailerLink>
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
+            </>
           )}
         </section>
 

@@ -241,7 +241,7 @@ export default function HomePage() {
             id="ways-in-heading"
             className="mt-2 font-display text-3xl font-extrabold tracking-[-0.035em] text-[var(--ink)] sm:text-5xl"
           >
-            Three quick ways to a shortlist
+            Four ways to a shortlist
           </h2>
         </div>
 

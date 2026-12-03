@@ -68,12 +68,11 @@ export function HeroShowcase({
           className="pointer-events-none absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(196,248,42,0.28)_0%,rgba(56,189,248,0.14)_45%,transparent_72%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(204,255,51,0.24)_0%,rgba(56,189,248,0.16)_45%,transparent_72%)] sm:h-72 sm:w-72"
         />
 
-        <div className="relative z-10 flex w-full items-center justify-between text-[11px] text-[var(--ink-muted)]">
-          <span className="inline-flex items-center gap-1.5 font-semibold text-[var(--ink)]">
-            <span className="h-2 w-2 rounded-full bg-[var(--volt)]" />
-            Live UK snapshot
+        <div className="relative z-10 flex w-full items-center gap-1.5 text-[11px] font-semibold text-[var(--ink)]">
+          <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--volt)]" aria-hidden="true" />
+          <span>
+            UK prices, updated <span className="font-mono-num">{checkedDate}</span>
           </span>
-          <span className="font-mono-num">Checked {checkedDate}</span>
         </div>
 
         {/* Floating large hero product photo */}
