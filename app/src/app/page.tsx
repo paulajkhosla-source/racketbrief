@@ -6,6 +6,8 @@ import type { SlimRacket } from "@/lib/slim";
 import { formatDateUk, SHAPE_LABEL } from "@/lib/format";
 import { HomeEntryCards } from "@/components/HomeEntryCards";
 import { HeroShowcase } from "@/components/HeroShowcase";
+import { GbTop10 } from "@/components/GbTop10";
+import { getGbTop10 } from "@/lib/gbTop10";
 import { RacketVisual } from "@/components/RacketVisual";
 import { CountUp } from "@/components/CountUp";
 import { CourtLinesHero } from "@/components/CourtLinesHero";
@@ -122,6 +124,7 @@ export default function HomePage() {
   const checkedDate = formatDateUk(report.lastRunDate);
   const todayUtc = new Date().toISOString().slice(0, 10);
   const showcase = pickDailyShowcase(cat.items, `${cat.generatedAt}|${todayUtc}`);
+  const gb = getGbTop10();
 
   const shapes: { key: Shape; tagline: string }[] = [
     { key: "round", tagline: "Biggest sweet spot, easiest control" },
@@ -183,6 +186,25 @@ export default function HomePage() {
             <HeroShowcase showcase={showcase} checkedDate={checkedDate} />
           </div>
         </div>
+      </section>
+
+      {/* What GB's top 10 play */}
+      <section aria-labelledby="gb-top10-heading" className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6">
+        <div className="mb-4">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-faint)]">
+            Ranked British players
+          </p>
+          <h2 id="gb-top10-heading" className="mt-1 font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">
+            What GB&apos;s top 10 play
+          </h2>
+        </div>
+        <GbTop10
+          men={gb.men}
+          women={gb.women}
+          rankingDateLabel={formatDateUk(gb.ranking.rankingDate)}
+          rankingSourceUrl={gb.ranking.sourceUrl}
+          basis={gb.ranking.basis}
+        />
       </section>
 
       {/* Three ways in */}

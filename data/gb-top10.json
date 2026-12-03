@@ -1,0 +1,163 @@
+{
+  "generatedAt": "2026-12-03",
+  "ranking": {
+    "basis": "GB ranking of British players, ordered by FIP world ranking (the list the LTA calls the 'GB ranking' on its British padel players page)",
+    "source": "StudyPadel British Professional Padel Rankings, from the weekly FIP ranking",
+    "sourceUrl": "https://www.studypadel.com/padel-by-country/uk",
+    "corroboratedBy": "https://www.ltapadel.org.uk/fan-zone/british-padel-players/",
+    "rankingDate": "2026-11-30",
+    "checked": "2026-12-03",
+    "note": "The LTA page shows the same top nine men and top ten women. Its men's #10 (Ethan Bardo) is stale against the 30 November list, which has Charlie Götke."
+  },
+  "alternateRanking": {
+    "name": "LTA Padel Rankings, Open (domestic, week 48-2026, updated 27 November 2026)",
+    "sourceUrl": "https://competitions.lta.org.uk/ranking/ranking.aspx?rid=305",
+    "men": ["Josep Aymerich Bellmunt", "Rafael Vega", "Manuel Valcarcel Sanchez", "Michael Tolman", "Rio Hanif", "Chris Salisbury", "Alfonso Patacho", "Ben Phillips", "Tom Davenport", "Alex Whitaker"],
+    "women": ["Ainhoa Rico", "Victoria Nicholas", "Eliza Pooley", "Chloe De La Mare", "Alice Keddie", "Laura Jackson", "Jasmine Dedakia", "Rosie Quirk", "Georgia Lawson", "Ceire Mullins"],
+    "note": "Not used for the homepage: a six-best-results domestic points table that differs a lot from the GB ranking above."
+  },
+  "men": [
+    {
+      "rank": 1, "player": "Christian Medina Murphy",
+      "racketBrand": null, "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "none",
+      "sourceUrl": "https://www.ltapadel.org.uk/fan-zone/british-padel-players/christian-medina-murphy/", "sourceDate": "2026-12-01", "checked": "2026-12-03",
+      "note": "Managed by R3 Sport (Bullpadel's UK distributor), but no source names his racket."
+    },
+    {
+      "rank": 2, "player": "Louie Harris",
+      "racketBrand": "NOX", "racketModel": "AT10 Genius 12K Attack", "catalogueId": "nox-at10-genius-attack-12k-alum-xtrem-2026", "linkNote": "2026 version",
+      "confidence": "medium",
+      "sourceUrl": "https://padelspeed.com/pages/ambassadors", "sourceDate": null, "checked": "2026-12-03",
+      "note": "His sponsor Padelspeed says he is 'armed with the NOX AT10 Genius 12K Attack' (page undated; it still calls him GB No. 5). NOX is also named as his sponsor on cortesport.co.uk/our-ambassadors/. Model year not stated, so the link goes to the 2026 version."
+    },
+    {
+      "rank": 3, "player": "Theodore Garton",
+      "racketBrand": "Joma", "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "low",
+      "sourceUrl": "https://ipadel.co.uk/Theo-Garton", "sourceDate": null, "checked": "2026-12-03",
+      "note": "Joma is listed first among his sponsors on an undated profile (ranked No 6 / world 446, so 2024 or 2025). No model named."
+    },
+    {
+      "rank": 4, "player": "Alexander Loughlan",
+      "racketBrand": "STIGA", "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "medium",
+      "sourceUrl": "https://www.linkedin.com/posts/alexander-loughlan_big-milestone-bigger-motivation-being-activity-7452338377716084736-YpyF", "sourceDate": "2026-04-21", "checked": "2026-12-03",
+      "note": "He thanks STIGA Sports among his partners (STIGA makes the Cybershape padel rackets). No model named."
+    },
+    {
+      "rank": 5, "player": "Jaime Lobo Wordsworth",
+      "racketBrand": null, "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "none",
+      "sourceUrl": "https://www.r3-sport.com/players/jamie-lobo-wordsworth/", "sourceDate": null, "checked": "2026-12-03",
+      "note": "On R3 Sport's roster; no racket named anywhere."
+    },
+    {
+      "rank": 6, "player": "Cameron Dollimore",
+      "racketBrand": "Wilson", "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "low",
+      "sourceUrl": "https://linkedin.com/in/cameron-dollimore-a535761a7", "sourceDate": null, "checked": "2026-12-03",
+      "note": "His LinkedIn profile says he represents Wilson in padel (seen via search snippet; the page would not load for a direct check). No model named."
+    },
+    {
+      "rank": 7, "player": "Samuel Jones",
+      "racketBrand": "HEAD", "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "low",
+      "sourceUrl": "https://www.samjonespadel.com/about", "sourceDate": null, "checked": "2026-12-03",
+      "note": "His own site says 'sponsored by HEAD since the age of 16' (HEAD announced the deal in 2017). He is also on R3 Sport's roster, so this may be out of date. A third-party site claims a Wilson Pro Staff Team; that site is auto-generated and was not used."
+    },
+    {
+      "rank": 8, "player": "Jake Bewley",
+      "racketBrand": "Oxdog", "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "medium",
+      "sourceUrl": "https://www.oxdogpadel.uk/news/jake-bewley-oxdog", "sourceDate": "2025-06-02", "checked": "2026-12-03",
+      "note": "Oxdog UK says he will compete with its rackets; no model named. Still listed on Oxdog UK's players page."
+    },
+    {
+      "rank": 9, "player": "Nikhil Mohindra",
+      "racketBrand": null, "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "none",
+      "sourceUrl": "https://www.r3-sport.com/about-us/", "sourceDate": null, "checked": "2026-12-03",
+      "note": "Co-founded R3 Sport (Bullpadel's UK distributor). A search summary credited him with a Bullpadel Vertex 04, but the PDHSports page it cited does not name him, so it is not used."
+    },
+    {
+      "rank": 10, "player": "Charlie Götke",
+      "racketBrand": null, "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "none",
+      "sourceUrl": "https://www.studypadel.com/players/charlie-gotke", "sourceDate": null, "checked": "2026-12-03",
+      "note": "No racket or sponsor found."
+    }
+  ],
+  "women": [
+    {
+      "rank": 1, "player": "Catherine Rose",
+      "racketBrand": "Bullpadel", "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "medium",
+      "sourceUrl": "https://www.ltapadel.org.uk/news/catherine-rose-wins-fip-silver-title-in-dubai/", "sourceDate": "2026-06-07", "checked": "2026-12-03",
+      "note": "She thanks Bullpadel among her sponsors. A 2027 Vertex 05 is the prize in a lesson draw with her, which does not show it is her match racket."
+    },
+    {
+      "rank": 2, "player": "Aimee Gibson",
+      "racketBrand": "Dunlop", "racketModel": "Galactica Pro LS", "catalogueId": "dunlop-galactica-pro-ls", "linkNote": null,
+      "confidence": "high",
+      "sourceUrl": "https://www.youtube.com/watch?v=Oi5HBXQvFsE", "sourceDate": null, "checked": "2026-12-03",
+      "note": "In a PDHSports interview she says she chose the Galactica Pro LS (365 g) over the Pro. The video is from the 2025 launch (undated); StudyPadel also lists a Dunlop Galactica. Dunlop publishes her results (5 October 2026)."
+    },
+    {
+      "rank": 3, "player": "Tia Louisa Norton",
+      "racketBrand": "NOX", "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "low",
+      "sourceUrl": "https://noxsport.com/en/blogs/noticias/tia-norton-jugadora-numero-uno-del-ranking-britanico-renueva-su-compromiso-con-nox", "sourceDate": "2022-04-20", "checked": "2026-12-03",
+      "note": "NOX renewed her until 2024. She joined R3 Sport in February 2026 (management); no later racket statement found."
+    },
+    {
+      "rank": 4, "player": "Lisa Rachel Phillips",
+      "racketBrand": "Babolat", "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "medium",
+      "sourceUrl": "https://www.linkedin.com/posts/lisa-phillips-68b616281_i-am-very-honoured-to-have-been-awarded-padel-activity-7294655911598391296-kSxA", "sourceDate": "2025-02-10", "checked": "2026-12-03",
+      "note": "She thanks Babolat among her sponsors. No model named."
+    },
+    {
+      "rank": 5, "player": "Laura Jackson",
+      "racketBrand": "Oxdog", "racketModel": "Ultimate Pro Light", "catalogueId": "oxdog-ultimate-pro-light-2026", "linkNote": "2026 version",
+      "confidence": "medium",
+      "sourceUrl": "https://www.oxdogpadel.uk/news/laura-jackson-joins-oxdog", "sourceDate": "2025-01-20", "checked": "2026-12-03",
+      "note": "Oxdog UK says she plays the Ultimate Pro Light (the 2025 model). Nearly two years old, and she remains on Oxdog UK's players page. The link goes to the 2026 version."
+    },
+    {
+      "rank": 6, "player": "Rosie Quirk",
+      "racketBrand": null, "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "none",
+      "sourceUrl": "https://www.padelfip.com/player/rosie-quirk/", "sourceDate": null, "checked": "2026-12-03",
+      "note": "No racket found. Macron (kit) is a clothing sponsor, not a racket maker."
+    },
+    {
+      "rank": 7, "player": "Abigail Tordoff",
+      "racketBrand": null, "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "none",
+      "sourceUrl": "https://thepadelpaper.com/tordoff-launches-set-padel-to-boost-female-participation/", "sourceDate": null, "checked": "2026-12-03",
+      "note": "No racket found."
+    },
+    {
+      "rank": 8, "player": "Olivia Çiftçi",
+      "racketBrand": null, "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "none",
+      "sourceUrl": "https://www.worldpadelnetwork.com/community-spotlight/olivia-ciftci/", "sourceDate": null, "checked": "2026-12-03",
+      "note": "No racket found."
+    },
+    {
+      "rank": 9, "player": "Chloe De La Mare",
+      "racketBrand": null, "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "none",
+      "sourceUrl": "https://thepadelpaper.com/chloe-liam-de-la-mare-padel-guernsey/", "sourceDate": null, "checked": "2026-12-03",
+      "note": "No racket found."
+    },
+    {
+      "rank": 10, "player": "Victoria Nicholas",
+      "racketBrand": "Raquex", "racketModel": null, "catalogueId": null, "linkNote": null,
+      "confidence": "medium",
+      "sourceUrl": "https://www.raquex.com/pages/raquex-players", "sourceDate": "2026-02-01", "checked": "2026-12-03",
+      "note": "Raquex lists her as one of its players (announced February 2026). No model named."
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "fs";
+import { getGbTop10, racketLabel, NOT_CONFIRMED, type GbPlayer } from "../app/src/lib/gbTop10";
+
+const rackets = (JSON.parse(readFileSync("data/catalogue/rackets.json", "utf8")) as { rackets: { id: string }[] }).rackets;
+const ids = new Set(rackets.map((r) => r.id));
+const gb = getGbTop10();
+const all: GbPlayer[] = [...gb.men, ...gb.women];
+const BANNED_HOSTS = /expresspadel|padelhq|starvie|tecnifibre\.com|kombat|babolat\.com|kuikma/i;
+
+describe("GB top 10 data", () => {
+  it("has ten ranked men and ten ranked women with unique names", () => {
+    for (const list of [gb.men, gb.women]) {
+      expect(list.map((p) => p.rank)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    }
+    expect(new Set(all.map((p) => p.player)).size).toBe(20);
+  });
+
+  it("dates the ranking and names its source", () => {
+    expect(gb.ranking.rankingDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(gb.ranking.sourceUrl).toMatch(/^https:\/\//);
+  });
+
+  it("gives every player a source URL, a checked date and a valid confidence", () => {
+    for (const p of all) {
+      expect(p.sourceUrl, p.player).toMatch(/^https:\/\//);
+      expect(p.checked, p.player).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(["high", "medium", "low", "none"]).toContain(p.confidence);
+      expect(p.sourceUrl, p.player).not.toMatch(BANNED_HOSTS);
+    }
+  });
+
+  it("never records a racket with no confidence, or a blank racket with confidence", () => {
+    for (const p of all) {
+      if (!p.racketBrand) {
+        expect(p.racketModel, p.player).toBeNull();
+        expect(p.catalogueId, p.player).toBeNull();
+        expect(p.confidence, p.player).toBe("none");
+      } else {
+        expect(p.confidence, p.player).not.toBe("none");
+      }
+    }
+  });
+
+  it("links only to rackets that exist in the catalogue, and only when a model is named", () => {
+    const linked = all.filter((p) => p.catalogueId);
+    expect(linked.length).toBeGreaterThan(0);
+    for (const p of linked) {
+      expect(ids.has(p.catalogueId as string), `${p.player} -> ${p.catalogueId}`).toBe(true);
+      expect(p.racketModel, p.player).toBeTruthy();
+    }
+  });
+
+  it("shows blanks as 'Not confirmed' and brand-only rackets without inventing a model", () => {
+    const blank = all.find((p) => !p.racketBrand)!;
+    expect(racketLabel(blank)).toEqual({ text: NOT_CONFIRMED, kind: "blank" });
+    const brandOnly = all.find((p) => p.racketBrand && !p.racketModel)!;
+    expect(racketLabel(brandOnly).text).toBe(`${brandOnly.racketBrand} (model not confirmed)`);
+    const full = all.find((p) => p.racketBrand && p.racketModel)!;
+    expect(racketLabel(full).text).toBe(`${full.racketBrand} ${full.racketModel}`);
+  });
+});
