@@ -138,7 +138,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative z-10 mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 sm:pb-16 sm:pt-16">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          <div className="rb-reveal space-y-5 lg:col-span-7 sm:space-y-7">
+          <div className="space-y-5 lg:col-span-7 sm:space-y-7">
             <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--ink-muted)] sm:text-xs">
               <span className="h-2 w-2 rounded-full bg-[var(--volt)] ring-2 ring-[var(--volt)]/30" aria-hidden="true" />
               Independent UK padel guide
@@ -205,7 +205,7 @@ export default function HomePage() {
           </div>
           <div className="lg:px-6">
             <dt className="sr-only">Price snapshot</dt>
-            <dd className="font-display text-3xl font-extrabold tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
+            <dd className="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
               {checkedDate}
             </dd>
             <dd className="mt-0.5 text-xs font-medium text-[var(--ink-muted)]">
@@ -260,7 +260,7 @@ export default function HomePage() {
             <span className="block font-display text-2xl font-extrabold tracking-[-0.03em] sm:text-3xl">
               Thinking of another racket?
             </span>
-            <span className="block text-sm text-white/75">See exactly what changes, side by side.</span>
+            <span className="block text-sm text-white/75">Compare specs, feel and UK price side by side.</span>
           </span>
           <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#ccff33] px-5 py-3 text-sm font-bold text-[#070d19] transition group-hover:bg-[#d8ff61]">
             Check the upgrade

@@ -222,6 +222,14 @@ body {
   animation: rb-reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.rb-reveal-2 {
+  animation-delay: 70ms;
+}
+
+.rb-reveal-3 {
+  animation-delay: 140ms;
+}
+
 /* Quiet underlined text link with a volt hover underline */
 .rb-link {
   text-decoration: underline;
@@ -249,12 +257,25 @@ body {
 
 .rb-details > summary::after {
   content: "+";
+  content: "+" / "";
   font-weight: 700;
   color: var(--ink-faint);
 }
 
 .rb-details[open] > summary::after {
   content: "\2212";
+  content: "\2212" / "";
+}
+
+/* Full-width expander header inside a card */
+.rb-details-block > summary {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.rb-details > summary:focus-visible {
+  outline-offset: -2px;
 }
 
 /* Focus rings for keyboard accessibility */
@@ -284,6 +305,7 @@ body {
   }
   /* No hover lift or zoom when motion is reduced */
   [class*="hover:-translate-y"]:hover,
+  [class*="active:scale"]:active,
   .group:hover [class*="group-hover:translate"],
   .group:hover [class*="group-hover:scale"],
   .group:hover img {

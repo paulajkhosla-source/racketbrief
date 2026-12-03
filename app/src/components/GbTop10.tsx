@@ -111,7 +111,7 @@ export function GbTop10({ men, women, rankingDateLabel, rankingSourceUrl, basis 
       ))}
 
       <p className="mt-4 text-xs font-medium text-[var(--ink-muted)]" data-testid="gb-top10-shown-note">
-        Showing players whose racket we&apos;ve confirmed; more as we confirm them.
+        Showing players whose racket we&apos;ve confirmed; more as we confirm them. &quot;Likely&quot; and &quot;Unsure&quot; are less certain.
       </p>
 
       <p className="mt-1 text-xs text-[var(--ink-muted)]" data-testid="gb-top10-note">
@@ -125,7 +125,7 @@ export function GbTop10({ men, women, rankingDateLabel, rankingSourceUrl, basis 
         <summary className="cursor-pointer font-semibold text-[var(--ink)]">Sources and how we confirm</summary>
         <p className="mt-2">
           Numbers are GB ranks, so gaps are players we haven&apos;t confirmed yet. Racket links go to RacketBrief pages.
-          Only rackets named by the brand or player are listed; &quot;Likely&quot; and &quot;Unsure&quot; are less certain.
+          Only rackets named by the brand or player are listed.
         </p>
         <p className="mt-2">{basis}.</p>
         <div className="mt-2 grid gap-x-8 gap-y-1 sm:grid-cols-2">

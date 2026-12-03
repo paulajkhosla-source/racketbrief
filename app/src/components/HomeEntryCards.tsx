@@ -1,8 +1,5 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Compass, HeartHandshake, Sparkles } from "lucide-react";
 
 const ENTRY_PATHS = [
@@ -29,21 +26,14 @@ const ENTRY_PATHS = [
   },
 ] as const;
 
+/** Server-rendered; the staggered fade-up is pure CSS and switches off under reduced motion. */
 export function HomeEntryCards() {
-  const reduce = useReducedMotion();
-
   return (
     <div className="grid gap-4 md:grid-cols-3 sm:gap-5">
       {ENTRY_PATHS.map((card, idx) => {
         const Icon = card.icon;
         return (
-          <motion.div
-            key={card.href}
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={reduce ? { duration: 0 } : { duration: 0.45, delay: 0.06 + idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
-            className="h-full"
-          >
+          <div key={card.href} className={`rb-reveal rb-reveal-${idx + 1} h-full`}>
             <Link
               href={card.href}
               className="group relative flex h-full min-h-[13rem] flex-col justify-between overflow-hidden rounded-3xl rb-card rb-card-glow p-6 hover:-translate-y-1 active:scale-[0.99] sm:min-h-[15rem] sm:p-8"
@@ -73,7 +63,7 @@ export function HomeEntryCards() {
                 </div>
               </div>
             </Link>
-          </motion.div>
+          </div>
         );
       })}
     </div>

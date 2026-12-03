@@ -476,7 +476,7 @@ export default async function RacketDetailPage({
 
           <details className="rb-details border-t border-[var(--border)] pt-5">
             <summary className="cursor-pointer font-display text-base font-bold text-[var(--ink)]">
-              Which rules produced each score
+              Which rules produced each score, plus feel words
             </summary>
             <div className="mt-4 space-y-5">
               <p className="text-xs text-[var(--ink-muted)]">
@@ -565,19 +565,20 @@ export default async function RacketDetailPage({
 
         {/* Full Spec Table with Provenance */}
         <section aria-labelledby="spec-table-heading" className="rounded-3xl rb-card overflow-hidden">
-          <details className="rb-details">
-          <summary className="cursor-pointer p-6 sm:px-8">
-            <span className="block">
-              <h2
-                id="spec-table-heading"
-                className="font-display text-xl font-extrabold tracking-[-0.02em] text-[var(--ink)] sm:text-2xl"
-              >
-                Published specifications &amp; provenance
-              </h2>
-              <span className="mt-1 block text-xs text-[var(--ink-muted)]">
-                {publishedSpecCount} of {SPEC_ORDER.length} specs published · each links to its source · unknowns marked
-              </span>
-            </span>
+          <div className="p-6 sm:px-8">
+            <h2
+              id="spec-table-heading"
+              className="font-display text-xl font-extrabold tracking-[-0.02em] text-[var(--ink)] sm:text-2xl"
+            >
+              Published specifications &amp; provenance
+            </h2>
+            <p className="mt-1 text-xs text-[var(--ink-muted)]">
+              {publishedSpecCount} of {SPEC_ORDER.length} specs published. Each links to its source; unknowns are marked.
+            </p>
+          </div>
+          <details className="rb-details rb-details-block border-t border-[var(--border)]">
+          <summary className="cursor-pointer px-6 py-4 text-sm font-semibold text-[var(--ink)] sm:px-8">
+            Show every spec, source and date
           </summary>
 
           <div className="overflow-x-auto">
@@ -752,7 +753,7 @@ export default async function RacketDetailPage({
         <section aria-labelledby="switch-heading" className="space-y-3 rounded-3xl rb-card p-5 sm:p-6" data-testid="switch-section">
           <h2 id="switch-heading" className="font-display text-xl font-extrabold tracking-[-0.02em] text-[var(--ink)]">Thinking of switching from this?</h2>
           <p className="text-sm text-[var(--ink-muted)]">
-            See what changes, side by side.
+            Compare specs, feel and UK price side by side.
           </p>
           <div className="flex flex-wrap gap-2">
             <Link
