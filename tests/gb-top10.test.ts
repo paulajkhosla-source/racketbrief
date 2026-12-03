@@ -75,4 +75,21 @@ describe("GB top 10 data", () => {
     expect(b.racketModel).toBe("Ultimate Tour");
     expect(b.catalogueId).toBeNull();
   });
+  it("records Tia Norton's spoken NOX Genius 12K without linking a guessed catalogue year", () => {
+    const t = gb.women.find((p) => p.player === "Tia Louisa Norton")!;
+    expect(t.racketBrand).toBe("NOX");
+    expect(t.racketModel).toBe("AT10 Genius 12K");
+    expect(t.catalogueId).toBeNull();
+    expect(t.confidence).toBe("medium");
+    expect(t.sourceUrl).toContain("youtube.com");
+    expect(t.sourceDate).toBe("2025-10-18");
+  });
+
+  it("shows Abigail Tordoff as Wilson (brand only) from her own channel", () => {
+    const a = gb.women.find((p) => p.player === "Abigail Tordoff")!;
+    expect(a.racketBrand).toBe("Wilson");
+    expect(a.racketModel).toBeNull();
+    expect(a.confidence).toBe("medium");
+    expect(a.sourceUrl).toContain("youtube.com");
+  });
 });

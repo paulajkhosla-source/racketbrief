@@ -128,7 +128,7 @@
       "sourceUrl": "https://www.samjonespadel.com/about",
       "sourceDate": null,
       "checked": "2026-12-03",
-      "note": "His own site says 'sponsored by HEAD since the age of 16' (HEAD announced the deal in June 2017). He is also on R3 Sport's roster, so this may be out of date. A third-party site claiming a Wilson Pro Staff Team is auto-generated and was not used."
+      "note": "His own site says 'sponsored by HEAD since the age of 16' (HEAD announced the deal in June 2017). He is also on R3 Sport's roster, so this may be out of date. A third-party site claiming a Wilson Pro Staff Team is auto-generated and was not used. In a Padel United UK piece (2 Jul 2022) he named the HEAD Alpha Elite as his favourite and the one he was using then; that is too old to show his current racket, so no model is shown. His August 2026 coaching video with EverythingPadel promotes an EP x Pallap racket in its description only, which says nothing about what he plays."
     },
     {
       "rank": 8,
@@ -183,7 +183,7 @@
       "sourceUrl": "https://www.ltapadel.org.uk/news/catherine-rose-wins-fip-silver-title-in-dubai/",
       "sourceDate": "2026-06-07",
       "checked": "2026-12-03",
-      "note": "She thanks Bullpadel among her sponsors. A 2027 Vertex 05 is the prize in a lesson draw with her, which does not show it is her match racket."
+      "note": "She thanks Bullpadel among her sponsors. A 2027 Vertex 05 is the prize in a lesson draw with her, which does not show it is her match racket. On Bricks to Riches (29 Jun 2026) she names R3 Sport's owner as a sponsor, with no racket named."
     },
     {
       "rank": 2,
@@ -202,14 +202,14 @@
       "rank": 3,
       "player": "Tia Louisa Norton",
       "racketBrand": "NOX",
-      "racketModel": null,
+      "racketModel": "AT10 Genius 12K",
       "catalogueId": null,
       "linkNote": null,
-      "confidence": "low",
-      "sourceUrl": "https://noxsport.com/en/blogs/noticias/tia-norton-jugadora-numero-uno-del-ranking-britanico-renueva-su-compromiso-con-nox",
-      "sourceDate": "2022-04-20",
+      "confidence": "medium",
+      "sourceUrl": "https://www.youtube.com/shorts/pM4Ak9SAuIY",
+      "sourceDate": "2025-10-18",
       "checked": "2026-12-03",
-      "note": "NOX renewed her until 2024 and signed her in 2023; she joined R3 Sport in February 2026 (management). No later racket statement. A third-party site claiming a HEAD Gravity Team Light is auto-generated and was not used."
+      "note": "In a LivePadel YouTube short (18 Oct 2025) she says, on camera, that her racket is the Agustín Tapia Genius in 12K carbon, 'probably my favorite racket I've ever used from Nox'. The year of the model is not stated, so it is not linked to a catalogue page (the auto-transcript reads the model number as '8.1', which was not used). Medium, not high: the statement is 14 months old, and she joined R3 Sport (Bullpadel's UK distributor) for management in February 2026. A third-party site claiming a HEAD Gravity Team Light is auto-generated and was not used."
     },
     {
       "rank": 4,
@@ -248,20 +248,20 @@
       "sourceUrl": "https://www.linkedin.com/posts/andreafontana76_macron-becomeyourownhero-macronpeople-activity-7477396676446646272-1lGx",
       "sourceDate": null,
       "checked": "2026-12-03",
-      "note": "No racket found. Macron welcomed her in mid-2026 (kit partner; the announcement names no racket)."
+      "note": "No racket found. Macron welcomed her in mid-2026 (kit partner; the announcement names no racket). A 13 Oct 2026 EverythingPadel video of a match with her carries a Bullpadel Vertex 05 2027 store link in its description, which is a shop promotion, not a statement about her racket, so it was not used."
     },
     {
       "rank": 7,
       "player": "Abigail Tordoff",
-      "racketBrand": null,
+      "racketBrand": "Wilson",
       "racketModel": null,
       "catalogueId": null,
       "linkNote": null,
-      "confidence": "none",
-      "sourceUrl": "https://thepadelpaper.com/tordoff-launches-set-padel-to-boost-female-participation/",
-      "sourceDate": null,
+      "confidence": "medium",
+      "sourceUrl": "https://www.youtube.com/watch?v=Kr8_N-7MehQ",
+      "sourceDate": "2026-08-01",
       "checked": "2026-12-03",
-      "note": "No racket found. A third-party site claiming a HEAD Flash Lady is auto-generated and was not used."
+      "note": "Her own YouTube channel titles two videos 'Wearing and playing with @wilson' (19 Jul and 1 Aug 2026, the second with a discount code). That names the brand but not a racket model, and 'wearing and playing' could also cover Wilson kit, so medium rather than high. A third-party site claiming a HEAD Flash Lady is auto-generated and was not used."
     },
     {
       "rank": 8,
@@ -274,7 +274,7 @@
       "sourceUrl": "https://www.worldpadelnetwork.com/community-spotlight/olivia-ciftci/",
       "sourceDate": null,
       "checked": "2026-12-03",
-      "note": "No racket found."
+      "note": "No racket found. Two 2026 podcast interviews (Bricks to Riches, 12 Jul; Girls Like Me, 13 May) mention a first sponsorship but name no brand or racket."
     },
     {
       "rank": 9,
@@ -300,7 +300,7 @@
       "sourceUrl": "https://www.raquex.com/pages/raquex-players",
       "sourceDate": "2026-02-01",
       "checked": "2026-12-03",
-      "note": "Raquex lists her as one of its players (announced February 2026). No model named."
+      "note": "Raquex lists her as one of its players (announced February 2026). No model named. Raquex's own YouTube post (8 Feb 2026) says the same."
     }
   ]
 }
