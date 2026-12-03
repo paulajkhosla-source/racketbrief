@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, Eye, Scale, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Eye, Scale, ShieldCheck } from "lucide-react";
 import { getCatalogueReport, getSlimCatalogue } from "@/lib/catalogue";
 import type { SlimRacket } from "@/lib/slim";
 import { formatDateUk, SHAPE_LABEL } from "@/lib/format";
@@ -10,7 +10,6 @@ import { GbTop10 } from "@/components/GbTop10";
 import { getGbDisplay, getGbTop10 } from "@/lib/gbTop10";
 import { RacketVisual } from "@/components/RacketVisual";
 import { CountUp } from "@/components/CountUp";
-import { CourtLinesHero } from "@/components/CourtLinesHero";
 import type { Shape } from "@engine/types";
 import type { Metadata } from "next";
 import { getBrandPages, getGuidePages } from "@/lib/seo";
@@ -136,66 +135,150 @@ export default function HomePage() {
 
   return (
     <div className="court-mesh relative">
-      <CourtLinesHero />
+      {/* Hero */}
+      <section className="relative z-10 mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 sm:pb-16 sm:pt-16">
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="rb-reveal space-y-5 lg:col-span-7 sm:space-y-7">
+            <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--ink-muted)] sm:text-xs">
+              <span className="h-2 w-2 rounded-full bg-[var(--volt)] ring-2 ring-[var(--volt)]/30" aria-hidden="true" />
+              Independent UK padel guide
+            </p>
 
-      {/* Showpiece Hero — headline + CTA + glowing racket visible in first viewport on mobile & desktop */}
-      <section className="relative z-10 mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6 sm:pb-12 sm:pt-14">
-        <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7 space-y-4 sm:space-y-6">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-1 text-[11px] sm:text-xs font-medium text-[var(--ink-muted)] shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-[var(--volt)] ring-2 ring-[var(--volt)]/30" />
-              <span>Independent UK padel guide</span>
-              <span className="text-[var(--ink-faint)]">·</span>
-              <span className="font-mono-num text-[var(--ink)]">Rules choose, not sponsors</span>
-            </div>
-
-            <h1 className="font-display text-[2.55rem] font-extrabold leading-[0.95] tracking-[-0.04em] text-[var(--ink)] sm:text-6xl lg:text-[clamp(3.75rem,5.4vw,5.4rem)]">
+            <h1 className="font-display text-[2.75rem] font-extrabold leading-[0.92] tracking-[-0.045em] text-[var(--ink)] sm:text-7xl lg:text-[clamp(4rem,6vw,6rem)]">
               Find the right padel racket in{" "}
               <span className="relative inline-block">
                 <span className="relative z-10">plain English.</span>
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-1 -z-0 h-3 sm:h-4 rounded-sm bg-[var(--volt)]/70 dark:bg-[var(--volt)]/35"
+                  className="absolute inset-x-0 bottom-1 -z-0 h-3 rounded-sm bg-[var(--volt)] sm:bottom-2 sm:h-4 dark:bg-[var(--volt)]/40"
                 />
               </span>
             </h1>
 
-            <p className="max-w-xl text-sm leading-relaxed text-[var(--ink-muted)] sm:text-lg">
-              Tell us the racket you love, or how you play, and we&apos;ll tell you in plain
-              English what to buy in the UK today, why it fits, and what you give up.
+            <p className="max-w-lg text-base leading-relaxed text-[var(--ink-muted)] sm:text-xl">
+              What to buy in the UK, why it fits, and what you give up.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/#find-options"
-                className="inline-flex items-center gap-2 rounded-2xl bg-[var(--volt)] px-5 py-3 sm:px-6 sm:py-3.5 text-sm font-bold text-[var(--volt-ink)] shadow-sm transition hover:bg-[var(--volt-hover)]"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--volt)] px-6 py-3.5 text-sm font-bold text-[var(--volt-ink)] shadow-[0_10px_30px_-12px_rgba(132,204,22,0.7)] transition hover:-translate-y-0.5 hover:bg-[var(--volt-hover)] sm:px-7 sm:py-4 sm:text-base"
               >
                 Find my racket
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/rackets"
-                className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-3 sm:px-5 sm:py-3.5 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--ink)]/35"
+                className="rb-link inline-flex items-center gap-1 px-2 py-3 text-sm font-semibold text-[var(--ink)] sm:text-base"
               >
                 Browse {report.rackets} rackets
               </Link>
             </div>
           </div>
 
-          {/* Right showpiece: large parallax hero racket + fanned 3-card stack */}
           <div className="lg:col-span-5">
             <HeroShowcase showcase={showcase} checkedDate={checkedDate} />
           </div>
         </div>
       </section>
 
+      {/* Catalogue facts strip */}
+      <section aria-label="Catalogue facts" className="relative z-10 border-y border-[var(--border)] bg-[var(--bg-elevated)]/60">
+        <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-5 px-4 py-6 sm:px-6 lg:grid-cols-4 lg:divide-x lg:divide-[var(--border)]">
+          <div className="lg:pr-6">
+            <dt className="sr-only">Rackets tracked</dt>
+            <dd className="font-display text-3xl font-extrabold tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
+              <CountUp value={report.rackets} />
+            </dd>
+            <dd className="mt-0.5 text-xs font-medium text-[var(--ink-muted)]">
+              rackets · {report.withUkInStockPrice} with a UK price
+            </dd>
+          </div>
+          <div className="lg:px-6">
+            <dt className="sr-only">Brands</dt>
+            <dd className="font-display text-3xl font-extrabold tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
+              <CountUp value={report.brands} durationMs={550} />
+            </dd>
+            <dd className="mt-0.5 text-xs font-medium text-[var(--ink-muted)]">
+              brands · {report.sourcesCount} public {report.sourcesCount === 1 ? "source" : "sources"}
+            </dd>
+          </div>
+          <div className="lg:px-6">
+            <dt className="sr-only">Price snapshot</dt>
+            <dd className="font-display text-3xl font-extrabold tracking-[-0.03em] text-[var(--ink)] sm:text-4xl">
+              {checkedDate}
+            </dd>
+            <dd className="mt-0.5 text-xs font-medium text-[var(--ink-muted)]">
+              {cat.isSample ? "Sample catalogue preview" : "UK prices checked"}
+            </dd>
+          </div>
+          <div className="lg:pl-6">
+            <dt className="sr-only">Editorial policy</dt>
+            <dd className="flex items-start gap-2 font-display text-lg font-extrabold leading-tight tracking-[-0.02em] text-[var(--ink)] sm:text-xl lg:pt-1">
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[var(--ink)]" aria-hidden="true" />
+              No brand pays to be listed
+            </dd>
+            <dd className="mt-1 text-xs">
+              <Link href="/disclosure" className="rb-link font-semibold text-[var(--ink)]">
+                Our disclosure
+              </Link>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      {/* Four ways in: first racket, upgrade quiz, like-my-racket, and upgrade check */}
+      <section
+        id="find-options"
+        aria-labelledby="ways-in-heading"
+        className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6 sm:py-20"
+      >
+        <div className="mb-8 sm:mb-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--ink-faint)] sm:text-xs">
+            Start here
+          </p>
+          <h2
+            id="ways-in-heading"
+            className="mt-2 font-display text-3xl font-extrabold tracking-[-0.035em] text-[var(--ink)] sm:text-5xl"
+          >
+            Three quick ways to a shortlist
+          </h2>
+        </div>
+
+        <HomeEntryCards />
+
+        <Link
+          href="/upgrade"
+          data-testid="home-upgrade-link"
+          className="group mt-4 flex flex-wrap items-center justify-between gap-5 rounded-3xl bg-[#0a1628] px-6 py-7 text-white transition hover:-translate-y-0.5 sm:mt-5 sm:px-9 sm:py-8 dark:border dark:border-[var(--border-strong)] dark:bg-[var(--bg-elevated)]"
+        >
+          <span className="space-y-1.5">
+            <span className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[#ccff33] sm:text-xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#ccff33]" aria-hidden="true" />
+              Upgrade check
+            </span>
+            <span className="block font-display text-2xl font-extrabold tracking-[-0.03em] sm:text-3xl">
+              Thinking of another racket?
+            </span>
+            <span className="block text-sm text-white/75">See exactly what changes, side by side.</span>
+          </span>
+          <span className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#ccff33] px-5 py-3 text-sm font-bold text-[#070d19] transition group-hover:bg-[#d8ff61]">
+            Check the upgrade
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </span>
+        </Link>
+      </section>
+
       {/* What GB's top players use */}
-      <section aria-labelledby="gb-top10-heading" className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6">
-        <div className="mb-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-faint)]">
+      <section
+        aria-labelledby="gb-top10-heading"
+        className="relative z-10 mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-20"
+      >
+        <div className="mb-6 sm:mb-8">
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--ink-faint)] sm:text-xs">
             Ranked British players
           </p>
-          <h2 id="gb-top10-heading" className="mt-1 font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">
+          <h2 id="gb-top10-heading" className="mt-2 font-display text-3xl font-extrabold tracking-[-0.035em] text-[var(--ink)] sm:text-5xl">
             What GB&apos;s top players use
           </h2>
         </div>
@@ -208,205 +291,109 @@ export default function HomePage() {
         />
       </section>
 
-      {/* Four ways in: first racket, upgrade quiz, like-my-racket, and upgrade check */}
-      <section
-        id="find-options"
-        aria-labelledby="ways-in-heading"
-        className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-4 py-8 sm:px-6"
-      >
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+      {/* Browse by shape */}
+      <section aria-labelledby="shapes-heading" className="relative z-10 mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-20">
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-faint)]">
-              Choose your starting point
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--ink-faint)] sm:text-xs">
+              Browse by shape
             </p>
-            <h2
-              id="ways-in-heading"
-              className="mt-1 font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl"
+            <h2 id="shapes-heading" className="mt-2 font-display text-3xl font-extrabold tracking-[-0.035em] text-[var(--ink)] sm:text-5xl">
+              Four shapes, four feels.
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-5">
+            <Link href="/how-we-rank" className="rb-link inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ink)]">
+              <Eye className="h-4 w-4" aria-hidden="true" />
+              How we rank
+            </Link>
+            <Link href="/compare" className="rb-link inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ink)]">
+              <Scale className="h-4 w-4" aria-hidden="true" />
+              Compare
+            </Link>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {shapes.map((s) => (
+            <Link
+              key={s.key}
+              href={`/rackets?shape=${s.key}`}
+              className="group flex flex-col items-center rounded-3xl rb-card rb-card-glow px-4 pb-5 pt-6 text-center hover:-translate-y-0.5"
             >
-              Three quick ways to a shortlist
-            </h2>
-          </div>
-          <p className="text-sm text-[var(--ink-muted)]">
-            Every recommendation is deterministic and shareable via its URL.
+              <RacketVisual
+                id={`shape-showcase-${s.key}`}
+                brand={
+                  s.key === "round"
+                    ? "HEAD"
+                    : s.key === "diamond"
+                      ? "Bullpadel"
+                      : s.key === "hybrid"
+                        ? "StarVie"
+                        : "NOX"
+                }
+                model={SHAPE_LABEL[s.key]}
+                shape={s.key}
+                surface={
+                  s.key === "diamond"
+                    ? "rough_3d"
+                    : s.key === "teardrop"
+                      ? "rough_sand"
+                      : "smooth"
+                }
+                face={s.key === "round" ? "hybrid" : "carbon"}
+                size="sm"
+                className="transition-transform duration-300 group-hover:scale-105"
+              />
+              <span className="mt-4 font-display text-lg font-extrabold tracking-[-0.02em] text-[var(--ink)]">
+                {SHAPE_LABEL[s.key]}
+              </span>
+              <span className="mt-0.5 text-xs text-[var(--ink-muted)]">{s.tagline}</span>
+            </Link>
+          ))}
+        </div>
+
+        <details className="rb-details mt-5 max-w-2xl text-sm text-[var(--ink-muted)]">
+          <summary className="cursor-pointer font-semibold text-[var(--ink)]">Why trust a rules engine?</summary>
+          <p className="mt-2 leading-relaxed">
+            Most racket guides recycle marketing copy. RacketBrief reads published geometry,
+            materials and UK shop prices, applies a transparent scoring model, and shows every
+            drawback alongside every strength. Every recommendation is deterministic and
+            shareable via its URL.
           </p>
-        </div>
-
-        <HomeEntryCards />
-
-        <Link
-          href="/upgrade"
-          data-testid="home-upgrade-link"
-          className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-3xl rb-card px-6 py-5 hover:-translate-y-0.5"
-        >
-          <span>
-            <span className="block text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">Upgrade check</span>
-            <span className="block font-display text-lg font-bold text-[var(--ink)]">I have a racket and I&apos;m thinking of buying another</span>
-            <span className="block text-sm text-[var(--ink-muted)]">See what changes: balance, weight, stiffness, sweet spot, power, control and price.</span>
-          </span>
-          <span className="text-sm font-bold text-[var(--accent)]">Check the upgrade →</span>
-        </Link>
-      </section>
-
-      {/* Transparency / Catalogue Trust Strip powered by report.json */}
-      <section aria-label="Catalogue facts" className="relative z-10 mx-auto max-w-6xl px-4 py-6 sm:px-6">
-        <div className="rounded-3xl rb-card px-6 py-5">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 min-w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] px-2 text-sm font-bold text-[var(--ink)]">
-                <CountUp value={report.rackets} />
-              </span>
-              <div>
-                <div className="text-sm font-semibold text-[var(--ink)]">
-                  <CountUp value={report.rackets} />{" "}
-                  {report.rackets === 1 ? "racket" : "rackets"} tracked
-                </div>
-                <div className="text-xs text-[var(--ink-muted)]">
-                  {report.withUkInStockPrice} with UK in-stock price
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 min-w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] px-2 text-sm font-bold text-[var(--ink)]">
-                <CountUp value={report.brands} durationMs={550} />
-              </span>
-              <div>
-                <div className="text-sm font-semibold text-[var(--ink)]">
-                  {report.brands} {report.brands === 1 ? "brand" : "brands"}
-                </div>
-                <div className="text-xs text-[var(--ink-muted)]">
-                  Across {report.sourcesCount} public{" "}
-                  {report.sourcesCount === 1 ? "source" : "sources"}
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--emerald-soft)] text-[var(--emerald)]">
-                <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div>
-                <div className="text-sm font-semibold text-[var(--ink)]">
-                  Prices checked on {checkedDate}
-                </div>
-                <div className="text-xs text-[var(--ink-muted)]">
-                  {cat.isSample ? "Sample catalogue preview" : "Dated UK retailer snapshot"}
-                </div>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-3">
-              <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--volt)] text-[var(--volt-ink)]">
-                <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-              </span>
-              <div>
-                <div className="text-sm font-semibold text-[var(--ink)]">
-                  No brand pays to be listed
-                </div>
-                <Link
-                  href="/disclosure"
-                  className="text-xs font-medium text-[var(--accent)] hover:underline"
-                >
-                  Read our disclosure →
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Editorial pillars + Browse by shape */}
-      <section className="relative z-10 mx-auto max-w-6xl px-4 pb-8 pt-10 sm:px-6">
-        <div className="grid gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-5 space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-faint)]">
-              Why trust a rules engine
-            </p>
-            <h2 className="font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">
-              Coach-like honesty, with all the working shown.
-            </h2>
-            <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
-              Most racket guides recycle marketing copy. RacketBrief reads published geometry,
-              materials and UK shop prices, applies a transparent scoring model, and shows every
-              drawback alongside every strength.
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                href="/how-we-rank"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline"
-              >
-                <Eye className="h-4 w-4" aria-hidden="true" />
-                Inspect the feel rules &amp; weights
-              </Link>
-              <Link
-                href="/compare"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--ink)] hover:underline"
-              >
-                <Scale className="h-4 w-4" aria-hidden="true" />
-                Open side-by-side compare
-              </Link>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
-            {shapes.map((s) => (
-              <Link
-                key={s.key}
-                href={`/rackets?shape=${s.key}`}
-                className="group flex flex-col items-center rounded-2xl rb-card rb-card-glow p-4 text-center hover:-translate-y-0.5"
-              >
-                <RacketVisual
-                  id={`shape-showcase-${s.key}`}
-                  brand={
-                    s.key === "round"
-                      ? "HEAD"
-                      : s.key === "diamond"
-                        ? "Bullpadel"
-                        : s.key === "hybrid"
-                          ? "StarVie"
-                          : "NOX"
-                  }
-                  model={SHAPE_LABEL[s.key]}
-                  shape={s.key}
-                  surface={
-                    s.key === "diamond"
-                      ? "rough_3d"
-                      : s.key === "teardrop"
-                        ? "rough_sand"
-                        : "smooth"
-                  }
-                  face={s.key === "round" ? "hybrid" : "carbon"}
-                  size="sm"
-                  className="transition-transform duration-200 group-hover:scale-105"
-                />
-                <span className="mt-3 font-display text-sm font-bold text-[var(--ink)]">
-                  {SHAPE_LABEL[s.key]}
-                </span>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--ink-faint)]">
-                  Shape diagram
-                </span>
-                <span className="mt-1 text-[11px] leading-snug text-[var(--ink-muted)]">
-                  {s.tagline}
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
+        </details>
       </section>
 
       {/* Popular UK searches: internal links to the static buying guides */}
-      <section aria-labelledby="guides-heading" className="relative z-10 mx-auto max-w-6xl px-4 pb-8 pt-6 sm:px-6">
-        <div className="space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-faint)]">UK buying guides</p>
-          <h2 id="guides-heading" className="font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">
-            Popular UK racket searches, answered from the data.
-          </h2>
-          <ul className="flex flex-wrap gap-2">
-            {guides.map((g) => (
+      <section aria-labelledby="guides-heading" className="relative z-10 mx-auto max-w-6xl px-4 pb-14 sm:px-6 sm:pb-20">
+        <h2 id="guides-heading" className="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)] sm:text-3xl">
+          Popular UK searches
+        </h2>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {guides.slice(0, 6).map((g) => (
+            <li key={g.slug}>
+              <Link
+                href={g.path}
+                className="inline-block rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--ink)]/40"
+              >
+                {g.h1.replace(/ \(UK\)$/, "").replace(/^Best padel rackets /, "Best ")}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link href="/best" className="rb-link inline-block px-3 py-2 text-sm font-semibold text-[var(--ink)]">
+              All guides
+            </Link>
+          </li>
+        </ul>
+        <details className="rb-details mt-3 text-sm">
+          <summary className="cursor-pointer font-semibold text-[var(--ink-muted)]">More guides and brands</summary>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {guides.slice(6).map((g) => (
               <li key={g.slug}>
                 <Link
                   href={g.path}
-                  className="inline-block rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
+                  className="inline-block rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--ink)]"
                 >
                   {g.h1.replace(/ \(UK\)$/, "")}
                 </Link>
@@ -422,13 +409,8 @@ export default function HomePage() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link href="/best" className="inline-block px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] hover:underline">
-                All guides and comparisons
-              </Link>
-            </li>
           </ul>
-        </div>
+        </details>
       </section>
 
       <JsonLd

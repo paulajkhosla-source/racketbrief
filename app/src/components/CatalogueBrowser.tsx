@@ -41,7 +41,6 @@ import {
 import { RacketPhoto } from "./RacketPhoto";
 import { CompareButton } from "./CompareButton";
 import { ConflictBadge } from "./Badges";
-import { TiltCard } from "./TiltCard";
 
 const PAGE_SIZE = 24;
 
@@ -814,8 +813,8 @@ export function CatalogueBrowser({
                 ].filter(Boolean) as string[];
 
                 return (
-                  <TiltCard key={r.id} className="h-full">
-                    <article className="group relative flex h-full flex-col justify-between rounded-2xl sm:rounded-3xl rb-card rb-card-glow p-3 sm:p-4">
+                  <div key={r.id} className="h-full">
+                    <article className="group relative flex h-full flex-col justify-between rounded-2xl sm:rounded-3xl rb-card rb-card-glow p-3 sm:p-4 hover:-translate-y-1">
                       {/* Compare icon button positioned cleanly top-right above card link */}
                       <div className="absolute right-4 top-4 z-20 sm:right-5 sm:top-5">
                         <CompareButton
@@ -836,7 +835,7 @@ export function CatalogueBrowser({
                         className="flex h-full flex-col justify-between focus-visible:rounded-2xl"
                       >
                         <div>
-                          <div className="mb-2.5">
+                          <div className="mb-3 overflow-hidden rounded-xl sm:rounded-2xl [&_img]:transition-transform [&_img]:duration-300 group-hover:[&_img]:scale-[1.04]">
                             <RacketPhoto
                               brand={r.brand}
                               model={r.model}
@@ -864,9 +863,9 @@ export function CatalogueBrowser({
                             </span>
                           </div>
 
-                          {/* Up to 3 crisp chips */}
+                          {/* Up to 2 crisp chips */}
                           <div className="mt-2 flex flex-wrap gap-1">
-                            {topThreeChips.slice(0, 3).map((chip) => (
+                            {topThreeChips.slice(0, 2).map((chip) => (
                               <span
                                 key={chip}
                                 className="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-[var(--ink-muted)]"
@@ -912,7 +911,7 @@ export function CatalogueBrowser({
                         </div>
                       </Link>
                     </article>
-                  </TiltCard>
+                  </div>
                 );
               })}
             </div>

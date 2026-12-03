@@ -26,16 +26,16 @@ function Row({ p, category }: { p: GbDisplayPlayer; category: Tab }) {
     <li
       data-testid="gb-top10-row"
       data-kind={label.kind}
-      className={`flex items-start gap-3 border-t border-[var(--border)] px-4 py-2.5 first:border-t-0 sm:items-center sm:px-5 ${label.kind === "model" ? "" : "opacity-80"}`}
+      className={`flex items-start gap-3 border-t border-[var(--border)] px-4 py-3.5 first:border-t-0 sm:items-center sm:px-6 sm:py-4 ${label.kind === "model" ? "" : "opacity-80"}`}
     >
       <span
         data-testid="gb-top10-rank"
-        className="font-mono-num mt-0.5 w-8 shrink-0 text-right text-sm font-bold text-[var(--ink-faint)] sm:mt-0"
+        className="font-mono-num mt-0.5 w-9 shrink-0 text-right text-sm font-extrabold text-[var(--ink-faint)] sm:mt-0"
       >
         {rankTag(category, p.rank)}
       </span>
       <div className="min-w-0 flex-1 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-center sm:gap-4">
-        <div className={`truncate text-sm text-[var(--ink)] ${label.kind === "model" ? "font-semibold" : "font-medium"}`}>{p.player}</div>
+        <div className={`truncate text-[15px] text-[var(--ink)] ${label.kind === "model" ? "font-semibold" : "font-medium"}`}>{p.player}</div>
         <div className="min-w-0 text-sm">
           {p.catalogueId ? (
             <Link
@@ -71,7 +71,7 @@ export function GbTop10({ men, women, rankingDateLabel, rankingSourceUrl, basis 
 
   return (
     <div>
-      <div role="tablist" aria-label="GB top players by category" className="mb-3 inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-1">
+      <div role="tablist" aria-label="GB top players by category" className="mb-4 inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-1">
         {tabs.map((t) => (
           <button
             key={t.key}
@@ -81,7 +81,7 @@ export function GbTop10({ men, women, rankingDateLabel, rankingSourceUrl, basis 
             aria-selected={tab === t.key}
             aria-controls={`gb-panel-${t.key}`}
             onClick={() => setTab(t.key)}
-            className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
+            className={`rounded-full px-5 py-2 text-sm font-bold transition ${
               tab === t.key
                 ? "bg-[var(--volt)] text-[var(--volt-ink)] shadow-sm"
                 : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
@@ -110,22 +110,23 @@ export function GbTop10({ men, women, rankingDateLabel, rankingSourceUrl, basis 
         </div>
       ))}
 
-      <p className="mt-3 text-xs font-medium text-[var(--ink-muted)]" data-testid="gb-top10-shown-note">
-        Showing players whose racket we&apos;ve confirmed; more as we confirm them. Numbers are GB ranks, so gaps are players we
-        haven&apos;t confirmed yet.
+      <p className="mt-4 text-xs font-medium text-[var(--ink-muted)]" data-testid="gb-top10-shown-note">
+        Showing players whose racket we&apos;ve confirmed; more as we confirm them.
       </p>
 
-      <p className="mt-1.5 text-xs text-[var(--ink-muted)]" data-testid="gb-top10-note">
+      <p className="mt-1 text-xs text-[var(--ink-muted)]" data-testid="gb-top10-note">
         Rankings: GB ranking (FIP), as of {rankingDateLabel}.{" "}
         <a href={rankingSourceUrl} rel="noopener noreferrer" className="font-medium text-[var(--accent)] hover:underline">
           Ranking source
         </a>
-        . Racket links go to RacketBrief pages. Only rackets named by the brand or player are listed; &quot;Likely&quot; and
-        &quot;Unsure&quot; are less certain.
       </p>
 
-      <details className="mt-2 text-xs text-[var(--ink-muted)]" data-testid="gb-top10-sources">
-        <summary className="cursor-pointer font-semibold text-[var(--accent)]">Sources for the players shown</summary>
+      <details className="rb-details mt-2 text-xs text-[var(--ink-muted)]" data-testid="gb-top10-sources">
+        <summary className="cursor-pointer font-semibold text-[var(--ink)]">Sources and how we confirm</summary>
+        <p className="mt-2">
+          Numbers are GB ranks, so gaps are players we haven&apos;t confirmed yet. Racket links go to RacketBrief pages.
+          Only rackets named by the brand or player are listed; &quot;Likely&quot; and &quot;Unsure&quot; are less certain.
+        </p>
         <p className="mt-2">{basis}.</p>
         <div className="mt-2 grid gap-x-8 gap-y-1 sm:grid-cols-2">
           {tabs.map((t) => (

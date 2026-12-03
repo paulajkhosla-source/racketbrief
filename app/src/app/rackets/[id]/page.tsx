@@ -121,6 +121,7 @@ export default async function RacketDetailPage({
   }
 
   const s = racket.specs;
+  const publishedSpecCount = SPEC_ORDER.filter((key) => (s[key] as Sourced<unknown>).value != null).length;
   const brandPage = brandPageFor(racket.brand);
   const headToHeads = comparePairsFor(racket.id);
   const upgradesFrom = upgradePairsFrom(racket.id);
@@ -156,26 +157,28 @@ export default async function RacketDetailPage({
         </div>
 
         {/* Hero Card */}
-        <section className="rounded-3xl rb-card p-5 sm:p-8 lg:p-10">
-          <div className="grid min-w-0 gap-7 lg:grid-cols-12 lg:items-center lg:gap-10">
-            <div className="min-w-0 lg:col-span-5 flex flex-col items-center justify-center">
-              <RacketPhoto
-                brand={racket.brand}
-                model={racket.model}
-                year={racket.year}
-                photo={photo}
-                variant="detail"
-                priority
-                className="w-full max-w-[300px] sm:max-w-[340px] lg:max-w-none"
-              />
+        <section className="rounded-3xl rb-card p-6 sm:p-10 lg:p-14">
+          <div className="grid min-w-0 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+            <div className="min-w-0 lg:col-span-6 flex flex-col items-center justify-center">
+              <div className="flex w-full items-center justify-center">
+                <RacketPhoto
+                  brand={racket.brand}
+                  model={racket.model}
+                  year={racket.year}
+                  photo={photo}
+                  variant="detail"
+                  priority
+                  className="w-full max-w-[380px] sm:max-w-[460px] lg:max-w-none"
+                />
+              </div>
               {photo ? (
-                <p className="mt-3 text-center text-xs text-[var(--ink-faint)]">
+                <p className="mt-4 text-center text-xs text-[var(--ink-faint)]">
                   {photo.page ? (
                     <a
                       href={photo.page}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 hover:text-[var(--accent)] hover:underline"
+                      className="inline-flex items-center gap-1 transition hover:text-[var(--ink)] hover:underline"
                     >
                       {formatImageCredit(photo.credit)}
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
@@ -185,15 +188,15 @@ export default async function RacketDetailPage({
                   )}
                 </p>
               ) : (
-                <p className="mt-3 text-center text-xs text-[var(--ink-faint)]">
+                <p className="mt-4 text-center text-xs text-[var(--ink-faint)]">
                   Photo not available
                 </p>
               )}
             </div>
 
-            <div className="min-w-0 lg:col-span-7 space-y-6">
-              <div className="space-y-2.5">
-                <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent)]">
+            <div className="min-w-0 lg:col-span-6 space-y-8">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[var(--ink-muted)]">
                   <span>{racket.brand}</span>
                   {racket.year && (
                     <>
@@ -204,21 +207,51 @@ export default async function RacketDetailPage({
                   <span>·</span>
                   <span>{AUDIENCE_LABEL[racket.audience]}</span>
                 </div>
-                <h1 className="font-display text-3xl font-extrabold text-[var(--ink)] sm:text-5xl">
+
+                <h1 className="font-display text-4xl font-extrabold leading-[1.0] tracking-[-0.035em] text-[var(--ink)] sm:text-5xl lg:text-6xl">
                   {racket.model}
                 </h1>
 
                 <div className="flex flex-wrap items-center gap-2 pt-1">
                   <ConfidencePopover racket={racket} confidence={f.confidence} />
-                  {!s.shape.value && (
-                    <span className="rounded-full border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)]/60 px-2.5 py-0.5 text-xs font-medium text-[var(--ink-muted)]">
-                      Shape: not published
-                    </span>
-                  )}
-                  <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-xs font-semibold text-[var(--ink)]">
+                  <span
+                    className={
+                      s.shape.value
+                        ? "rounded-full bg-[var(--bg-subtle)] px-3 py-1 text-xs font-semibold text-[var(--ink)]"
+                        : "rounded-full border border-dashed border-[var(--border-strong)] px-3 py-1 text-xs font-medium text-[var(--ink-muted)]"
+                    }
+                  >
+                    {s.shape.value
+                      ? formatSpecValue("shape", s.shape.value)
+                      : "Shape: not published"}
+                  </span>
+                  <span
+                    className={
+                      s.balance.value
+                        ? "rounded-full bg-[var(--bg-subtle)] px-3 py-1 text-xs font-semibold text-[var(--ink)]"
+                        : "rounded-full border border-dashed border-[var(--border-strong)] px-3 py-1 text-xs font-medium text-[var(--ink-muted)]"
+                    }
+                  >
+                    {s.balance.value
+                      ? formatSpecValue("balance", s.balance.value)
+                      : "Balance: not published"}
+                  </span>
+                  <span
+                    className={
+                      f.touch
+                        ? "rounded-full bg-[var(--bg-subtle)] px-3 py-1 text-xs font-semibold text-[var(--ink)]"
+                        : "rounded-full border border-dashed border-[var(--border-strong)] px-3 py-1 text-xs font-medium text-[var(--ink-muted)]"
+                    }
+                  >
                     {f.touch ? formatTouch(f.touch) : "Touch: not published"}
                   </span>
-                  <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 font-mono-num text-xs font-medium text-[var(--ink)]">
+                  <span
+                    className={
+                      s.weightMin.value != null || s.weightMax.value != null
+                        ? "rounded-full bg-[var(--bg-subtle)] px-3 py-1 font-mono-num text-xs font-semibold text-[var(--ink)]"
+                        : "rounded-full border border-dashed border-[var(--border-strong)] px-3 py-1 text-xs font-medium text-[var(--ink-muted)]"
+                    }
+                  >
                     {s.weightMin.value != null || s.weightMax.value != null
                       ? formatWeight(s.weightMin.value, s.weightMax.value)
                       : "Weight: not published"}
@@ -230,28 +263,30 @@ export default async function RacketDetailPage({
               </div>
 
               {/* Best UK Price Callout */}
-              <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg)] p-5">
+              <div className="flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg)] p-6 sm:p-7">
                 {bp ? (
                   <>
-                    <div className="space-y-1">
-                      <div className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--ink-faint)]">
+                    <div className="space-y-1.5">
+                      <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-faint)]">
                         Best UK in-stock price
                       </div>
                       <div className="flex flex-wrap items-baseline gap-2.5">
-                        <span className="font-mono-num text-3xl font-extrabold text-[var(--ink)]">
+                        <span className="font-mono-num text-4xl font-extrabold tracking-tight text-[var(--ink)]">
                           {formatPriceGbp(bp.priceGbp)}
                         </span>
                         <ShipsFromBadge shipsFrom={bp.shipsFrom} />
                       </div>
                       <div className="text-xs text-[var(--ink-muted)]">
                         At {bp.retailer} · checked {formatDateUk(bp.checked)}
-                        {outboundLink(bp.url, bp.retailerId).affiliate ? "" : " · plain link, no affiliate tag"}
+                        {outboundLink(bp.url, bp.retailerId).affiliate
+                          ? ""
+                          : " · plain link, no affiliate tag"}
                       </div>
                     </div>
                     <RetailerLink
                       url={buy.url}
                       retailerId={buy.retailerId}
-                      className="inline-flex items-center gap-2 rounded-2xl bg-[var(--volt)] px-5 py-3 text-sm font-bold text-[var(--volt-ink)] transition hover:bg-[var(--volt-hover)]"
+                      className="inline-flex items-center gap-2 rounded-2xl bg-[var(--volt)] px-6 py-3.5 text-sm font-extrabold text-[var(--volt-ink)] transition hover:bg-[var(--volt-hover)]"
                     >
                       Visit {buy.retailer}
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -259,7 +294,7 @@ export default async function RacketDetailPage({
                   </>
                 ) : (
                   <div className="space-y-1">
-                    <div className="font-display text-lg font-bold text-[var(--ink)]">
+                    <div className="font-display text-lg font-extrabold text-[var(--ink)]">
                       No UK in-stock price recorded
                     </div>
                     <div className="text-xs text-[var(--ink-muted)]">
@@ -293,240 +328,10 @@ export default async function RacketDetailPage({
           </div>
         </section>
 
-        {/* Feel Model Breakdown + Feel Words */}
-        <section aria-labelledby="feel-breakdown-heading" className="grid min-w-0 gap-6 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-5 rounded-3xl rb-card p-5 sm:p-6 space-y-5">
-            <div>
-              <h2
-                id="feel-breakdown-heading"
-                className="font-display text-2xl font-bold text-[var(--ink)]"
-              >
-                Spec-based feel profile
-              </h2>
-              <p className="mt-1 text-xs text-[var(--ink-muted)]">
-                Approximated from published geometry and materials — not lab-tested.{" "}
-                <Link href="/how-we-rank" className="font-semibold text-[var(--accent)] hover:underline">
-                  See model rules
-                </Link>
-              </p>
-            </div>
-
-            <FeelBars
-              scores={{
-                power: f.power,
-                control: f.control,
-                manoeuvrability: f.manoeuvrability,
-                comfort: f.comfort,
-                grip: f.grip,
-              }}
-            />
-
-            <div className="rounded-2xl bg-[var(--bg-subtle)]/65 p-4 text-xs space-y-1.5">
-              <div className="font-semibold text-[var(--ink)]">
-                Touch classification: {formatTouch(f.touch)}
-              </div>
-              <p className="text-[var(--ink-muted)] leading-relaxed">{breakdown.touchReason}</p>
-            </div>
-
-            {/* Feel words */}
-            <div className="space-y-2.5 border-t border-[var(--border)] pt-4">
-              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-faint)]">
-                Feel words
-              </h3>
-              <div className="grid grid-cols-2 gap-2.5">
-                {FEEL_WORD_KEYS.map((w) => {
-                  const score = feelWord(racket, w);
-                  return (
-                    <div
-                      key={w}
-                      className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3"
-                    >
-                      <div className="text-xs font-semibold text-[var(--ink)]">
-                        <FeelWordTooltip word={w} inlineLabel={FEEL_WORDS[w].label} />
-                      </div>
-                      <div className="mt-1 font-mono-num text-lg font-extrabold text-[var(--ink)]">
-                        {score == null ? (
-                          <span className="font-sans text-xs font-normal italic text-[var(--ink-faint)]">
-                            Not published
-                          </span>
-                        ) : (
-                          `${Math.round(score * 100)}%`
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {f.notes.length > 0 && (
-              <div className="rounded-2xl border border-[var(--amber)]/35 bg-[var(--amber-soft)]/60 p-4 space-y-1.5 text-xs">
-                <div className="flex items-center gap-1.5 font-semibold text-[var(--amber)]">
-                  <Info className="h-3.5 w-3.5" aria-hidden="true" />
-                  Caveats for this racket
-                </div>
-                <ul className="list-disc pl-4 space-y-1 text-[var(--ink)]">
-                  {f.notes.map((n, i) => (
-                    <li key={i}>{n}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
-
-          {/* Rule-by-rule audit trail */}
-          <div className="min-w-0 lg:col-span-7 rounded-3xl rb-card p-5 sm:p-6 space-y-4">
-            <div>
-              <h2 className="font-display text-2xl font-bold text-[var(--ink)]">
-                Which rules produced each score
-              </h2>
-              <p className="mt-1 text-xs text-[var(--ink-muted)]">
-                Every score is clamped to 1–5 in 0.5 steps. Carbon K-count is never used in feel
-                scoring.
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              {breakdown.axes.map((item) => (
-                <div
-                  key={item.axis}
-                  className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-display text-base font-bold text-[var(--ink)]">
-                      {AXIS_LABEL[item.axis]}
-                    </span>
-                    <div className="flex items-center gap-2 font-mono-num text-xs">
-                      <span className="text-[var(--ink-faint)]">raw {item.rawTotal}</span>
-                      <span className="rounded-lg bg-[var(--bg-subtle)] px-2 py-0.5 font-bold text-[var(--ink)]">
-                        {item.finalScore}/5
-                      </span>
-                    </div>
-                  </div>
-                  <div className="mt-2.5 flex flex-wrap gap-1.5">
-                    {item.contributions.map((c, idx) => (
-                      <span
-                        key={idx}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs text-[var(--ink-muted)]"
-                      >
-                        <span>{c.label}</span>
-                        <span
-                          className={`font-mono-num font-bold ${
-                            c.delta > 0
-                              ? "text-[var(--emerald)]"
-                              : c.delta < 0
-                                ? "text-[var(--rose)]"
-                                : "text-[var(--ink-faint)]"
-                          }`}
-                        >
-                          {idx === 0 && c.delta > 0
-                            ? c.delta
-                            : c.delta > 0
-                              ? `+${c.delta}`
-                              : c.delta}
-                        </span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Full Spec Table with Provenance */}
-        <section aria-labelledby="spec-table-heading" className="rounded-3xl rb-card overflow-hidden">
-          <div className="border-b border-[var(--border)] p-6">
-            <h2
-              id="spec-table-heading"
-              className="font-display text-2xl font-bold text-[var(--ink)]"
-            >
-              Published specifications &amp; provenance
-            </h2>
-            <p className="mt-1 text-xs text-[var(--ink-muted)]">
-              Every field links back to the public page it was read from. Unknown values are marked
-              explicitly.
-            </p>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[600px] border-collapse text-left text-sm">
-              <thead>
-                <tr className="border-b border-[var(--border)] bg-[var(--bg-subtle)]/55 text-xs uppercase tracking-[0.1em] text-[var(--ink-faint)]">
-                  <th className="px-6 py-3 font-semibold">Spec</th>
-                  <th className="px-6 py-3 font-semibold">Value</th>
-                  <th className="px-6 py-3 font-semibold">Source</th>
-                  <th className="px-6 py-3 font-semibold">Checked</th>
-                  <th className="px-6 py-3 font-semibold">Confidence</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--border)]">
-                {SPEC_ORDER.map((key) => {
-                  const spec = s[key] as Sourced<unknown>;
-                  const conflictEntry = getSpecConflictEntry(key, s[key]);
-                  const hasConflict = Boolean(conflictEntry);
-                  return (
-                    <tr
-                      key={key}
-                      className={hasConflict ? "bg-[var(--amber-soft)]/45" : undefined}
-                    >
-                      <th scope="row" className="px-6 py-3.5 font-semibold text-[var(--ink)]">
-                        {SPEC_LABELS[key]}
-                      </th>
-                      <td className="px-6 py-3.5">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span
-                            className={
-                              spec.value == null
-                                ? "italic text-[var(--ink-faint)]"
-                                : "font-medium text-[var(--ink)]"
-                            }
-                          >
-                            {formatSpecValue(key, spec.value)}
-                          </span>
-                          {conflictEntry && (
-                            <ConflictPopover entries={[conflictEntry]} compact />
-                          )}
-                        </div>
-                        {spec.raw && (
-                          <span className="mt-0.5 block text-[11px] text-[var(--ink-faint)]">
-                            Source text: &ldquo;{spec.raw}&rdquo;
-                          </span>
-                        )}
-                      </td>
-                      <td className="px-6 py-3.5 text-xs">
-                        {spec.url ? (
-                          <a
-                            href={spec.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-medium text-[var(--accent)] hover:underline"
-                          >
-                            {spec.source ?? "View source"}
-                            <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                          </a>
-                        ) : (
-                          <span className="text-[var(--ink-faint)]">{spec.source ?? "—"}</span>
-                        )}
-                      </td>
-                      <td className="px-6 py-3.5 font-mono-num text-xs text-[var(--ink-muted)]">
-                        {spec.checked ? formatDateUk(spec.checked) : "—"}
-                      </td>
-                      <td className="px-6 py-3.5 text-xs text-[var(--ink-muted)]">
-                        {spec.confidence ? CONFIDENCE_LABEL[spec.confidence] : "—"}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
         {/* Price Table */}
         <section aria-labelledby="prices-heading" className="rounded-3xl rb-card overflow-hidden">
-          <div className="border-b border-[var(--border)] p-6">
-            <h2 id="prices-heading" className="font-display text-2xl font-bold text-[var(--ink)]">
+          <div className="border-b border-[var(--border)] p-6 sm:px-8">
+            <h2 id="prices-heading" className="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)] sm:text-3xl">
               Retailer prices
             </h2>
             <p className="mt-1 text-xs text-[var(--ink-muted)]">
@@ -617,77 +422,306 @@ export default async function RacketDetailPage({
           )}
         </section>
 
-        {/* Similar Rackets (directly from recommend() in exact order) */}
-        <section aria-labelledby="similar-heading" className="space-y-4">
+        {/* Feel profile: bars up front, the rule-by-rule working in an expander */}
+        <section aria-labelledby="feel-breakdown-heading" className="min-w-0 rounded-3xl rb-card p-6 sm:p-8 space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2
+                id="feel-breakdown-heading"
+                className="font-display text-2xl font-extrabold tracking-[-0.03em] text-[var(--ink)] sm:text-3xl"
+              >
+                Feel profile
+              </h2>
+              <p className="mt-1 text-sm text-[var(--ink-muted)]">From published specs, not lab tests.</p>
+            </div>
+            <Link href="/how-we-rank" className="rb-link text-sm font-semibold text-[var(--ink)]">
+              How we score
+            </Link>
+          </div>
+
+          <div className="grid min-w-0 gap-6 lg:grid-cols-2 lg:gap-10">
+            <div className="min-w-0">
+            <FeelBars
+              scores={{
+                power: f.power,
+                control: f.control,
+                manoeuvrability: f.manoeuvrability,
+                comfort: f.comfort,
+                grip: f.grip,
+              }}
+            />
+            </div>
+            <div className="min-w-0 space-y-4">
+              <div className="rounded-2xl bg-[var(--bg-subtle)]/65 p-4 text-sm space-y-1.5">
+                <div className="font-semibold text-[var(--ink)]">
+                  Touch: {formatTouch(f.touch)}
+                </div>
+                <p className="text-xs text-[var(--ink-muted)] leading-relaxed">{breakdown.touchReason}</p>
+              </div>
+            {f.notes.length > 0 && (
+              <div className="rounded-2xl border border-[var(--amber)]/35 bg-[var(--amber-soft)]/60 p-4 space-y-1.5 text-xs">
+                <div className="flex items-center gap-1.5 font-semibold text-[var(--amber)]">
+                  <Info className="h-3.5 w-3.5" aria-hidden="true" />
+                  Caveats for this racket
+                </div>
+                <ul className="list-disc pl-4 space-y-1 text-[var(--ink)]">
+                  {f.notes.map((n, i) => (
+                    <li key={i}>{n}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            </div>
+          </div>
+
+          <details className="rb-details border-t border-[var(--border)] pt-5">
+            <summary className="cursor-pointer font-display text-base font-bold text-[var(--ink)]">
+              Which rules produced each score
+            </summary>
+            <div className="mt-4 space-y-5">
+              <p className="text-xs text-[var(--ink-muted)]">
+                Every score is clamped to 1–5 in 0.5 steps. Carbon K-count is never used in feel
+                scoring.
+              </p>
+            <div className="space-y-3">
+              {breakdown.axes.map((item) => (
+                <div
+                  key={item.axis}
+                  className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-display text-base font-bold text-[var(--ink)]">
+                      {AXIS_LABEL[item.axis]}
+                    </span>
+                    <div className="flex items-center gap-2 font-mono-num text-xs">
+                      <span className="text-[var(--ink-faint)]">raw {item.rawTotal}</span>
+                      <span className="rounded-lg bg-[var(--bg-subtle)] px-2 py-0.5 font-bold text-[var(--ink)]">
+                        {item.finalScore}/5
+                      </span>
+                    </div>
+                  </div>
+                  <div className="mt-2.5 flex flex-wrap gap-1.5">
+                    {item.contributions.map((c, idx) => (
+                      <span
+                        key={idx}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs text-[var(--ink-muted)]"
+                      >
+                        <span>{c.label}</span>
+                        <span
+                          className={`font-mono-num font-bold ${
+                            c.delta > 0
+                              ? "text-[var(--emerald)]"
+                              : c.delta < 0
+                                ? "text-[var(--rose)]"
+                                : "text-[var(--ink-faint)]"
+                          }`}
+                        >
+                          {idx === 0 && c.delta > 0
+                            ? c.delta
+                            : c.delta > 0
+                              ? `+${c.delta}`
+                              : c.delta}
+                        </span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            {/* Feel words */}
+            <div className="space-y-2.5 border-t border-[var(--border)] pt-4">
+              <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink-faint)]">
+                Feel words
+              </h3>
+              <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
+                {FEEL_WORD_KEYS.map((w) => {
+                  const score = feelWord(racket, w);
+                  return (
+                    <div
+                      key={w}
+                      className="min-w-0 rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3"
+                    >
+                      <div className="text-xs font-semibold text-[var(--ink)]">
+                        <FeelWordTooltip word={w} inlineLabel={FEEL_WORDS[w].label} />
+                      </div>
+                      <div className="mt-1 font-mono-num text-lg font-extrabold text-[var(--ink)]">
+                        {score == null ? (
+                          <span className="font-sans text-xs font-normal italic text-[var(--ink-faint)]">
+                            Not published
+                          </span>
+                        ) : (
+                          `${Math.round(score * 100)}%`
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            </div>
+          </details>
+        </section>
+
+        {/* Full Spec Table with Provenance */}
+        <section aria-labelledby="spec-table-heading" className="rounded-3xl rb-card overflow-hidden">
+          <details className="rb-details">
+          <summary className="cursor-pointer p-6 sm:px-8">
+            <span className="block">
+              <h2
+                id="spec-table-heading"
+                className="font-display text-xl font-extrabold tracking-[-0.02em] text-[var(--ink)] sm:text-2xl"
+              >
+                Published specifications &amp; provenance
+              </h2>
+              <span className="mt-1 block text-xs text-[var(--ink-muted)]">
+                {publishedSpecCount} of {SPEC_ORDER.length} specs published · each links to its source · unknowns marked
+              </span>
+            </span>
+          </summary>
+
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[600px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-[var(--border)] bg-[var(--bg-subtle)]/55 text-xs uppercase tracking-[0.1em] text-[var(--ink-faint)]">
+                  <th className="px-6 py-3 font-semibold">Spec</th>
+                  <th className="px-6 py-3 font-semibold">Value</th>
+                  <th className="px-6 py-3 font-semibold">Source</th>
+                  <th className="px-6 py-3 font-semibold">Checked</th>
+                  <th className="px-6 py-3 font-semibold">Confidence</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--border)]">
+                {SPEC_ORDER.map((key) => {
+                  const spec = s[key] as Sourced<unknown>;
+                  const conflictEntry = getSpecConflictEntry(key, s[key]);
+                  const hasConflict = Boolean(conflictEntry);
+                  return (
+                    <tr
+                      key={key}
+                      className={hasConflict ? "bg-[var(--amber-soft)]/45" : undefined}
+                    >
+                      <th scope="row" className="px-6 py-3.5 font-semibold text-[var(--ink)]">
+                        {SPEC_LABELS[key]}
+                      </th>
+                      <td className="px-6 py-3.5">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span
+                            className={
+                              spec.value == null
+                                ? "italic text-[var(--ink-faint)]"
+                                : "font-medium text-[var(--ink)]"
+                            }
+                          >
+                            {formatSpecValue(key, spec.value)}
+                          </span>
+                          {conflictEntry && (
+                            <ConflictPopover entries={[conflictEntry]} compact />
+                          )}
+                        </div>
+                        {spec.raw && (
+                          <span className="mt-0.5 block text-[11px] text-[var(--ink-faint)]">
+                            Source text: &ldquo;{spec.raw}&rdquo;
+                          </span>
+                        )}
+                      </td>
+                      <td className="px-6 py-3.5 text-xs">
+                        {spec.url ? (
+                          <a
+                            href={spec.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 font-medium text-[var(--accent)] hover:underline"
+                          >
+                            {spec.source ?? "View source"}
+                            <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <span className="text-[var(--ink-faint)]">{spec.source ?? "—"}</span>
+                        )}
+                      </td>
+                      <td className="px-6 py-3.5 font-mono-num text-xs text-[var(--ink-muted)]">
+                        {spec.checked ? formatDateUk(spec.checked) : "—"}
+                      </td>
+                      <td className="px-6 py-3.5 text-xs text-[var(--ink-muted)]">
+                        {spec.confidence ? CONFIDENCE_LABEL[spec.confidence] : "—"}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          </details>
+        </section>
+
+        {/* Similar Rackets (directly from recommend() in exact order) */}
+        <section aria-labelledby="similar-heading" className="space-y-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="space-y-1">
+              <h2
                 id="similar-heading"
-                className="font-display text-2xl font-bold text-[var(--ink)]"
+                className="font-display text-3xl font-extrabold tracking-tight text-[var(--ink)] sm:text-4xl"
               >
                 Similar rackets
               </h2>
-              <p className="mt-1 text-sm text-[var(--ink-muted)]">
-                Closest alternatives by published shape, materials and feel profile
-                {similarIncludedAllStock ? " (including non-UK stock)" : " in UK stock today"}.
+              <p className="text-sm text-[var(--ink-muted)]">
+                Closest by shape, materials and feel
+                {similarIncludedAllStock ? " · includes non-UK stock" : " · UK in stock"}.
               </p>
             </div>
             <Link
               href={`/find/like?likedId=${encodeURIComponent(racket.id)}`}
-              className="text-xs font-semibold text-[var(--accent)] hover:underline"
+              className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--ink)] underline-offset-4 transition hover:underline"
             >
-              Customise what to keep or change →
+              Tweak criteria →
             </Link>
           </div>
 
           {similar.picks.length > 0 ? (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {similar.picks.map((pick) => {
                 const simPhoto = imageManifest.byId.get(pick.racket.id) ?? null;
                 return (
                   <article
                     key={pick.racket.id}
-                    className="min-w-0 flex flex-col justify-between rounded-3xl rb-card p-5 space-y-4"
+                    className="min-w-0 flex flex-col justify-between gap-6 rounded-3xl rb-card p-6"
                   >
-                    <div className="space-y-3">
+                    <div className="space-y-5">
                       <div className="flex items-center justify-between gap-2">
                         <RoleBadge role={pick.role} />
                         <FitDots fit={pick.fit} label={false} />
                       </div>
 
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center justify-center rounded-2xl bg-[var(--bg-subtle)]/50 p-5">
                         <RacketPhoto
                           brand={pick.racket.brand}
                           model={pick.racket.model}
                           year={pick.racket.year}
                           photo={simPhoto}
-                          variant="sm"
-                          className="h-20 w-20 shrink-0"
+                          variant="card"
+                          className="w-full max-w-[11rem]"
                         />
-                        <div className="min-w-0">
-                          <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-faint)]">
-                            {pick.racket.brand} {pick.racket.year ?? ""}
-                          </div>
-                          <Link
-                            href={`/rackets/${pick.racket.id}`}
-                            className="block truncate font-display text-lg font-extrabold text-[var(--ink)] hover:text-[var(--accent)]"
-                          >
-                            {pick.racket.model}
-                          </Link>
-                          <div className="mt-1 font-mono-num text-sm font-bold text-[var(--emerald)]">
-                            {formatPriceGbp(pick.bestPrice?.priceGbp)}
-                          </div>
-                        </div>
                       </div>
 
-                      {pick.reasons[0] && (
-                        <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
-                          {pick.reasons[0]}
-                        </p>
-                      )}
+                      <div className="min-w-0">
+                        <div className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-faint)]">
+                          {pick.racket.brand}
+                          {pick.racket.year ? ` · ${pick.racket.year}` : ""}
+                        </div>
+                        <Link
+                          href={`/rackets/${pick.racket.id}`}
+                          className="mt-1 block truncate font-display text-xl font-extrabold tracking-tight text-[var(--ink)] underline-offset-4 hover:underline"
+                        >
+                          {pick.racket.model}
+                        </Link>
+                        <div className="mt-2 font-mono-num text-lg font-extrabold text-[var(--ink)]">
+                          {formatPriceGbp(pick.bestPrice?.priceGbp)}
+                        </div>
+                      </div>
                     </div>
 
-                    <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] pt-3">
+                    <div className="flex items-center justify-between gap-2 border-t border-[var(--border)] pt-4">
                       <CompareButton
                         entry={{
                           id: pick.racket.id,
@@ -699,7 +733,7 @@ export default async function RacketDetailPage({
                       />
                       <Link
                         href={`/compare?ids=${encodeURIComponent(`${racket.id},${pick.racket.id}`)}`}
-                        className="text-xs font-semibold text-[var(--accent)] hover:underline"
+                        className="text-xs font-bold text-[var(--ink)] underline-offset-4 transition hover:underline"
                       >
                         Compare both →
                       </Link>
@@ -709,16 +743,16 @@ export default async function RacketDetailPage({
               })}
             </div>
           ) : (
-            <div className="rounded-2xl rb-card p-6 text-sm text-[var(--ink-muted)]">
-              Not enough other rackets in the current catalogue snapshot to list similar models.
+            <div className="rounded-3xl rb-card p-8 text-sm text-[var(--ink-muted)]">
+              Not enough comparable rackets in the current catalogue snapshot.
             </div>
           )}
         </section>
 
         <section aria-labelledby="switch-heading" className="space-y-3 rounded-3xl rb-card p-5 sm:p-6" data-testid="switch-section">
-          <h2 id="switch-heading" className="font-display text-lg font-bold text-[var(--ink)]">Thinking of switching from this?</h2>
+          <h2 id="switch-heading" className="font-display text-xl font-extrabold tracking-[-0.02em] text-[var(--ink)]">Thinking of switching from this?</h2>
           <p className="text-sm text-[var(--ink-muted)]">
-            See what changes in balance, weight, stiffness, sweet spot, power, control and UK price, in plain English.
+            See what changes, side by side.
           </p>
           <div className="flex flex-wrap gap-2">
             <Link

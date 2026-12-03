@@ -87,24 +87,14 @@ body {
   position: relative;
 }
 
-/* Subtle architectural court mesh & ambient glow */
+/* Clean court-stone canvas: one soft volt glow at the top, no grid */
 .court-mesh {
-  background-image:
-    radial-gradient(ellipse 80% 55% at 50% -10%, rgba(196, 248, 42, 0.16), transparent 62%),
-    radial-gradient(ellipse 60% 45% at 88% 12%, rgba(29, 78, 216, 0.11), transparent 60%),
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
-  background-position: top center, top right, center top, center top;
+  background-image: radial-gradient(ellipse 70% 40% at 50% -8%, rgba(196, 248, 42, 0.18), transparent 65%);
+  background-repeat: no-repeat;
 }
 
 .dark .court-mesh {
-  background-image:
-    radial-gradient(ellipse 75% 50% at 50% -10%, rgba(204, 255, 51, 0.12), transparent 62%),
-    radial-gradient(ellipse 55% 45% at 85% 8%, rgba(56, 189, 248, 0.13), transparent 58%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
+  background-image: radial-gradient(ellipse 70% 40% at 50% -8%, rgba(204, 255, 51, 0.1), transparent 65%);
 }
 
 /* Fine film grain texture via inline SVG data URI (no network request) */
@@ -216,6 +206,57 @@ body {
   animation: courtPulse 5s ease-in-out infinite;
 }
 
+/* Hero entrance: a short fade-up, off under reduced motion */
+@keyframes rb-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rb-reveal {
+  animation: rb-reveal 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Quiet underlined text link with a volt hover underline */
+.rb-link {
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.rb-link:hover {
+  text-decoration-color: var(--volt);
+}
+
+/* Expanders for secondary detail */
+.rb-details > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.rb-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.rb-details > summary::after {
+  content: "+";
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+
+.rb-details[open] > summary::after {
+  content: "\2212";
+}
+
 /* Focus rings for keyboard accessibility */
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -237,6 +278,17 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .rb-reveal {
+    animation: none;
+  }
+  /* No hover lift or zoom when motion is reduced */
+  [class*="hover:-translate-y"]:hover,
+  .group:hover [class*="group-hover:translate"],
+  .group:hover [class*="group-hover:scale"],
+  .group:hover img {
+    translate: none !important;
+    scale: none !important;
   }
 }
 
