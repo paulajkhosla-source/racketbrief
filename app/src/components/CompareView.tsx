@@ -7,6 +7,7 @@ import { ExternalLink, Plus, Scale, Search, X } from "lucide-react";
 import type { FeelScores, Racket, Sourced } from "@engine/types";
 import { FEEL_WORDS, type FeelWord } from "@engine/feel";
 import { bestPrice } from "@engine/engine";
+import { sortPricesForDisplay } from "@/lib/affiliate";
 import { fuzzySearchSlim, type SlimRacket } from "@/lib/slim";
 import {
   AUDIENCE_LABEL,
@@ -521,7 +522,7 @@ export function CompareView({
                 </th>
                 {bundles.map(({ racket }, bIdx) => {
                   // UK GBP prices only in compare (Euro brand list prices belong only on detail page)
-                  const ukPrices = racket.prices.filter((p) => p.priceGbp != null);
+                  const ukPrices = sortPricesForDisplay(racket.prices.filter((p) => p.priceGbp != null));
                   return (
                     <td
                       key={racket.id}

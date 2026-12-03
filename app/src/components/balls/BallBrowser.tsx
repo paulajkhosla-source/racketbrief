@@ -138,11 +138,18 @@ export function BallBrowser({ rows, brands, approvals }: { rows: BallRow[]; bran
                 <div>
                   <span className="font-mono-num text-base font-extrabold text-[var(--ink)]" data-testid="per-ball">{formatPerBall(r.perBall)}</span>
                   {r.perBall != null && <span className="text-[11px] text-[var(--ink-muted)]"> per ball</span>}
-                  {r.perBallUrl && (
+                  {r.perBallUrl && r.perBallPrimaryUrl && r.perBallPrimaryRetailer ? (
+                    <>
+                      <span className="ml-2 text-[11px] text-[var(--ink-muted)]">{r.perBallRetailer} · {r.perBallPack}{r.perBallShipsFrom && r.perBallShipsFrom !== "UK" ? ` · ships from ${r.perBallShipsFrom}` : ""}</span>
+                      <RetailerLink url={r.perBallPrimaryUrl} retailerId={r.perBallPrimaryRetailerId ?? undefined} className="ml-2 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:underline">
+                        {r.perBallPrimaryRetailer} <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
+                      </RetailerLink>
+                    </>
+                  ) : r.perBallUrl ? (
                     <RetailerLink url={r.perBallUrl} retailerId={r.perBallRetailerId ?? undefined} className="ml-2 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:underline">
                       {r.perBallRetailer} · {r.perBallPack}{r.perBallShipsFrom && r.perBallShipsFrom !== "UK" ? ` · ships from ${r.perBallShipsFrom}` : ""} <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
                     </RetailerLink>
-                  )}
+                  ) : null}
                 </div>
                 <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-muted)]">
                   <input type="checkbox" checked={picked.includes(r.id)} onChange={() => toggle(r.id)} aria-label={`Compare ${r.name}`}

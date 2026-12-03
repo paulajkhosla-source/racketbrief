@@ -1,6 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
+import { preferredBuyOffer } from "@/lib/affiliate";
 import {
   AXES,
   bestPrice,
@@ -103,6 +104,9 @@ export default async function FullRankedResultsPage({
       retailerId: bp?.retailerId ?? null,
       retailerUrl: bp?.url ?? null,
       priceChecked: bp?.checked ?? null,
+      primaryRetailer: (preferredBuyOffer(racket.prices) ?? bp)?.retailer ?? null,
+      primaryRetailerId: (preferredBuyOffer(racket.prices) ?? bp)?.retailerId ?? null,
+      primaryRetailerUrl: (preferredBuyOffer(racket.prices) ?? bp)?.url ?? null,
     };
   });
 

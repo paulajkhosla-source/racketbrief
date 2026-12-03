@@ -57,6 +57,9 @@ export interface RankedRow {
   retailerId: string | null;
   retailerUrl: string | null;
   priceChecked: string | null;
+  primaryRetailer: string | null;
+  primaryRetailerId: string | null;
+  primaryRetailerUrl: string | null;
 }
 
 const PAGE_SIZE = 30;
@@ -313,7 +316,19 @@ export function RankedListView({
                   <div className="font-mono-num text-base font-extrabold text-[var(--ink)]">
                     {formatPriceGbp(row.bestPriceGbp)}
                   </div>
-                  {row.retailer && row.retailerUrl && (
+                  {row.retailer && row.retailerUrl && row.primaryRetailerUrl && row.primaryRetailer && row.primaryRetailerUrl !== row.retailerUrl ? (
+                    <>
+                      <div className="text-[11px] text-[var(--ink-muted)]">from {row.retailer}</div>
+                      <RetailerLink
+                        url={row.primaryRetailerUrl}
+                        retailerId={row.primaryRetailerId ?? undefined}
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
+                      >
+                        {row.primaryRetailer}
+                        <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
+                      </RetailerLink>
+                    </>
+                  ) : row.retailer && row.retailerUrl ? (
                     <RetailerLink
                       url={row.retailerUrl}
                       retailerId={row.retailerId ?? undefined}
@@ -322,7 +337,7 @@ export function RankedListView({
                       {row.retailer}
                       <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
                     </RetailerLink>
-                  )}
+                  ) : null}
                 </div>
                 <CompareButton
                   entry={{

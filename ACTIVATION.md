@@ -6,7 +6,7 @@ Links are wired but switched off. A shop URL is rewritten only when all three ar
 2. the programme's `"status"` in `data/affiliates.json` is `"approved"`, and
 3. the programme has a non-null deep-link `template`.
 
-Otherwise the plain retailer URL is used, with `rel="noopener noreferrer"`. The helper is `app/src/lib/affiliate.ts`. The `/affiliate-disclosure` page is always live; the short disclosure line next to a price list appears only when at least one affiliate link actually renders.
+Otherwise the plain retailer URL is used, with `rel="noopener noreferrer"`. The helper is `app/src/lib/affiliate.ts`. The `/affiliate-disclosure` page is always live; the short disclosure line next to a price list appears only when at least one affiliate link actually renders. When links are live, affiliate retailers may be listed first (sorted by price within that group), with the others below; headline / "from £X" prices still show the true cheapest offer.
 
 Do not set the env var until the Vercel project is on Pro. Hobby bans commercial use.
 

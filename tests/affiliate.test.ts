@@ -3,6 +3,8 @@ import {
   outboundLink,
   affiliateEnabled,
   hasAffiliateLink,
+  sortPricesForDisplay,
+  preferredBuyOffer,
   AFFILIATE_REL,
   PLAIN_REL,
   type AffiliateRegistry,
@@ -186,5 +188,114 @@ describe("shipped registry", () => {
     expect(outboundLink("https://www.wilson.com/en-gb/x", "wilson", { enabled: true }).href).toBe(
       "https://www.wilson.com/en-gb/x",
     );
+  });
+});
+
+type Offer = { url: string; retailerId: string; priceGbp: number | null; inStock: boolean };
+
+function offer(retailerId: string, priceGbp: number | null, inStock = true): Offer {
+  const host =
+    retailerId === "padelmarket"
+      ? "padelmarket.com"
+      : retailerId === "wilson"
+        ? "wilson.com"
+        : `${retailerId}.example`;
+  return { url: `https://${host}/${retailerId}-${priceGbp ?? "na"}`, retailerId, priceGbp, inStock };
+}
+
+describe("sortPricesForDisplay and preferredBuyOffer", () => {
+  const approved = mk([{ id: "padel-market", status: "approved" }]);
+  const on = { enabled: true as const, registry: approved };
+  const off = { enabled: false as const, registry: approved };
+  const list: Offer[] = [
+    offer("pdhsports", 80),
+    offer("everythingpadel", 90),
+    offer("padelmarket", 120),
+    offer("cortapadel", 100),
+    offer("padelmarket", 95),
+    offer("siux", null),
+  ];
+
+  it("returns the same array, in the same order, when the flag is off", () => {
+    const result = sortPricesForDisplay(list, off);
+    expect(result).toBe(list);
+    expect(result.map((p) => p.retailerId)).toEqual(list.map((p) => p.retailerId));
+    expect(preferredBuyOffer(list, off)).toBeNull();
+  });
+
+  it("lists affiliate retailers first when the flag is on, even if they are more expensive, then sorts each group by price", () => {
+    const result = sortPricesForDisplay(list, on);
+    expect(result).not.toBe(list);
+    expect(list.map((p) => p.retailerId)).toEqual([
+      "pdhsports",
+      "everythingpadel",
+      "padelmarket",
+      "cortapadel",
+      "padelmarket",
+      "siux",
+    ]);
+    expect(result.map((p) => [p.retailerId, p.priceGbp])).toEqual([
+      ["padelmarket", 95],
+      ["padelmarket", 120],
+      ["pdhsports", 80],
+      ["everythingpadel", 90],
+      ["cortapadel", 100],
+      ["siux", null],
+    ]);
+  });
+
+  it("keeps original order for ties within a group", () => {
+    const tied: Offer[] = [
+      offer("pdhsports", 80),
+      offer("padelmarket", 100),
+      offer("wilson", 100),
+      offer("everythingpadel", 80),
+      offer("padelmarket", 100),
+    ];
+    const bothApproved = mk([
+      { id: "padel-market", status: "approved" },
+      { id: "wilson", status: "approved", template: "https://impact.example/{encoded_url}" },
+    ]);
+    expect(sortPricesForDisplay(tied, { enabled: true, registry: bothApproved }).map((p) => p.retailerId)).toEqual([
+      "padelmarket",
+      "wilson",
+      "padelmarket",
+      "pdhsports",
+      "everythingpadel",
+    ]);
+  });
+
+  it("treats pending or template-less programmes as plain, so a mixed list only promotes actual affiliate links", () => {
+    const mixed = mk([
+      { id: "padel-market", status: "approved" },
+      { id: "wilson", status: "approved", template: null },
+    ]);
+    const prices: Offer[] = [offer("wilson", 70), offer("pdhsports", 60), offer("padelmarket", 90)];
+    expect(sortPricesForDisplay(prices, { enabled: true, registry: mixed }).map((p) => p.retailerId)).toEqual([
+      "padelmarket",
+      "pdhsports",
+      "wilson",
+    ]);
+  });
+
+  it("does not change the true cheapest offer used for a headline price", () => {
+    const cheapest = [...list]
+      .filter((p) => p.priceGbp != null && p.inStock)
+      .sort((a, b) => a.priceGbp! - b.priceGbp!)[0];
+    expect(cheapest.retailerId).toBe("pdhsports");
+    expect(cheapest.priceGbp).toBe(80);
+    const buy = preferredBuyOffer(list, on);
+    expect(buy?.retailerId).toBe("padelmarket");
+    expect(buy?.priceGbp).toBe(95);
+    expect(cheapest.priceGbp).toBeLessThan(buy!.priceGbp!);
+    const sorted = sortPricesForDisplay(list, on);
+    expect(sorted.some((p) => p === cheapest || (p.retailerId === "pdhsports" && p.priceGbp === 80))).toBe(true);
+    expect(sorted[0]).not.toBe(cheapest);
+  });
+
+  it("preferredBuyOffer ignores out-of-stock affiliate offers and returns null when none qualify", () => {
+    const onlyOos: Offer[] = [offer("pdhsports", 80), offer("padelmarket", 70, false)];
+    expect(preferredBuyOffer(onlyOos, on)).toBeNull();
+    expect(preferredBuyOffer([offer("pdhsports", 80)], on)).toBeNull();
   });
 });

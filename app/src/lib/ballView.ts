@@ -1,6 +1,7 @@
 // Serialisable view rows for ball pages (server -> client). Pure: no fs, so vitest can load it.
 import type { Ball, BallScore } from "../../../engine/balls";
 import { bestPerBall, bestPerCan, longevityScore, speedScore, ukInStock, ballName } from "../../../engine/balls";
+import { preferredBuyOffer } from "./affiliate";
 
 export interface BallRow {
   id: string;
@@ -18,6 +19,9 @@ export interface BallRow {
   perBallRetailer: string | null;
   perBallRetailerId: string | null;
   perBallUrl: string | null;
+  perBallPrimaryRetailer: string | null;
+  perBallPrimaryRetailerId: string | null;
+  perBallPrimaryUrl: string | null;
   perBallShipsFrom: string | null;
   perCan: number | null;
   inStock: boolean;
@@ -33,6 +37,11 @@ export function packLabel(p: { pack: string | null; cans: number | null; balls: 
 export function toBallRow(b: Ball, photo: { src400: string; cutout: boolean } | null): BallRow {
   const pb = bestPerBall(b);
   const pc = bestPerCan(b);
+  const buy = preferredBuyOffer(b.prices, {
+    eligible: (p) => p.priceGbp != null && p.inStock && p.perBallGbp != null,
+    priceOf: (p) => p.perBallGbp,
+  });
+  const primaryDifferent = Boolean(buy && pb && buy !== pb);
   return {
     id: b.id,
     brand: b.brand,
@@ -49,6 +58,9 @@ export function toBallRow(b: Ball, photo: { src400: string; cutout: boolean } | 
     perBallRetailer: pb?.retailer ?? null,
     perBallRetailerId: pb?.retailerId ?? null,
     perBallUrl: pb?.url ?? null,
+    perBallPrimaryRetailer: primaryDifferent ? buy!.retailer : null,
+    perBallPrimaryRetailerId: primaryDifferent ? buy!.retailerId : null,
+    perBallPrimaryUrl: primaryDifferent ? buy!.url : null,
     perBallShipsFrom: pb?.shipsFrom ?? null,
     perCan: pc?.perCanGbp ?? null,
     inStock: ukInStock(b),

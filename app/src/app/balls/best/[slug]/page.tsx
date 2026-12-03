@@ -39,7 +39,14 @@ function Row({ rank, r }: { rank: number | null; r: BallRow }) {
       </div>
       <div className="shrink-0 text-right">
         <div className="font-mono-num text-base font-extrabold text-[var(--ink)]">{formatPerBall(r.perBall)}</div>
-        {r.perBallUrl && <RetailerLink url={r.perBallUrl} retailerId={r.perBallRetailerId ?? undefined} className="text-[11px] font-medium text-[var(--accent)] hover:underline">{r.perBallRetailer} · {r.perBallPack}</RetailerLink>}
+        {r.perBallUrl && r.perBallPrimaryUrl && r.perBallPrimaryRetailer ? (
+          <>
+            <div className="text-[11px] text-[var(--ink-muted)]">{r.perBallRetailer} · {r.perBallPack}</div>
+            <RetailerLink url={r.perBallPrimaryUrl} retailerId={r.perBallPrimaryRetailerId ?? undefined} className="text-[11px] font-medium text-[var(--accent)] hover:underline">{r.perBallPrimaryRetailer}</RetailerLink>
+          </>
+        ) : r.perBallUrl ? (
+          <RetailerLink url={r.perBallUrl} retailerId={r.perBallRetailerId ?? undefined} className="text-[11px] font-medium text-[var(--accent)] hover:underline">{r.perBallRetailer} · {r.perBallPack}</RetailerLink>
+        ) : null}
       </div>
     </li>
   );

@@ -16,7 +16,7 @@ import type { Racket, Sourced } from "@engine/types";
 import { FEEL_WORDS, feel, feelWord, type FeelWord } from "@engine/feel";
 import { bestPrice, recommend } from "@engine/engine";
 import { RetailerLink, PriceDisclosure } from "@/components/RetailerLink";
-import { outboundLink, hasAffiliateLink } from "@/lib/affiliate";
+import { outboundLink, hasAffiliateLink, sortPricesForDisplay, preferredBuyOffer } from "@/lib/affiliate";
 import { getCatalogue, getRacketById } from "@/lib/catalogue";
 import { getImageManifest } from "@/lib/images";
 import { formatImageCredit } from "@/lib/photo";
@@ -98,6 +98,8 @@ export default async function RacketDetailPage({
 
   const f = feel(racket);
   const bp = bestPrice(racket);
+  const buy = preferredBuyOffer(racket.prices) ?? bp;
+  const listedPrices = sortPricesForDisplay(racket.prices);
   const breakdown = getFeelBreakdown(racket);
   const conflictEntries = getRacketConflictEntries(racket);
 
@@ -247,11 +249,11 @@ export default async function RacketDetailPage({
                       </div>
                     </div>
                     <RetailerLink
-                      url={bp.url}
-                      retailerId={bp.retailerId}
+                      url={buy.url}
+                      retailerId={buy.retailerId}
                       className="inline-flex items-center gap-2 rounded-2xl bg-[var(--volt)] px-5 py-3 text-sm font-bold text-[var(--volt-ink)] transition hover:bg-[var(--volt-hover)]"
                     >
-                      Visit {bp.retailer}
+                      Visit {buy.retailer}
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
                     </RetailerLink>
                   </>
@@ -555,7 +557,7 @@ export default async function RacketDetailPage({
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border)]">
-                  {racket.prices.map((p, idx) => {
+                  {listedPrices.map((p, idx) => {
                     const isEurBrandList =
                       p.priceGbp == null && p.currency.toUpperCase() === "EUR";
                     return (

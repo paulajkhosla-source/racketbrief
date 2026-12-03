@@ -33,6 +33,9 @@ export default function AffiliateDisclosurePage() {
           stay blank and are never guessed.
         </p>
         <p>
+          Retailers we have an affiliate relationship with may be listed first; the lowest price is always shown.
+        </p>
+        <p>
           Affiliate links, when they are used, are marked as sponsored in the page code, and any
           page that carries one says so near the prices. We work with affiliate networks including
           Awin, CJ and Impact. Those networks may set their own cookies when you click an affiliate

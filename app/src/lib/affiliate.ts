@@ -97,3 +97,95 @@ export function hasAffiliateLink(
 }
 
 export const affiliateRegistry = registry as AffiliateRegistry;
+
+export type OfferLike = {
+  url: string;
+  retailerId?: string;
+  priceGbp?: number | null;
+  inStock?: boolean;
+};
+
+export type AffiliateOpts = {
+  enabled?: boolean;
+  registry?: AffiliateRegistry;
+};
+
+export type SortPricesOpts<T> = AffiliateOpts & {
+  priceOf?: (offer: T) => number | null | undefined;
+};
+
+export type PreferredBuyOpts<T> = SortPricesOpts<T> & {
+  eligible?: (offer: T) => boolean;
+};
+
+function isEnabled(opts?: AffiliateOpts): boolean {
+  return opts?.enabled ?? affiliateEnabled();
+}
+
+function defaultPriceOf<T extends OfferLike>(offer: T): number | null {
+  return offer.priceGbp ?? null;
+}
+
+/** True when this offer would actually render as an affiliate link (flag, approved status, and template). */
+export function isAffiliateOffer<T extends OfferLike>(offer: T, opts: AffiliateOpts = {}): boolean {
+  return outboundLink(offer.url, offer.retailerId, opts).affiliate;
+}
+
+/**
+ * Presentation order for a retailer price list.
+ * With the flag off, returns the same array reference in the original order.
+ * With the flag on, affiliate offers come first, then the rest; each group is
+ * sorted by price ascending. Missing prices go last within a group. Ties keep
+ * their original relative order.
+ */
+export function sortPricesForDisplay<T extends OfferLike>(
+  prices: readonly T[],
+  opts: SortPricesOpts<T> = {},
+): T[] {
+  if (!isEnabled(opts)) return prices as T[];
+  const priceOf = opts.priceOf ?? defaultPriceOf;
+  return prices
+    .map((offer, index) => ({ offer, index }))
+    .sort((a, b) => {
+      const aAff = isAffiliateOffer(a.offer, opts) ? 0 : 1;
+      const bAff = isAffiliateOffer(b.offer, opts) ? 0 : 1;
+      if (aAff !== bAff) return aAff - bAff;
+      const aPrice = priceOf(a.offer);
+      const bPrice = priceOf(b.offer);
+      const aNum = aPrice == null ? Number.POSITIVE_INFINITY : aPrice;
+      const bNum = bPrice == null ? Number.POSITIVE_INFINITY : bPrice;
+      if (aNum !== bNum) return aNum - bNum;
+      return a.index - b.index;
+    })
+    .map(({ offer }) => offer);
+}
+
+function defaultBuyEligible<T extends OfferLike>(offer: T): boolean {
+  return offer.priceGbp != null && offer.inStock === true;
+}
+
+/**
+ * The cheapest in-stock offer that would render as an affiliate link, or null.
+ * Use for a primary buy button only. Headline / "from £X" prices must still
+ * come from the true cheapest offer (engine bestPrice / bestPerBall).
+ * Returns null when the flag is off, so callers can fall back unchanged.
+ */
+export function preferredBuyOffer<T extends OfferLike>(
+  prices: readonly T[],
+  opts: PreferredBuyOpts<T> = {},
+): T | null {
+  if (!isEnabled(opts)) return null;
+  const eligible = opts.eligible ?? defaultBuyEligible;
+  const priceOf = opts.priceOf ?? defaultPriceOf;
+  const candidates = prices
+    .map((offer, index) => ({ offer, index }))
+    .filter(({ offer }) => eligible(offer) && isAffiliateOffer(offer, opts));
+  if (candidates.length === 0) return null;
+  candidates.sort((a, b) => {
+    const aPrice = priceOf(a.offer) ?? Number.POSITIVE_INFINITY;
+    const bPrice = priceOf(b.offer) ?? Number.POSITIVE_INFINITY;
+    if (aPrice !== bPrice) return aPrice - bPrice;
+    return a.index - b.index;
+  });
+  return candidates[0].offer;
+}

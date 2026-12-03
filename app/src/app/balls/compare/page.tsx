@@ -8,6 +8,7 @@ import { getBalls, getBallPhotos } from "@/lib/balls";
 import { formatPerBall, packLabel, SCORE_CONFIDENCE_LABEL } from "@/lib/ballView";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { RetailerLink } from "@/components/RetailerLink";
+import { preferredBuyOffer } from "@/lib/affiliate";
 import { BallPhoto } from "@/components/balls/BallPhoto";
 
 export const metadata: Metadata = pageMetadata({
@@ -28,7 +29,25 @@ const notPub = <span className="text-[var(--ink-faint)]">Not published</span>;
 const ROWS: Row[] = [
   { label: "Speed", get: (b) => { const s = speedScore(b); return <span title={s.basis}>{s.label}{s.confidence && <span className="block text-[11px] text-[var(--ink-muted)]">{SCORE_CONFIDENCE_LABEL[s.confidence]}</span>}</span>; } },
   { label: "Longevity", get: (b) => { const s = longevityScore(b); return <span title={s.basis}>{s.label}{s.confidence && <span className="block text-[11px] text-[var(--ink-muted)]">{SCORE_CONFIDENCE_LABEL[s.confidence]}</span>}</span>; } },
-  { label: "Price per ball (UK, in stock)", get: (b) => { const p = bestPerBall(b); return p ? <RetailerLink url={p.url} retailerId={p.retailerId} className="font-mono-num font-bold text-[var(--accent)] hover:underline">{formatPerBall(p.perBallGbp)}<span className="block text-[11px] font-normal text-[var(--ink-muted)]">{p.retailer}, {packLabel(p)}</span></RetailerLink> : "Price unavailable"; } },
+  { label: "Price per ball (UK, in stock)", get: (b) => {
+      const p = bestPerBall(b);
+      if (!p) return "Price unavailable";
+      const buy = preferredBuyOffer(b.prices, {
+        eligible: (x) => x.priceGbp != null && x.inStock && x.perBallGbp != null,
+        priceOf: (x) => x.perBallGbp,
+      });
+      const caption = <span className="block text-[11px] font-normal text-[var(--ink-muted)]">{p.retailer}, {packLabel(p)}</span>;
+      if (buy && buy !== p) {
+        return (
+          <span className="font-mono-num font-bold text-[var(--ink)]">
+            {formatPerBall(p.perBallGbp)}
+            {caption}
+            <RetailerLink url={buy.url} retailerId={buy.retailerId} className="font-medium text-[var(--accent)] hover:underline">{buy.retailer}</RetailerLink>
+          </span>
+        );
+      }
+      return <RetailerLink url={p.url} retailerId={p.retailerId} className="font-mono-num font-bold text-[var(--accent)] hover:underline">{formatPerBall(p.perBallGbp)}{caption}</RetailerLink>;
+    } },
   { label: "Price per can", get: (b) => { const p = bestPerCan(b); return p ? <span className="font-mono-num">£{p.perCanGbp!.toFixed(2)}</span> : "—"; } },
   { label: "Type", get: (b) => b.specs.type.value ? (b.specs.type.value === "pressurised" ? "Pressurised" : "Pressureless") : notPub },
   { label: "Speed (stated)", get: (b) => b.specs.speedCategory.value ? TIER_LABEL[b.specs.speedCategory.value] : notPub },

@@ -29,7 +29,7 @@ import { AXES, encodeProfile, type Axis, type Pick, type Profile, type Result } 
 import { feel as computeFeel } from "@engine/feel";
 import type { Racket } from "@engine/types";
 import { RetailerLink, PriceDisclosure } from "@/components/RetailerLink";
-import { hasAffiliateLink } from "@/lib/affiliate";
+import { hasAffiliateLink, preferredBuyOffer, sortPricesForDisplay } from "@/lib/affiliate";
 import {
   BALANCE_SHORT,
   CORE_LABEL,
@@ -590,8 +590,11 @@ function PickCard({
   const { racket, feel, role, fit, reasons, tradeoffs, bestPrice } = pick;
   const s = racket.specs;
   const conflictEntries = getRacketConflictEntries(racket);
+  const buy = preferredBuyOffer(racket.prices) ?? bestPrice;
   // UK GBP prices only in results cards (Euro brand list prices belong only on detail page)
-  const otherPrices = racket.prices.filter((p) => p !== bestPrice && p.priceGbp != null);
+  const otherPrices = sortPricesForDisplay(
+    racket.prices.filter((p) => p !== buy && p.priceGbp != null),
+  );
 
   const knownSpecChips: string[] = [];
   const missingSpecLabels: string[] = [];
@@ -719,13 +722,13 @@ function PickCard({
                 )}
               </div>
 
-              {bestPrice && (
+              {buy && (
                 <RetailerLink
-                  url={bestPrice.url}
-                  retailerId={bestPrice.retailerId}
+                  url={buy.url}
+                  retailerId={buy.retailerId}
                   className="no-print inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--volt)] px-3.5 py-2.5 text-xs font-bold text-[var(--volt-ink)] transition hover:bg-[var(--volt-hover)]"
                 >
-                  <span className="truncate">View at {bestPrice.retailer}</span>
+                  <span className="truncate">View at {buy.retailer}</span>
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </RetailerLink>
               )}

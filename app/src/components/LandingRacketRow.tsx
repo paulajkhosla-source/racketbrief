@@ -4,6 +4,7 @@ import { ExternalLink } from "lucide-react";
 import type { Racket } from "@engine/types";
 import { feel } from "@engine/feel";
 import { bestPrice } from "@engine/engine";
+import { preferredBuyOffer } from "@/lib/affiliate";
 import type { RacketPhotoData } from "@/lib/photo";
 import { BALANCE_SHORT, formatDateUk, formatPriceGbp, formatTouch, formatWeight, SHAPE_LABEL } from "@/lib/format";
 import { RacketPhoto } from "./RacketPhoto";
@@ -23,6 +24,7 @@ export function LandingRacketRow({
   const s = racket.specs;
   const f = feel(racket);
   const bp = bestPrice(racket);
+  const buy = preferredBuyOffer(racket.prices) ?? bp;
   return (
     <li className="flex flex-col gap-4 rounded-2xl rb-card p-4 sm:flex-row sm:items-center sm:justify-between" data-testid="landing-row">
       <div className="flex min-w-0 items-start gap-3.5">
@@ -66,7 +68,19 @@ export function LandingRacketRow({
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
         <div className="text-right">
           <div className="font-mono-num text-base font-extrabold text-[var(--ink)]">{formatPriceGbp(bp?.priceGbp)}</div>
-          {bp && (
+          {bp && buy && buy !== bp ? (
+            <>
+              <div className="text-[11px] text-[var(--ink-muted)]">from {bp.retailer}</div>
+              <RetailerLink
+                url={buy.url}
+                retailerId={buy.retailerId}
+                className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
+              >
+                {buy.retailer}
+                <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
+              </RetailerLink>
+            </>
+          ) : bp ? (
             <RetailerLink
               url={bp.url}
               retailerId={bp.retailerId}
@@ -75,7 +89,7 @@ export function LandingRacketRow({
               {bp.retailer}
               <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
             </RetailerLink>
-          )}
+          ) : null}
           {bp && <div className="font-mono-num text-[10px] text-[var(--ink-faint)]">Checked {formatDateUk(bp.checked)}</div>}
         </div>
         <Link

@@ -8,7 +8,7 @@ import type { Ball, BallScore } from "@engine/balls";
 import { bestPerBall, bestPerCan, ballName, isTemplateShopSpeed, longevityScore, speedScore, TIER_LABEL } from "@engine/balls";
 import { absUrl, pageMetadata } from "@/lib/site";
 import { RetailerLink, PriceDisclosure } from "@/components/RetailerLink";
-import { hasAffiliateLink } from "@/lib/affiliate";
+import { hasAffiliateLink, sortPricesForDisplay } from "@/lib/affiliate";
 import { getBalls, getBallById, getBallPhotos } from "@/lib/balls";
 import { formatPerBall, packLabel, SCORE_CONFIDENCE_LABEL } from "@/lib/ballView";
 import { buildBallProductJsonLd } from "@/lib/jsonld";
@@ -221,7 +221,7 @@ export default async function BallPage({ params }: { params: Promise<{ id: strin
                 <tr><th className="px-4 py-2">Shop</th><th className="px-4 py-2">Pack</th><th className="px-4 py-2">Price</th><th className="px-4 py-2">Per can</th><th className="px-4 py-2">Per ball</th><th className="px-4 py-2">Stock</th></tr>
               </thead>
               <tbody>
-                {b.prices.map((p, i) => (
+                {sortPricesForDisplay(b.prices).map((p, i) => (
                   <tr key={`${p.url}-${i}`} className="border-t border-[var(--border)]">
                     <td className="px-4 py-2"><RetailerLink url={p.url} retailerId={p.retailerId} className="inline-flex items-center gap-1 font-medium text-[var(--accent)] hover:underline">{p.retailer}<ExternalLink className="h-2.5 w-2.5" aria-hidden="true" /></RetailerLink>
                       <div className="text-[10px] text-[var(--ink-faint)]">Checked {formatDateUk(p.checked)}{p.priceGbp == null ? " · not a UK price" : p.shipsFrom !== "UK" ? ` · ships from ${p.shipsFrom}` : ""}</div></td>
