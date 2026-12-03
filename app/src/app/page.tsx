@@ -167,7 +167,7 @@ export default function HomePage() {
 
             <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-0.5">
               <Link
-                href="/find/upgrade"
+                href="/#find-options"
                 className="inline-flex items-center gap-2 rounded-2xl bg-[var(--volt)] px-5 py-3 sm:px-6 sm:py-3.5 text-sm font-bold text-[var(--volt-ink)] shadow-sm transition hover:bg-[var(--volt-hover)]"
               >
                 Find my racket
@@ -208,8 +208,12 @@ export default function HomePage() {
         />
       </section>
 
-      {/* Three ways in */}
-      <section aria-labelledby="ways-in-heading" className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      {/* Four ways in: first racket, upgrade quiz, like-my-racket, and upgrade check */}
+      <section
+        id="find-options"
+        aria-labelledby="ways-in-heading"
+        className="relative z-10 mx-auto max-w-6xl scroll-mt-24 px-4 py-8 sm:px-6"
+      >
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-faint)]">

@@ -48,6 +48,54 @@ test.describe("RacketBrief core UK padel flows", () => {
     ).toBeVisible();
   });
 
+  test("Find my racket scrolls to the four options, and the upgrade quiz card still opens the quiz", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const cta = page.getByRole("link", { name: /^Find my racket$/i });
+    await expect(cta).toHaveAttribute("href", "/#find-options");
+    await cta.click();
+    await expect(page).toHaveURL(/#find-options/);
+
+    const section = page.locator("#find-options");
+    await expect(section).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Three quick ways to a shortlist/i })).toBeInViewport();
+
+    await expect(async () => {
+      const headerBox = await page.locator("header").boundingBox();
+      const headingBox = await page.locator("#ways-in-heading").boundingBox();
+      expect(headerBox).not.toBeNull();
+      expect(headingBox).not.toBeNull();
+      expect(headingBox!.y).toBeGreaterThanOrEqual(headerBox!.y + headerBox!.height - 2);
+    }).toPass({ timeout: 5_000 });
+
+    await expect(page.getByRole("link", { name: /Buying my first racket/i }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /Ready to upgrade/i }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /Like my racket/i }).first()).toBeVisible();
+    await expect(page.getByTestId("home-upgrade-link")).toBeVisible();
+
+    await page.getByRole("link", { name: /Ready to upgrade/i }).first().click();
+    await page.waitForURL(/\/find\/upgrade/);
+    await expect(page.getByText(/Ready to upgrade/i).first()).toBeVisible();
+    await expect(page.getByText(/1\/6/)).toBeVisible();
+    await expect(page.getByRole("heading", { name: /Which side of the court do you play/i })).toBeVisible();
+  });
+
+  test("opening /#find-options from another page lands on the options section", async ({ page }) => {
+    await page.goto("/about");
+    await expect(page.getByRole("heading", { name: /Honest UK padel/i })).toBeVisible();
+    await page.goto("/#find-options");
+    await expect(page).toHaveURL(/#find-options/);
+    await expect(page.locator("#find-options")).toBeInViewport();
+    await expect(async () => {
+      const headerBox = await page.locator("header").boundingBox();
+      const headingBox = await page.locator("#ways-in-heading").boundingBox();
+      expect(headerBox).not.toBeNull();
+      expect(headingBox).not.toBeNull();
+      expect(headingBox!.y).toBeGreaterThanOrEqual(headerBox!.y + headerBox!.height - 2);
+    }).toPass({ timeout: 5_000 });
+  });
+
   test("first racket quiz completes in 4 taps, #1 card is above fold, radar & confidence popover work", async ({
     page,
   }) => {
