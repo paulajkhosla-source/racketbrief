@@ -188,14 +188,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* What GB's top 10 play */}
+      {/* What GB's top players use */}
       <section aria-labelledby="gb-top10-heading" className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6">
         <div className="mb-4">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ink-faint)]">
             Ranked British players
           </p>
           <h2 id="gb-top10-heading" className="mt-1 font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">
-            What GB&apos;s top 10 play
+            What GB&apos;s top players use
           </h2>
         </div>
         <GbTop10

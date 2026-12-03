@@ -2,40 +2,60 @@ import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-const gb = JSON.parse(readFileSync(path.resolve(__dirname, "../../data/gb-top10.json"), "utf8")) as {
-  men: { player: string; racketBrand: string | null; catalogueId: string | null }[];
-  women: { player: string; racketBrand: string | null; catalogueId: string | null }[];
-};
+type P = { rank: number; player: string; racketBrand: string | null; racketModel: string | null; catalogueId: string | null };
+const gb = JSON.parse(readFileSync(path.resolve(__dirname, "../../data/gb-top10.json"), "utf8")) as { men: P[]; women: P[] };
+const shownMen = gb.men.filter((p) => p.racketBrand);
+const shownWomen = gb.women.filter((p) => p.racketBrand);
+const hiddenAll = [...gb.men, ...gb.women].filter((p) => !p.racketBrand);
 
-test.describe("Homepage: What GB's top 10 play", () => {
-  test("renders the men's list first, with the ranking note and sources", async ({ page }) => {
+test.describe("Homepage: What GB's top players use", () => {
+  test("renders only confirmed players, with the men's list first, a 'showing' line and sources for the shown", async ({ page }) => {
     await page.goto("/");
-    const heading = page.getByRole("heading", { level: 2, name: /What GB.s top 10 play/i });
-    await expect(heading).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "What GB's top players use" })).toBeVisible();
+    await expect(page.getByText(/top 10 play/i)).toHaveCount(0);
     const men = page.getByTestId("gb-top10-men");
-    await expect(men.getByTestId("gb-top10-row")).toHaveCount(10);
-    await expect(men).toContainText(gb.men[0].player);
+    await expect(men.getByTestId("gb-top10-row")).toHaveCount(shownMen.length);
+    await expect(men).toContainText(gb.men.find((p) => p.racketBrand)!.player);
     await expect(men.getByRole("link", { name: /Bullpadel Hack 05/ })).toHaveAttribute("href", "/rackets/bullpadel-hack-05-2027");
     await expect(page.getByTestId("gb-top10-women")).toBeHidden();
+    await expect(page.getByTestId("gb-top10-shown-note")).toContainText(
+      "Showing players whose racket we've confirmed; more as we confirm them."
+    );
     await expect(page.getByTestId("gb-top10-note")).toContainText(/Rankings: GB ranking \(FIP\), as of 30 Nov 2026/);
     await page.getByTestId("gb-top10-sources").locator("summary").click();
-    await expect(page.getByTestId("gb-top10-sources").locator("a")).toHaveCount(20);
+    await expect(page.getByTestId("gb-top10-sources").locator("a")).toHaveCount(shownMen.length + shownWomen.length);
   });
 
-  test("switches to women and shows the blanks as Not confirmed", async ({ page }) => {
+  test("hides 'Not confirmed' rows on both tabs, keeps GB rank tags, and switches tabs", async ({ page }) => {
     await page.goto("/");
+    const men = page.getByTestId("gb-top10-men");
+    for (const p of gb.men.filter((q) => !q.racketBrand)) await expect(men).not.toContainText(p.player);
+    await expect(men.getByText("Not confirmed", { exact: true })).toHaveCount(0);
+    const menTags = await men.getByTestId("gb-top10-rank").allTextContents();
+    expect(menTags).toEqual(shownMen.map((p) => `M${p.rank}`));
     await page.getByRole("tab", { name: "Women", exact: true }).click();
     const women = page.getByTestId("gb-top10-women");
     await expect(women).toBeVisible();
-    await expect(women.getByTestId("gb-top10-row")).toHaveCount(10);
+    await expect(women.getByTestId("gb-top10-row")).toHaveCount(shownWomen.length);
     await expect(women).toContainText("Aimee Gibson");
-    const blanks = gb.women.filter((p) => !p.racketBrand).length;
-    expect(blanks).toBeGreaterThan(0);
-    await expect(women.getByText("Not confirmed", { exact: true })).toHaveCount(blanks);
+    for (const p of gb.women.filter((q) => !q.racketBrand)) await expect(women).not.toContainText(p.player);
+    await expect(women.getByText("Not confirmed", { exact: true })).toHaveCount(0);
+    const womenTags = await women.getByTestId("gb-top10-rank").allTextContents();
+    expect(womenTags).toEqual(shownWomen.map((p) => `W${p.rank}`));
+    expect(hiddenAll.length).toBeGreaterThan(0);
+    await expect(page.getByTestId("gb-top10-sources")).not.toContainText(hiddenAll[0].player);
     await page.getByRole("tab", { name: "Men", exact: true }).click();
     await expect(page.getByTestId("gb-top10-men")).toBeVisible();
-    const menBlanks = gb.men.filter((p) => !p.racketBrand).length;
-    await expect(page.getByTestId("gb-top10-men").getByText("Not confirmed", { exact: true })).toHaveCount(menBlanks);
+  });
+
+  test("brand-only rows are styled more lightly than model rows", async ({ page }) => {
+    await page.goto("/");
+    const modelRow = page.getByTestId("gb-top10-men").locator('[data-kind="model"]').first();
+    const brandRow = page.getByTestId("gb-top10-men").locator('[data-kind="brand"]').first();
+    await expect(modelRow).toBeVisible();
+    await expect(brandRow).toBeVisible();
+    const op = async (l: typeof modelRow) => Number(await l.evaluate((e) => getComputedStyle(e).opacity));
+    expect(await op(brandRow)).toBeLessThan(await op(modelRow));
   });
 
   test("racket links go to RacketBrief racket pages that resolve", async ({ page, request }) => {
@@ -58,7 +78,7 @@ test.describe("Homepage: What GB's top 10 play", () => {
   test("fits a 390px screen without sideways scrolling", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
-    await page.getByRole("heading", { level: 2, name: /What GB.s top 10 play/i }).scrollIntoViewIfNeeded();
+    await page.getByRole("heading", { level: 2, name: "What GB's top players use" }).scrollIntoViewIfNeeded();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
   });

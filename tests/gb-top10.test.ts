@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
-import { getGbTop10, racketLabel, NOT_CONFIRMED, type GbPlayer } from "../app/src/lib/gbTop10";
+import { getGbTop10, racketLabel, shownPlayers, rankTag, NOT_CONFIRMED, type GbPlayer } from "../app/src/lib/gbTop10";
 
 const rackets = (JSON.parse(readFileSync("data/catalogue/rackets.json", "utf8")) as { rackets: { id: string }[] }).rackets;
 const ids = new Set(rackets.map((r) => r.id));
@@ -91,5 +91,23 @@ describe("GB top 10 data", () => {
     expect(a.racketModel).toBeNull();
     expect(a.confidence).toBe("medium");
     expect(a.sourceUrl).toContain("youtube.com");
+  });
+  it("displays only players with a known brand, keeps all 20 in the data, and keeps GB rank numbers", () => {
+    for (const [cat, list] of [["men", gb.men], ["women", gb.women]] as const) {
+      const shown = shownPlayers(list);
+      expect(shown.length).toBe(list.filter((p) => p.racketBrand).length);
+      expect(shown.every((p) => p.racketBrand)).toBe(true);
+      expect(shown.map((p) => p.rank)).toEqual([...shown.map((p) => p.rank)].sort((a, b) => a - b));
+      expect(shown.length).toBeLessThan(list.length);
+      expect(rankTag(cat, shown[0].rank)).toBe(`${cat === "men" ? "M" : "W"}${shown[0].rank}`);
+    }
+    expect(all.length).toBe(20);
+  });
+
+  it("brings a player in automatically once a brand is filled, and drops them without one", () => {
+    const blank = gb.men.find((p) => !p.racketBrand)!;
+    expect(shownPlayers(gb.men).includes(blank)).toBe(false);
+    const filled = { ...blank, racketBrand: "Bullpadel" };
+    expect(shownPlayers([...gb.men.filter((p) => p !== blank), filled]).map((p) => p.rank)).toContain(blank.rank);
   });
 });

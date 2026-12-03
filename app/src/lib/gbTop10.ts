@@ -51,3 +51,18 @@ export const CONFIDENCE_LABEL: Record<GbConfidence, string> = {
   low: "Unsure",
   none: "",
 };
+
+/** A player is shown once at least a racket brand is known. Display-only: the data keeps all 20. */
+export function isShown(p: GbPlayer): boolean {
+  return Boolean(p.racketBrand);
+}
+
+/** Players to display, in GB rank order (rank numbers are kept so gaps stay honest). */
+export function shownPlayers(list: GbPlayer[]): GbPlayer[] {
+  return list.filter(isShown).sort((a, b) => a.rank - b.rank);
+}
+
+/** "M2" / "W4": the GB rank with a category prefix. */
+export function rankTag(category: "men" | "women", rank: number): string {
+  return `${category === "men" ? "M" : "W"}${rank}`;
+}
