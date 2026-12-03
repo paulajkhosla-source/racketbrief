@@ -124,6 +124,7 @@ export function GbTop10({ men, women, rankingDateLabel, rankingSourceUrl, basis 
               {t.list.map((p) => (
                 <li key={p.rank}>
                   <span className="font-mono-num">{p.rank}.</span> {p.player}:{" "}
+                  {p.sourceLabel ? <>{p.sourceLabel}; model page: </> : null}
                   <a href={p.sourceUrl} rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">
                     source
                   </a>{" "}

@@ -11,6 +11,7 @@ export interface GbPlayer {
   linkNote: string | null;
   confidence: GbConfidence;
   sourceUrl: string;
+  sourceLabel?: string;
   sourceDate: string | null;
   checked: string;
   note: string;

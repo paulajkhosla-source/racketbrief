@@ -59,4 +59,20 @@ describe("GB top 10 data", () => {
     const full = all.find((p) => p.racketBrand && p.racketModel)!;
     expect(racketLabel(full).text).toBe(`${full.racketBrand} ${full.racketModel}`);
   });
+
+  it("records Nikhil Mohindra on the newest Bullpadel Hack, on Paul's say-so, linked to an exact catalogue match", () => {
+    const n = gb.men.find((p) => p.player === "Nikhil Mohindra")!;
+    expect(n.racketBrand).toBe("Bullpadel");
+    expect(n.racketModel).toBe("Hack 05");
+    expect(n.catalogueId).toBe("bullpadel-hack-05-2027");
+    expect(n.confidence).toBe("high");
+    expect(n.sourceLabel).toMatch(/Paul Khosla/);
+    expect(n.sourceDate).toBe("2026-12-03");
+  });
+
+  it("does not link a model to a different catalogue model (Bewley's Ultimate Tour is not the Tour X)", () => {
+    const b = gb.men.find((p) => p.player === "Jake Bewley")!;
+    expect(b.racketModel).toBe("Ultimate Tour");
+    expect(b.catalogueId).toBeNull();
+  });
 });

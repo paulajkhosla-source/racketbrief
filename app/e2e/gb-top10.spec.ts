@@ -15,6 +15,7 @@ test.describe("Homepage: What GB's top 10 play", () => {
     const men = page.getByTestId("gb-top10-men");
     await expect(men.getByTestId("gb-top10-row")).toHaveCount(10);
     await expect(men).toContainText(gb.men[0].player);
+    await expect(men.getByRole("link", { name: /Bullpadel Hack 05/ })).toHaveAttribute("href", "/rackets/bullpadel-hack-05-2027");
     await expect(page.getByTestId("gb-top10-women")).toBeHidden();
     await expect(page.getByTestId("gb-top10-note")).toContainText(/Rankings: GB ranking \(FIP\), as of 30 Nov 2026/);
     await page.getByTestId("gb-top10-sources").locator("summary").click();
