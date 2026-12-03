@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "fs";
-import { getGbTop10, racketLabel, shownPlayers, rankTag, NOT_CONFIRMED, type GbPlayer } from "../app/src/lib/gbTop10";
+import { getGbTop10, getGbDisplay, racketLabel, shownPlayers, rankTag, NOT_CONFIRMED, type GbPlayer } from "../app/src/lib/gbTop10";
 
 const rackets = (JSON.parse(readFileSync("data/catalogue/rackets.json", "utf8")) as { rackets: { id: string }[] }).rackets;
 const ids = new Set(rackets.map((r) => r.id));
@@ -127,5 +127,22 @@ describe("GB top 10 data", () => {
     expect(n.extraEvidence?.[0].url).toContain("BZpqefnApxw");
     const r = gb.women.find((p) => p.player === "Catherine Rose")!;
     expect(r.extraEvidence?.[0].url).toContain("UgiByEpg5jg");
+  });
+  it("sends the browser only shown players and only displayed fields (no notes, no extra evidence, no hidden names)", () => {
+    const d = getGbDisplay();
+    const sent = [...d.men, ...d.women];
+    expect(d.men).toHaveLength(shownPlayers(gb.men).length);
+    expect(d.women).toHaveLength(shownPlayers(gb.women).length);
+    const json = JSON.stringify(d);
+    for (const p of all.filter((x) => !x.racketBrand)) {
+      expect(json, p.player).not.toContain(p.player);
+      expect(json, p.player).not.toContain(p.sourceUrl);
+    }
+    for (const p of sent) {
+      expect(Object.keys(p), p.player).not.toContain("note");
+      expect(Object.keys(p), p.player).not.toContain("extraEvidence");
+    }
+    expect(json).not.toContain("Conflict");
+    expect(json).not.toContain("BZpqefnApxw");
   });
 });

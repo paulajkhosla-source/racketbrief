@@ -84,4 +84,18 @@ test.describe("Homepage: What GB's top players use", () => {
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow).toBeLessThanOrEqual(0);
   });
+  test("the page HTML has no hidden player names, notes or sources, and still has the shown rows", async ({ request }) => {
+    const res = await request.get("/");
+    expect(res.status()).toBe(200);
+    const html = await res.text();
+    const hidden = [...gb.men, ...gb.women].filter((p) => !p.racketBrand);
+    expect(hidden.length).toBeGreaterThan(0);
+    for (const p of hidden) expect(html, p.player).not.toContain(p.player);
+    for (const name of ["Samuel Jones", "Sam Jones", "Medina Murphy", "Lobo Wordsworth", "Dollimore", "Götke", "De La Mare", "Quirk", "Çiftçi"]) {
+      expect(html, name).not.toContain(name);
+    }
+    expect(html).not.toContain("samjonespadel.com");
+    expect(html).not.toContain("BZpqefnApxw");
+    for (const p of [...shownMen, ...shownWomen]) expect(html, p.player).toContain(p.player);
+  });
 });

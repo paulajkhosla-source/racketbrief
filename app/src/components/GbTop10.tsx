@@ -3,11 +3,11 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { formatDateUk } from "@/lib/format";
-import { CONFIDENCE_LABEL, racketLabel, rankTag, shownPlayers, type GbPlayer } from "@/lib/gbTop10";
+import { CONFIDENCE_LABEL, racketLabel, rankTag, shownPlayers, type GbDisplayPlayer } from "@/lib/gbTop10";
 
 interface Props {
-  men: GbPlayer[];
-  women: GbPlayer[];
+  men: GbDisplayPlayer[];
+  women: GbDisplayPlayer[];
   rankingDateLabel: string;
   rankingSourceUrl: string;
   basis: string;
@@ -19,7 +19,7 @@ function formatShort(iso: string | null): string {
   return iso ? formatDateUk(iso) : "undated";
 }
 
-function Row({ p, category }: { p: GbPlayer; category: Tab }) {
+function Row({ p, category }: { p: GbDisplayPlayer; category: Tab }) {
   const label = racketLabel(p);
   const conf = CONFIDENCE_LABEL[p.confidence];
   return (
@@ -64,7 +64,7 @@ function Row({ p, category }: { p: GbPlayer; category: Tab }) {
 
 export function GbTop10({ men, women, rankingDateLabel, rankingSourceUrl, basis }: Props) {
   const [tab, setTab] = useState<Tab>("men");
-  const tabs: { key: Tab; label: string; list: GbPlayer[] }[] = [
+  const tabs: { key: Tab; label: string; list: GbDisplayPlayer[] }[] = [
     { key: "men", label: "Men", list: shownPlayers(men) },
     { key: "women", label: "Women", list: shownPlayers(women) },
   ];

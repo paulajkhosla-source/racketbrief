@@ -7,7 +7,7 @@ import { formatDateUk, SHAPE_LABEL } from "@/lib/format";
 import { HomeEntryCards } from "@/components/HomeEntryCards";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { GbTop10 } from "@/components/GbTop10";
-import { getGbTop10 } from "@/lib/gbTop10";
+import { getGbDisplay, getGbTop10 } from "@/lib/gbTop10";
 import { RacketVisual } from "@/components/RacketVisual";
 import { CountUp } from "@/components/CountUp";
 import { CourtLinesHero } from "@/components/CourtLinesHero";
@@ -125,6 +125,7 @@ export default function HomePage() {
   const todayUtc = new Date().toISOString().slice(0, 10);
   const showcase = pickDailyShowcase(cat.items, `${cat.generatedAt}|${todayUtc}`);
   const gb = getGbTop10();
+  const gbShown = getGbDisplay();
 
   const shapes: { key: Shape; tagline: string }[] = [
     { key: "round", tagline: "Biggest sweet spot, easiest control" },
@@ -199,8 +200,8 @@ export default function HomePage() {
           </h2>
         </div>
         <GbTop10
-          men={gb.men}
-          women={gb.women}
+          men={gbShown.men}
+          women={gbShown.women}
           rankingDateLabel={formatDateUk(gb.ranking.rankingDate)}
           rankingSourceUrl={gb.ranking.sourceUrl}
           basis={gb.ranking.basis}
