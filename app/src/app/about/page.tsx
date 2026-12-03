@@ -150,9 +150,6 @@ export default function AboutPage() {
           </section>
         </div>
 
-        {/* Temporary Awin site-ownership verification. Remove once Awin confirms. */}
-        <p className="text-sm text-[var(--ink-muted)]">HELLO AWIN</p>
-
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <Link
             href="/how-we-rank"
