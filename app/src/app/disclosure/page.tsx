@@ -36,20 +36,25 @@ export default function DisclosurePage() {
             ASA / CAP Commercial disclosure
           </div>
           <blockquote className="font-display text-xl font-bold leading-snug text-[var(--ink)] sm:text-2xl">
-            &ldquo;We don&apos;t earn anything from links today. If we add affiliate links later,
-            they&apos;ll be labelled &lsquo;Ad&rsquo; before you click and will never change the
-            order.&rdquo;
+            &ldquo;Some links to retailers may be affiliate links. If you buy through one, we may
+            earn a commission at no extra cost to you. It never changes specs or our rankings, and
+            the cheapest price is always shown.&rdquo;
           </blockquote>
 
           <ul className="grid gap-3 pt-2 sm:grid-cols-3 text-xs leading-relaxed">
             <li className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3.5 space-y-1">
               <div className="flex items-center gap-1.5 font-bold text-[var(--ink)]">
                 <Link2Off className="h-3.5 w-3.5 text-[var(--emerald)]" aria-hidden="true" />
-                No affiliate links live
+                Some links may be affiliate links
               </div>
               <p className="text-[var(--ink-muted)]">
-                No affiliate links are live in this build. Every retailer link is a plain URL with
-                no commission or tracking tags.
+                Some retailer links may be affiliate links. Where one is used, the price list says so
+                just above it. Other retailer links are plain URLs with no commission or tracking
+                tags. See{" "}
+                <Link href="/affiliate-disclosure" className="font-semibold underline">
+                  Affiliate disclosure
+                </Link>
+                .
               </p>
             </li>
             <li className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3.5 space-y-1">
@@ -66,11 +71,11 @@ export default function DisclosurePage() {
             <li className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-3.5 space-y-1">
               <div className="flex items-center gap-1.5 font-bold text-[var(--ink)]">
                 <Tag className="h-3.5 w-3.5 text-[var(--amber)]" aria-hidden="true" />
-                Upfront &ldquo;Ad&rdquo; labelling
+                Disclosure next to prices
               </div>
               <p className="text-[var(--ink-muted)]">
-                When affiliate links go live in future, each will be labelled &ldquo;Ad&rdquo;
-                upfront under UK ASA/CAP rules and will never alter ranking order.
+                Wherever an affiliate link appears, a short disclosure line sits above the prices,
+                and the link is marked as sponsored. Affiliate links never alter ranking order.
               </p>
             </li>
           </ul>

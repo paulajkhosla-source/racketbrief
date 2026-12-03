@@ -1,7 +1,7 @@
 {
- "generatedAt": "2026-12-02",
- "balls": 36,
- "brands": 14,
+ "generatedAt": "2026-12-03",
+ "balls": 37,
+ "brands": 15,
  "byBrand": {
   "Dunlop": 5,
   "Wilson": 5,
@@ -16,25 +16,26 @@
   "Siux": 2,
   "Tecnifibre": 2,
   "Lok": 1,
-  "Stiga": 1
+  "Stiga": 1,
+  "The Padel Ball Co": 1
  },
- "sourceListings": 143,
- "ukListings": 124,
- "ukPriceOptions": 172,
+ "sourceListings": 144,
+ "ukListings": 125,
+ "ukPriceOptions": 177,
  "knownPct": {
-  "speedCategory": 66.7,
-  "type": 41.7,
-  "approvals": 33.3,
-  "durabilityEvidence": 94.4,
-  "independentTest": 13.9,
-  "felt": 41.7,
-  "core": 38.9,
-  "altitude": 16.7,
-  "ballsPerCan": 91.7,
-  "ukInStockPrice": 88.9,
-  "ukInStockPerBall": 83.3
+  "speedCategory": 64.9,
+  "type": 40.5,
+  "approvals": 32.4,
+  "durabilityEvidence": 94.6,
+  "independentTest": 13.5,
+  "felt": 40.5,
+  "core": 40.5,
+  "altitude": 16.2,
+  "ballsPerCan": 89.2,
+  "ukInStockPrice": 89.2,
+  "ukInStockPerBall": 83.8
  },
- "withUkInStockPrice": 32,
+ "withUkInStockPrice": 33,
  "droppedOptions": [
   {
    "source": "everythingpadel",

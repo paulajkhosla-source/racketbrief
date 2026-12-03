@@ -41,8 +41,8 @@
       "network": "awin",
       "name": "The Padel Ball Co",
       "advertiserId": "131687",
-      "status": "pending",
-      "retailerIds": [],
+      "status": "approved",
+      "retailerIds": ["thepadelballco"],
       "domains": ["thepadelballco.com"],
       "template": "https://www.awin1.com/cread.php?awinmid={mid}&awinaffid=3175919&ued={encoded_url}"
     },

@@ -575,8 +575,24 @@
 "page": "https://www.wilson.com/en-gb/products/x3-padel-ball-wr8900800e",
 "fetched": "2026-12-02",
 "licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
+},
+"the-padel-ball-co-padel-balls": {
+"files": {
+"800": "/ball-images/the-padel-ball-co-padel-balls-800.webp",
+"400": "/ball-images/the-padel-ball-co-padel-balls-400.webp"
+},
+"cutout": false,
+"source": "thepadelballco",
+"sourceName": "The Padel Ball Co",
+"kind": "retailer",
+"rightsHolder": "The Padel Ball Co",
+"credit": "Image: The Padel Ball Co, via The Padel Ball Co",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0970/2513/0820/files/Packaging-Pics-v2-NEW2_1.jpg?v=1784277123",
+"page": "https://thepadelballco.com/products/3-padel-balls",
+"fetched": "2026-12-03",
+"licence": "not licensed for publication: local preview only; needs brand/retailer permission or an affiliate-feed licence before launch"
 }
 },
-"generated": "2026-12-02T21:45:46",
+"generated": "2026-12-03T15:18:02",
 "coverage": 100.0
 }

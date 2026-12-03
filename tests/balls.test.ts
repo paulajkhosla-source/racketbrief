@@ -11,7 +11,7 @@ const evidence = JSON.parse(readFileSync("data/balls/evidence.json", "utf8")) as
 const sources = JSON.parse(readFileSync("pipeline/sources.json", "utf8")) as { id: string; terms_ok: boolean }[];
 const TERMS_OK = new Set(sources.filter((s) => s.terms_ok).map((s) => s.id));
 const BANNED_HOSTS = /expresspadel|padelhq|starvie|tecnifibre\.com|kombat|babolat\.com|kuikma|decathlon/i;
-const GBP_SOURCES = new Set(["pdhsports", "everythingpadel", "padelmarket", "cortapadel", "wilson"]);
+const GBP_SOURCES = new Set(["pdhsports", "everythingpadel", "padelmarket", "cortapadel", "wilson", "thepadelballco"]);
 
 const empty = { value: null, source: null, url: null, checked: null, confidence: null } as const;
 function fixture(over: Partial<Ball> & { specs?: Partial<Ball["specs"]> } = {}): Ball {

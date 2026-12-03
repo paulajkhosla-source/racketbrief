@@ -170,9 +170,26 @@ describe("outboundLink", () => {
 describe("shipped registry", () => {
   const programmes = (live as AffiliateRegistry).programmes;
 
-  it("marks every programme as pending", () => {
+  it("marks only The Padel Ball Co as approved", () => {
     expect(programmes.length).toBeGreaterThan(0);
-    for (const p of programmes) expect(p.status, p.id).toBe("pending");
+    for (const p of programmes) {
+      expect(p.status, p.id).toBe(p.id === "the-padel-ball-co" ? "approved" : "pending");
+    }
+  });
+
+  it("wraps The Padel Ball Co links with the Awin template and leaves other shops plain", () => {
+    const url = "https://thepadelballco.com/products/3-padel-balls";
+    const l = outboundLink(url, "thepadelballco", { enabled: true, registry: live as AffiliateRegistry });
+    expect(l.affiliate).toBe(true);
+    expect(l.href).toBe(
+      `https://www.awin1.com/cread.php?awinmid=131687&awinaffid=3175919&ued=${encodeURIComponent(url)}`,
+    );
+    expect(l.rel).toContain("sponsored");
+    const other = outboundLink("https://padelmarket.com/en-gb/products/x", "padelmarket", {
+      enabled: true,
+      registry: live as AffiliateRegistry,
+    });
+    expect(other.affiliate).toBe(false);
   });
 
   it("leaves the Impact template null and the CJ website PID empty", () => {

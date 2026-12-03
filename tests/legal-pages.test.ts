@@ -55,10 +55,11 @@ describe("legal pages and public contact details", () => {
     expect(read("app/src/components/SiteFooter.tsx")).not.toMatch(/and\s+no cookies\./);
   });
 
-  it("keeps the current disclosure headline and does not introduce live affiliate links or Ad labels", () => {
+  it("says some links may be affiliate links and points to the affiliate disclosure", () => {
     const disclosure = read("app/src/app/disclosure/page.tsx");
-    expect(disclosure).toContain("We don&apos;t earn anything from links today");
-    expect(disclosure).toContain("No affiliate links are live in this build");
+    expect(disclosure).toContain("Some links to retailers may be affiliate links");
+    expect(disclosure).toContain("Some retailer links may be affiliate links");
+    expect(disclosure).toContain("/affiliate-disclosure");
     const contact = read("app/src/app/contact/page.tsx");
     const privacy = read("app/src/app/privacy/page.tsx");
     for (const src of [contact, privacy, disclosure]) {

@@ -49,8 +49,9 @@ export default function PrivacyPage() {
           <h2 className="font-display text-xl font-bold text-[var(--ink)]">What is processed</h2>
           <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
             RacketBrief does not run accounts, and we do not collect personal data from you to
-            create a profile, mailing list or login. We do not use advertising pixels or
-            affiliate tracking tags on this site.
+            create a profile, mailing list or login. We do not use advertising pixels on this site. Some retailer links are affiliate links; if
+            you click one, the retailer's affiliate network may set its own cookie on its own
+            pages. See the Affiliate disclosure.
           </p>
           <ul className="space-y-2 text-sm leading-relaxed text-[var(--ink-muted)] list-disc pl-5">
             <li>
@@ -216,7 +217,7 @@ export default function PrivacyPage() {
           <h2 className="font-display text-xl font-bold text-[var(--ink)]">Cookies</h2>
           <p className="text-sm leading-relaxed text-[var(--ink-muted)]">
             RacketBrief itself sets no cookies; shops you click through to may set their own.
-            We do not place network, advertising or affiliate pixels on this site. Theme and
+            We do not place network or advertising pixels on this site. Theme and
             compare choices stay in your browser, as described above.
           </p>
         </section>

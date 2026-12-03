@@ -50,6 +50,7 @@ ALIASES = {  # brand -> [(regex on cleaned name, canonical model)] most specific
  "Pallap": [(r"competition", "Competition")],
  "Oxdog": [(r"boost\s*(\+|plus)\s*speed", "Boost+ Speed"), (r"\bboost\b", "Boost")],
  "RS": [(r"champions?\s*choice", "Champions Choice"), (r"padel tour x|tour x", "Padel Tour X")],
+ "The Padel Ball Co": [(r"", "Padel Balls")],  # own-brand single product, titled "Padel Balls X 3"
  "Stiga": [(r"\bace\b", "Ace")], "Lok": [(r"\bfresh\b", "Fresh")],
 }
 def model_of(brand, p):
@@ -100,6 +101,10 @@ def pack_of(src, p, v):
         if re.search(r"single tube|^1 pack\b", low): cans = 1
         elif m: cans = int(m.group(1))
         if "dozen" in low: balls = 12
+    if src == "thepadelballco":  # variants "1 Tube - £5.99", "3 for £15.75 (£5.25 per Tube)"; title "Padel Balls X 3" and handle "3-padel-balls" state 3 balls per tube
+        m = re.match(r"(\d+)(?: tubes?\b| for\b)", vt.lower())
+        if m and re.search(r"\bx 3$", title.lower()):
+            return dict(cans=int(m.group(1)), ballsPerCan=3, balls=3 * int(m.group(1))), None
     t = _count(title)
     if t:
         tc, tp, tb = t

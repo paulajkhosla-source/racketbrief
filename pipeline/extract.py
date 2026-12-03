@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW = os.path.join(ROOT, "data", "cache", "raw")
 OUT = os.path.join(ROOT, "data", "catalogue")
 SOURCES = {s["id"]: s for s in json.load(open(os.path.join(ROOT, "pipeline", "sources.json"))) if s.get("terms_ok", True)}
-GBP_SOURCES = {"pdhsports", "everythingpadel", "expresspadel", "padelmarket", "padelhq", "cortapadel", "wilson"}  # padelmarket: /en-gb market prices (spot-checked vs page)
+GBP_SOURCES = {"pdhsports", "everythingpadel", "expresspadel", "padelmarket", "padelhq", "cortapadel", "wilson", "thepadelballco"}  # padelmarket: /en-gb market prices (spot-checked vs page)
 
 BRANDS = {  # vendor/title token -> display brand
  "wilson sporting goods": "Wilson",

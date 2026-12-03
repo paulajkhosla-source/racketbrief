@@ -186,13 +186,13 @@ test.describe("RacketBrief core UK padel flows", () => {
 
     await page.goto("/disclosure");
     await expect(
-      page.getByText(/We don't earn anything from links today/i)
+      page.getByText(/Some links to retailers may be affiliate links/i)
     ).toBeVisible();
     await expect(
-      page.getByText(/No affiliate links are live in this build/i)
+      page.getByText(/Some retailer links may be affiliate links/i)
     ).toBeVisible();
     await expect(
-      page.getByText(/labelled .Ad. upfront/i)
+      page.getByText(/disclosure line sits above the prices/i)
     ).toBeVisible();
     await expect(
       page.locator("main").getByText(/RacketBrief itself sets no cookies; shops you click through to may set their own/i)
