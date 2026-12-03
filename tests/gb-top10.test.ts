@@ -118,7 +118,7 @@ describe("GB top 10 data", () => {
     expect(sj.note).toContain("samjonespadel.com");
     expect(sj.note).toContain("2v0PZkQon6M");
     expect(shownPlayers(gb.men).map((p) => p.player)).not.toContain("Samuel Jones");
-    expect(shownPlayers(gb.men)).toHaveLength(5);
+    expect(shownPlayers(gb.men)).toHaveLength(gb.men.filter((p) => p.racketBrand).length);
   });
 
   it("keeps Nikhil's and Catherine's extra YouTube evidence in the data without displaying it", () => {
@@ -144,5 +144,21 @@ describe("GB top 10 data", () => {
     }
     expect(json).not.toContain("Conflict");
     expect(json).not.toContain("BZpqefnApxw");
+  });
+  it("records the stills-verified leads: Medina Murphy (Bullpadel Vertex), Dollimore (Dunlop), Phillips (adidas, low)", () => {
+    const m = gb.men.find((p) => p.player === "Christian Medina Murphy")!;
+    expect([m.racketBrand, m.racketModel, m.confidence]).toEqual(["Bullpadel", "Vertex", "medium"]);
+    expect(m.catalogueId).toBeNull();
+    expect(m.sourceUrl).toContain("-HFnBB0K0Go");
+    const c = gb.men.find((p) => p.player === "Cameron Dollimore")!;
+    expect([c.racketBrand, c.racketModel, c.confidence]).toEqual(["Dunlop", null, "medium"]);
+    expect(c.sourceUrl).toContain("xISvDYU3E-Y");
+    const l = gb.women.find((p) => p.player === "Lisa Rachel Phillips")!;
+    expect([l.racketBrand, l.racketModel]).toEqual(["adidas", null]);
+    expect(l.sourceUrl).toContain("JWzUgJcS16A");
+    expect(l.extraEvidence?.[0].claim).toMatch(/Babolat/);
+    const q = gb.women.find((p) => p.player === "Rosie Quirk")!;
+    expect(q.racketBrand).toBeNull();
+    expect(q.note).toContain("VnrkYHVtxnw");
   });
 });

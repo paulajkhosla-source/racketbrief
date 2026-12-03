@@ -42,15 +42,15 @@
     {
       "rank": 1,
       "player": "Christian Medina Murphy",
-      "racketBrand": null,
-      "racketModel": null,
+      "racketBrand": "Bullpadel",
+      "racketModel": "Vertex",
       "catalogueId": null,
       "linkNote": null,
-      "confidence": "none",
-      "sourceUrl": "https://www.ltapadel.org.uk/fan-zone/british-padel-players/christian-medina-murphy/",
-      "sourceDate": "2026-12-01",
+      "confidence": "medium",
+      "sourceUrl": "https://www.youtube.com/watch?v=-HFnBB0K0Go&t=20s",
+      "sourceDate": "2025-10-31",
       "checked": "2026-12-03",
-      "note": "Managed by R3 Sport (Bullpadel's UK distributor), but no source names his racket."
+      "note": "Gemini lead, verified by still: in Bricks to Riches' 'How to Serve in Padel Like a Pro | Christian Medina Murphy (UK #1 Player)' (31 Oct 2025), a frame at 0:20 shows the racket in his hand with the 'Bullpadel' wordmark and 'VERTEX' on the face, and 'VERTEX' is also legible at 0:42. The variant number (04, 05, hybrid) is not legible, so no catalogue link. Medium, not high: nobody says it aloud, and it is a coaching clip from Oct 2025. He is managed by R3 Sport (Bullpadel's UK distributor), which fits."
     },
     {
       "rank": 2,
@@ -107,15 +107,15 @@
     {
       "rank": 6,
       "player": "Cameron Dollimore",
-      "racketBrand": null,
+      "racketBrand": "Dunlop",
       "racketModel": null,
       "catalogueId": null,
       "linkNote": null,
-      "confidence": "none",
-      "sourceUrl": "https://www.worldpadelnetwork.com/community-spotlight/cameron-dollimore/",
-      "sourceDate": "2025-12-31",
+      "confidence": "medium",
+      "sourceUrl": "https://www.youtube.com/watch?v=xISvDYU3E-Y&t=12s",
+      "sourceDate": "2026-10-19",
       "checked": "2026-12-03",
-      "note": "Dropped the earlier Wilson entry: it rested on a LinkedIn profile snippet that would not load, and Wilson's documented ambassadors do not include him. No racket named in his December 2025 profile."
+      "note": "Gemini lead, verified by still: in The MVP Club's 'Winners' Interview, Jake Bewley & Cameron Dollimore | MVP Champs 2026' (19 Oct 2026), frames at 0:12 and 0:24 show the winner standing opposite the one captioned '@jake.bewley' (Oxdog kit and racket) holding a racket with the Dunlop logo clearly legible. He is named as Cameron by elimination (the interview is of those two winners), not by recognising his face. The thumbnail also shows 'FX PRO' on the throat, only a partial read, so no model is set. This replaces the 'not confirmed' entry; the earlier Wilson claim stays dropped."
     },
     {
       "rank": 7,
@@ -230,15 +230,23 @@
     {
       "rank": 4,
       "player": "Lisa Rachel Phillips",
-      "racketBrand": "Babolat",
+      "racketBrand": "adidas",
       "racketModel": null,
       "catalogueId": null,
       "linkNote": null,
-      "confidence": "medium",
-      "sourceUrl": "https://www.linkedin.com/posts/lisa-phillips-68b616281_i-am-very-honoured-to-have-been-awarded-padel-activity-7294655911598391296-kSxA",
-      "sourceDate": "2025-02-10",
+      "confidence": "low",
+      "sourceUrl": "https://www.youtube.com/watch?v=JWzUgJcS16A",
+      "sourceDate": "2026-09-07",
       "checked": "2026-12-03",
-      "note": "She thanks Babolat among her sponsors (February 2025). She became a Smash Padel player, ambassador and coach in March 2026 (a venue operator, no racket named). A Glamour article's 'TWOTWO Play One' line is the writer's own racket, not hers. No model named."
+      "note": "Changed from Babolat to adidas on 3 Dec 2026. Gemini lead, verified by still: in Smash Padel's 'Hitting the ball off the back glass in padel' (7 Sep 2026, Lisa Phillips coaching at Bicester), the thumbnail shows the adidas three-bar logo clearly on the face of the racket in her hand, and the adidas wordmark on a hoodie that also carries the Smash Padel logo. That is newer than the Babolat source (her LinkedIn thanks for sponsors, 10 Feb 2025: https://www.linkedin.com/posts/lisa-phillips-68b616281_i-am-very-honoured-to-have-been-awarded-padel-activity-7294655911598391296-kSxA). Kept at low (Unsure), not medium: it is a club-branded coaching video (she joined Smash Padel in March 2026), so the racket and kit may be club-issued rather than her own deal, and no one says it aloud. No model is legible. A Glamour article's 'TWOTWO Play One' line is the writer's own racket, not hers.",
+      "extraEvidence": [
+        {
+          "claim": "Babolat listed among her sponsors (thanks post)",
+          "url": "https://www.linkedin.com/posts/lisa-phillips-68b616281_i-am-very-honoured-to-have-been-awarded-padel-activity-7294655911598391296-kSxA",
+          "date": "2025-02-10",
+          "status": "older; conflicts with the Sep 2026 adidas sighting, which is shown instead"
+        }
+      ]
     },
     {
       "rank": 5,
@@ -264,7 +272,7 @@
       "sourceUrl": "https://www.linkedin.com/posts/andreafontana76_macron-becomeyourownhero-macronpeople-activity-7477396676446646272-1lGx",
       "sourceDate": null,
       "checked": "2026-12-03",
-      "note": "No racket found. Macron welcomed her in mid-2026 (kit partner; the announcement names no racket). A 13 Oct 2026 EverythingPadel video of a match with her carries a Bullpadel Vertex 05 2027 store link in its description, which is a shop promotion, not a statement about her racket, so it was not used."
+      "note": "No racket found. Macron welcomed her in mid-2026 (kit partner; the announcement names no racket). A 13 Oct 2026 EverythingPadel video of a match with her carries a Bullpadel Vertex 05 2027 store link in its description, which is a shop promotion, not a statement about her racket, so it was not used. Gemini lead (NOX, 'I Trained VS 15-Year-Old GB Padel Player!', EverythingPadel, 16 Jun 2025, https://www.youtube.com/watch?v=VnrkYHVtxnw) checked on 3 Dec 2026: not verified. The thumbnail and sampled frames across the video show her only far from the camera, and no racket logo is legible; the description names no brand. Stays hidden."
     },
     {
       "rank": 7,
@@ -316,7 +324,15 @@
       "sourceUrl": "https://www.raquex.com/pages/raquex-players",
       "sourceDate": "2026-02-01",
       "checked": "2026-12-03",
-      "note": "Raquex lists her as one of its players (announced February 2026). No model named. Raquex's own YouTube post (8 Feb 2026) says the same."
+      "note": "Raquex lists her as one of its players (announced February 2026). No model named. Raquex's own YouTube post 'Introducing...Victoria Nicholas - Raquex Padel Family 2026' (8 Feb 2026, https://www.youtube.com/watch?v=jYvQMddd9Pw) says the same. Its thumbnail shows the Raquex 'R' on her shirt; the racket in her hand has no legible wordmark, so this is team membership, not a model.",
+      "extraEvidence": [
+        {
+          "claim": "Raquex's own YouTube welcome post",
+          "url": "https://www.youtube.com/watch?v=jYvQMddd9Pw",
+          "date": "2026-02-08",
+          "status": "same as the shown source: she is in the Raquex padel family for 2026; no model"
+        }
+      ]
     }
   ]
 }

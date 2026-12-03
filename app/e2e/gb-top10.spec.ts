@@ -32,7 +32,7 @@ test.describe("Homepage: What GB's top players use", () => {
     for (const p of gb.men.filter((q) => !q.racketBrand)) await expect(men).not.toContainText(p.player);
     await expect(men.getByText("Not confirmed", { exact: true })).toHaveCount(0);
     await expect(men).not.toContainText("Samuel Jones");
-    await expect(men.getByTestId("gb-top10-row")).toHaveCount(5);
+    await expect(men.getByTestId("gb-top10-row")).toHaveCount(shownMen.length);
     const menTags = await men.getByTestId("gb-top10-rank").allTextContents();
     expect(menTags).toEqual(shownMen.map((p) => `M${p.rank}`));
     await page.getByRole("tab", { name: "Women", exact: true }).click();
@@ -91,7 +91,7 @@ test.describe("Homepage: What GB's top players use", () => {
     const hidden = [...gb.men, ...gb.women].filter((p) => !p.racketBrand);
     expect(hidden.length).toBeGreaterThan(0);
     for (const p of hidden) expect(html, p.player).not.toContain(p.player);
-    for (const name of ["Samuel Jones", "Sam Jones", "Medina Murphy", "Lobo Wordsworth", "Dollimore", "Götke", "De La Mare", "Quirk", "Çiftçi"]) {
+    for (const name of ["Samuel Jones", "Sam Jones", "Lobo Wordsworth", "Götke", "De La Mare", "Quirk", "Çiftçi"]) {
       expect(html, name).not.toContain(name);
     }
     expect(html).not.toContain("samjonespadel.com");
