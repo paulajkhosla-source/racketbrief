@@ -29,9 +29,11 @@ describe("legal pages and public contact details", () => {
     const footer = read("app/src/components/SiteFooter.tsx");
     expect(footer).toContain('href="/contact"');
     expect(footer).toContain('href="/privacy"');
+    expect(footer).toContain('href="/affiliate-disclosure"');
     const sitemap = read("app/src/app/sitemap.ts");
     expect(sitemap).toContain('entry("/contact"');
     expect(sitemap).toContain('entry("/privacy"');
+    expect(sitemap).toContain('entry("/affiliate-disclosure"');
   });
 
   it("names Paul Khosla as operator and data controller", () => {

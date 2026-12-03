@@ -12,6 +12,7 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { BallPhoto } from "@/components/balls/BallPhoto";
 import { ScoreChip } from "@/components/balls/ScoreChip";
+import { RetailerLink, PriceDisclosure } from "@/components/RetailerLink";
 
 export const dynamicParams = false;
 
@@ -38,7 +39,7 @@ function Row({ rank, r }: { rank: number | null; r: BallRow }) {
       </div>
       <div className="shrink-0 text-right">
         <div className="font-mono-num text-base font-extrabold text-[var(--ink)]">{formatPerBall(r.perBall)}</div>
-        {r.perBallUrl && <a href={r.perBallUrl} target="_blank" rel="noopener noreferrer" className="text-[11px] font-medium text-[var(--accent)] hover:underline">{r.perBallRetailer} · {r.perBallPack}</a>}
+        {r.perBallUrl && <RetailerLink url={r.perBallUrl} retailerId={r.perBallRetailerId ?? undefined} className="text-[11px] font-medium text-[var(--accent)] hover:underline">{r.perBallRetailer} · {r.perBallPack}</RetailerLink>}
       </div>
     </li>
   );
@@ -64,6 +65,9 @@ export default async function BallGuidePage({ params }: { params: Promise<{ slug
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span>{g.basis}</span>
           </p>
         </header>
+        <PriceDisclosure
+          prices={[...ranked, ...also].filter((r) => r.perBallUrl).map((r) => ({ url: r.perBallUrl!, retailerId: r.perBallRetailerId ?? undefined }))}
+        />
         <ol className="space-y-3" aria-label={g.h1}>{ranked.map((r, i) => <Row key={r.id} rank={i + 1} r={r} />)}</ol>
         {also.length > 0 && (
           <section className="space-y-3" aria-labelledby="also-h">

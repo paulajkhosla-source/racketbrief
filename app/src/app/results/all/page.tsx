@@ -100,6 +100,7 @@ export default async function FullRankedResultsPage({
       conflicts: getRacketConflictEntries(racket),
       bestPriceGbp: bp?.priceGbp ?? null,
       retailer: bp?.retailer ?? null,
+      retailerId: bp?.retailerId ?? null,
       retailerUrl: bp?.url ?? null,
       priceChecked: bp?.checked ?? null,
     };

@@ -118,6 +118,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/affiliate-disclosure" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
+                  Affiliate disclosure
+                </Link>
+              </li>
+              <li>
                 <Link href="/privacy" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
                   Privacy
                 </Link>

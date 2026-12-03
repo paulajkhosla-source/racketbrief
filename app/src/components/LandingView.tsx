@@ -10,6 +10,7 @@ import { formatDateUk, formatPriceGbp } from "@/lib/format";
 import { Breadcrumbs, type Crumb } from "./Breadcrumbs";
 import { JsonLd } from "./JsonLd";
 import { LandingRacketRow } from "./LandingRacketRow";
+import { PriceDisclosure } from "./RetailerLink";
 
 export const FEATURED = 15;
 export const MORE_MAX = 45;
@@ -57,6 +58,7 @@ export function LandingView({ page, crumbs, generatedAt }: { page: LandingPage; 
           <h2 id="ranked-heading" className="font-display text-xl font-bold text-[var(--ink)]">
             Top {featured.length} of {page.total}, best first
           </h2>
+          <PriceDisclosure prices={featured.flatMap((x) => x.racket.prices)} />
           <ol className="space-y-3" aria-label={`Ranked ${page.h1}`}>
             {featured.map((x, i) => (
               <LandingRacketRow key={x.racket.id} rank={i + 1} racket={x.racket} photo={manifest.byId.get(x.racket.id) ?? null} />

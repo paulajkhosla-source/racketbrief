@@ -4,6 +4,10 @@ import path from "node:path";
 const workspaceRoot = path.resolve(__dirname, "..");
 
 const nextConfig: NextConfig = {
+  // Inline the flag so client components use the same value as the server after a rebuild.
+  env: {
+    AFFILIATE_LINKS_ENABLED: process.env.AFFILIATE_LINKS_ENABLED ?? "",
+  },
   devIndicators: false,
   allowedDevOrigins: ["127.0.0.1", "localhost"],
   outputFileTracingRoot: workspaceRoot,

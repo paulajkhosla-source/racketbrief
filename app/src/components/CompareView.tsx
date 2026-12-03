@@ -25,6 +25,7 @@ import { ShipsFromBadge } from "./Badges";
 import { ConfidencePopover } from "./ConfidencePopover";
 import { ConflictPopover } from "./ConflictPopover";
 import { FeelWordTooltip } from "./FeelWordTooltip";
+import { RetailerLink, PriceDisclosure } from "./RetailerLink";
 
 export interface CompareRacketBundle {
   racket: Racket;
@@ -214,7 +215,8 @@ export function CompareView({
           </p>
         </div>
       ) : (
-        /* Scrollable table on mobile (<lg) with sticky top-0 header; viewport-sticky top-16 on desktop (lg:) */
+        <>
+        {/* Scrollable table on mobile (<lg) with sticky top-0 header; viewport-sticky top-16 on desktop (lg:) */}
         <div className="mt-6 rounded-3xl rb-card overflow-x-auto lg:overflow-x-visible">
           <table className="w-full min-w-[420px] sm:min-w-[680px] border-separate border-spacing-0 text-left">
             <thead>
@@ -541,15 +543,14 @@ export function CompareView({
                               className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-2 text-xs space-y-1"
                             >
                               <div className="flex items-center justify-between gap-1.5">
-                                <a
-                                  href={p.url}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
+                                <RetailerLink
+                                  url={p.url}
+                                  retailerId={p.retailerId}
                                   className="inline-flex items-center gap-1 font-semibold text-[var(--ink)] hover:text-[var(--accent)] truncate"
                                 >
                                   {p.retailer}
                                   <ExternalLink className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
-                                </a>
+                                </RetailerLink>
                                 <span className="font-mono-num font-bold text-[var(--ink)] shrink-0">
                                   {formatPriceGbp(p.priceGbp)}
                                 </span>
@@ -572,6 +573,11 @@ export function CompareView({
             </tbody>
           </table>
         </div>
+        <PriceDisclosure
+          prices={bundles.flatMap(({ racket }) => racket.prices)}
+          className="mt-3 text-xs text-[var(--ink-muted)]"
+        />
+        </>
       )}
     </div>
   );

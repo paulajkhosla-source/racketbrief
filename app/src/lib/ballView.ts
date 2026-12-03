@@ -16,6 +16,7 @@ export interface BallRow {
   perBall: number | null;
   perBallPack: string | null;
   perBallRetailer: string | null;
+  perBallRetailerId: string | null;
   perBallUrl: string | null;
   perBallShipsFrom: string | null;
   perCan: number | null;
@@ -46,6 +47,7 @@ export function toBallRow(b: Ball, photo: { src400: string; cutout: boolean } | 
     perBall: pb?.perBallGbp ?? null,
     perBallPack: pb ? packLabel(pb) : null,
     perBallRetailer: pb?.retailer ?? null,
+    perBallRetailerId: pb?.retailerId ?? null,
     perBallUrl: pb?.url ?? null,
     perBallShipsFrom: pb?.shipsFrom ?? null,
     perCan: pc?.perCanGbp ?? null,

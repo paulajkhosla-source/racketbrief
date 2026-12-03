@@ -5,6 +5,9 @@ const systemChrome = fs.existsSync("/usr/bin/google-chrome")
   ? "/usr/bin/google-chrome"
   : undefined;
 
+const port = Number(process.env.E2E_PORT || 3100);
+const baseURL = `http://127.0.0.1:${port}`;
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -13,7 +16,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : 2,
   reporter: "list",
   use: {
-    baseURL: "http://127.0.0.1:3100",
+    baseURL,
     trace: "on-first-retry",
     ...(systemChrome ? { launchOptions: { executablePath: systemChrome } } : {}),
   },
@@ -31,9 +34,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "pnpm dev",
-    url: "http://127.0.0.1:3100",
-    reuseExistingServer: true,
+    command: `pnpm exec next dev -p ${port}`,
+    url: baseURL,
+    reuseExistingServer: !process.env.E2E_PORT,
     timeout: 60_000,
   },
 });

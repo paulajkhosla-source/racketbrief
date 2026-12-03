@@ -33,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/how-we-rank", 0.5, "monthly"),
     entry("/about", 0.4, "monthly"),
     entry("/disclosure", 0.3, "monthly"),
+    entry("/affiliate-disclosure", 0.3, "monthly"),
     entry("/privacy", 0.3, "monthly"),
     entry("/contact", 0.3, "monthly"),
     entry("/image-credits", 0.2, "monthly"),

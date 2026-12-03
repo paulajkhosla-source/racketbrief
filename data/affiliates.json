@@ -1,0 +1,102 @@
+{
+  "_note": "Affiliate programme registry. A retailer URL is rewritten only when AFFILIATE_LINKS_ENABLED=true AND the programme status is 'approved' AND a template is present. See ACTIVATION.md. Do not set the env var on Vercel until the project is on Pro.",
+  "networks": {
+    "awin": { "publisherId": "3175919" },
+    "cj": { "cid": "8144600" },
+    "impact": { "accountId": "8238900", "propertyId": "9260810" }
+  },
+  "programmes": [
+    {
+      "id": "padel-market",
+      "network": "awin",
+      "name": "Padel Market",
+      "advertiserId": "24562",
+      "status": "pending",
+      "retailerIds": ["padelmarket"],
+      "domains": ["padelmarket.com"],
+      "template": "https://www.awin1.com/cread.php?awinmid={mid}&awinaffid=3175919&ued={encoded_url}"
+    },
+    {
+      "id": "decathlon-uk",
+      "network": "awin",
+      "name": "Decathlon UK",
+      "advertiserId": "26895",
+      "status": "pending",
+      "retailerIds": [],
+      "domains": ["decathlon.co.uk"],
+      "template": "https://www.awin1.com/cread.php?awinmid={mid}&awinaffid=3175919&ued={encoded_url}"
+    },
+    {
+      "id": "mantis-sport-uk",
+      "network": "awin",
+      "name": "Mantis Sport UK",
+      "advertiserId": "130947",
+      "status": "pending",
+      "retailerIds": [],
+      "domains": ["mantissport.com"],
+      "template": "https://www.awin1.com/cread.php?awinmid={mid}&awinaffid=3175919&ued={encoded_url}"
+    },
+    {
+      "id": "the-padel-ball-co",
+      "network": "awin",
+      "name": "The Padel Ball Co",
+      "advertiserId": "131687",
+      "status": "pending",
+      "retailerIds": [],
+      "domains": ["thepadelballco.com"],
+      "template": "https://www.awin1.com/cread.php?awinmid={mid}&awinaffid=3175919&ued={encoded_url}"
+    },
+    {
+      "id": "tennis-point-uk",
+      "network": "awin",
+      "name": "Tennis Point UK",
+      "advertiserId": "15325",
+      "status": "pending",
+      "retailerIds": [],
+      "domains": ["tennis-point.co.uk"],
+      "template": "https://www.awin1.com/cread.php?awinmid={mid}&awinaffid=3175919&ued={encoded_url}"
+    },
+    {
+      "id": "sweatband",
+      "network": "awin",
+      "name": "Sweatband",
+      "advertiserId": "2537",
+      "status": "pending",
+      "retailerIds": [],
+      "domains": ["sweatband.com"],
+      "template": "https://www.awin1.com/cread.php?awinmid={mid}&awinaffid=3175919&ued={encoded_url}"
+    },
+    {
+      "id": "adidas-uk",
+      "network": "awin",
+      "name": "adidas UK",
+      "advertiserId": "77022",
+      "status": "pending",
+      "retailerIds": [],
+      "domains": ["adidas.co.uk"],
+      "template": "https://www.awin1.com/cread.php?awinmid={mid}&awinaffid=3175919&ued={encoded_url}"
+    },
+    {
+      "id": "padel-nuestro",
+      "network": "cj",
+      "name": "Padel Nuestro (EU)",
+      "advertiserId": "5233286",
+      "status": "pending",
+      "retailerIds": [],
+      "domains": ["padelnuestro.com"],
+      "cj_pid": "",
+      "_note": "CJ also needs a website/PID. cj_pid is empty until CJ issues one on approval. The template uses publisher CID 8144600; if CJ requires the website PID in the path, put it in cj_pid and replace that segment.",
+      "template": "https://www.anrdoezrs.net/links/8144600/type/dlg/{encoded_url}"
+    },
+    {
+      "id": "wilson",
+      "network": "impact",
+      "name": "Wilson",
+      "advertiserId": "1314208",
+      "status": "pending",
+      "retailerIds": ["wilson"],
+      "domains": ["wilson.com"],
+      "template": null
+    }
+  ]
+}

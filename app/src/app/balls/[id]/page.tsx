@@ -7,6 +7,8 @@ import type { Sourced } from "@engine/types";
 import type { Ball, BallScore } from "@engine/balls";
 import { bestPerBall, bestPerCan, ballName, isTemplateShopSpeed, longevityScore, speedScore, TIER_LABEL } from "@engine/balls";
 import { absUrl, pageMetadata } from "@/lib/site";
+import { RetailerLink, PriceDisclosure } from "@/components/RetailerLink";
+import { hasAffiliateLink } from "@/lib/affiliate";
 import { getBalls, getBallById, getBallPhotos } from "@/lib/balls";
 import { formatPerBall, packLabel, SCORE_CONFIDENCE_LABEL } from "@/lib/ballView";
 import { buildBallProductJsonLd } from "@/lib/jsonld";
@@ -213,6 +215,7 @@ export default async function BallPage({ params }: { params: Promise<{ id: strin
         <section aria-labelledby="prices-h" className="space-y-3">
           <h2 id="prices-h" className="font-display text-xl font-bold text-[var(--ink)]">UK prices</h2>
           <div className="overflow-x-auto rounded-2xl rb-card">
+            <PriceDisclosure prices={b.prices} className="px-4 py-2 text-[11px] text-[var(--ink-muted)]" />
             <table className="w-full text-left text-sm" data-testid="ball-prices">
               <thead className="text-[11px] uppercase tracking-wider text-[var(--ink-faint)]">
                 <tr><th className="px-4 py-2">Shop</th><th className="px-4 py-2">Pack</th><th className="px-4 py-2">Price</th><th className="px-4 py-2">Per can</th><th className="px-4 py-2">Per ball</th><th className="px-4 py-2">Stock</th></tr>
@@ -220,7 +223,7 @@ export default async function BallPage({ params }: { params: Promise<{ id: strin
               <tbody>
                 {b.prices.map((p, i) => (
                   <tr key={`${p.url}-${i}`} className="border-t border-[var(--border)]">
-                    <td className="px-4 py-2"><a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium text-[var(--accent)] hover:underline">{p.retailer}<ExternalLink className="h-2.5 w-2.5" aria-hidden="true" /></a>
+                    <td className="px-4 py-2"><RetailerLink url={p.url} retailerId={p.retailerId} className="inline-flex items-center gap-1 font-medium text-[var(--accent)] hover:underline">{p.retailer}<ExternalLink className="h-2.5 w-2.5" aria-hidden="true" /></RetailerLink>
                       <div className="text-[10px] text-[var(--ink-faint)]">Checked {formatDateUk(p.checked)}{p.priceGbp == null ? " · not a UK price" : p.shipsFrom !== "UK" ? ` · ships from ${p.shipsFrom}` : ""}</div></td>
                     <td className="px-4 py-2 text-xs text-[var(--ink-muted)]">{p.packNote ? `Pack unclear (${p.packNote})` : packLabel(p)}</td>
                     <td className="px-4 py-2 font-mono-num">{formatRawPrice(p.priceRaw, p.currency)}</td>
@@ -232,7 +235,11 @@ export default async function BallPage({ params }: { params: Promise<{ id: strin
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-[var(--ink-faint)]">Plain shop links, no affiliate tags. Prices are a dated snapshot; check the shop before buying.</p>
+          <p className="text-xs text-[var(--ink-faint)]">
+            {hasAffiliateLink(b.prices)
+              ? "Prices are a dated snapshot; check the shop before buying."
+              : "Plain shop links, no affiliate tags. Prices are a dated snapshot; check the shop before buying."}
+          </p>
         </section>
       </div>
     </div>

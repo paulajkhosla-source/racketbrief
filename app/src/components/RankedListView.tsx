@@ -29,6 +29,7 @@ import { FitDots } from "./FitDots";
 import { ConfidenceBadge, RoleBadge } from "./Badges";
 import { ConflictPopover, type ConflictEntry } from "./ConflictPopover";
 import { CompareButton } from "./CompareButton";
+import { RetailerLink, PriceDisclosure } from "./RetailerLink";
 
 export interface RankedRow {
   rank: number;
@@ -53,6 +54,7 @@ export interface RankedRow {
   conflicts: ConflictEntry[];
   bestPriceGbp: number | null;
   retailer: string | null;
+  retailerId: string | null;
   retailerUrl: string | null;
   priceChecked: string | null;
 }
@@ -124,6 +126,9 @@ export function RankedListView({
         <h1 className="font-display text-3xl font-extrabold text-[var(--ink)] sm:text-4xl">
           All {rows.length} matching UK rackets
         </h1>
+        <PriceDisclosure
+          prices={rows.filter((r) => r.retailerUrl).map((r) => ({ url: r.retailerUrl!, retailerId: r.retailerId ?? undefined }))}
+        />
         <p className="max-w-2xl text-sm text-[var(--ink-muted)]">
           Ordered strictly by engine score from highest to lowest without brand caps or family
           deduplication.{" "}
@@ -309,15 +314,14 @@ export function RankedListView({
                     {formatPriceGbp(row.bestPriceGbp)}
                   </div>
                   {row.retailer && row.retailerUrl && (
-                    <a
-                      href={row.retailerUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <RetailerLink
+                      url={row.retailerUrl}
+                      retailerId={row.retailerId ?? undefined}
                       className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
                     >
                       {row.retailer}
                       <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
-                    </a>
+                    </RetailerLink>
                   )}
                 </div>
                 <CompareButton

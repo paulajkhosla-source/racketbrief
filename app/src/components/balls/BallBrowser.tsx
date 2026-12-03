@@ -7,6 +7,7 @@ import type { BallRow } from "@/lib/ballView";
 import { formatPerBall } from "@/lib/ballView";
 import { BallPhoto } from "./BallPhoto";
 import { ScoreChip } from "./ScoreChip";
+import { RetailerLink, PriceDisclosure } from "@/components/RetailerLink";
 
 type Sort = "speed" | "price" | "longevity" | "name";
 const MAX_COMPARE = 4;
@@ -103,6 +104,9 @@ export function BallBrowser({ rows, brands, approvals }: { rows: BallRow[]; bran
         <p className="text-sm text-[var(--ink-muted)]" data-testid="ball-count">
           {shown.length} of {rows.length} balls
         </p>
+        <PriceDisclosure
+          prices={shown.filter((r) => r.perBallUrl).map((r) => ({ url: r.perBallUrl!, retailerId: r.perBallRetailerId ?? undefined }))}
+        />
         {picked.length > 0 && (
           <Link href={`/balls/compare?ids=${encodeURIComponent(picked.join(","))}`} data-testid="ball-compare-link"
             className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--volt)] px-4 py-2 text-sm font-bold text-[var(--volt-ink)] hover:bg-[var(--volt-hover)]">
@@ -135,9 +139,9 @@ export function BallBrowser({ rows, brands, approvals }: { rows: BallRow[]; bran
                   <span className="font-mono-num text-base font-extrabold text-[var(--ink)]" data-testid="per-ball">{formatPerBall(r.perBall)}</span>
                   {r.perBall != null && <span className="text-[11px] text-[var(--ink-muted)]"> per ball</span>}
                   {r.perBallUrl && (
-                    <a href={r.perBallUrl} target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:underline">
+                    <RetailerLink url={r.perBallUrl} retailerId={r.perBallRetailerId ?? undefined} className="ml-2 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:underline">
                       {r.perBallRetailer} · {r.perBallPack}{r.perBallShipsFrom && r.perBallShipsFrom !== "UK" ? ` · ships from ${r.perBallShipsFrom}` : ""} <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
-                    </a>
+                    </RetailerLink>
                   )}
                 </div>
                 <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-muted)]">

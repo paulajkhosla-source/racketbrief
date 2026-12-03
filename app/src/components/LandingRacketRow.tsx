@@ -7,6 +7,7 @@ import { bestPrice } from "@engine/engine";
 import type { RacketPhotoData } from "@/lib/photo";
 import { BALANCE_SHORT, formatDateUk, formatPriceGbp, formatTouch, formatWeight, SHAPE_LABEL } from "@/lib/format";
 import { RacketPhoto } from "./RacketPhoto";
+import { RetailerLink } from "./RetailerLink";
 import { ConfidenceBadge } from "./Badges";
 
 /** One ranked racket on a landing page. Server component: plain links, no client state. */
@@ -66,15 +67,14 @@ export function LandingRacketRow({
         <div className="text-right">
           <div className="font-mono-num text-base font-extrabold text-[var(--ink)]">{formatPriceGbp(bp?.priceGbp)}</div>
           {bp && (
-            <a
-              href={bp.url}
-              target="_blank"
-              rel="noopener noreferrer"
+            <RetailerLink
+              url={bp.url}
+              retailerId={bp.retailerId}
               className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
             >
               {bp.retailer}
               <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
-            </a>
+            </RetailerLink>
           )}
           {bp && <div className="font-mono-num text-[10px] text-[var(--ink-faint)]">Checked {formatDateUk(bp.checked)}</div>}
         </div>

@@ -15,6 +15,8 @@ import {
 import type { Racket, Sourced } from "@engine/types";
 import { FEEL_WORDS, feel, feelWord, type FeelWord } from "@engine/feel";
 import { bestPrice, recommend } from "@engine/engine";
+import { RetailerLink, PriceDisclosure } from "@/components/RetailerLink";
+import { outboundLink, hasAffiliateLink } from "@/lib/affiliate";
 import { getCatalogue, getRacketById } from "@/lib/catalogue";
 import { getImageManifest } from "@/lib/images";
 import { formatImageCredit } from "@/lib/photo";
@@ -240,19 +242,18 @@ export default async function RacketDetailPage({
                         <ShipsFromBadge shipsFrom={bp.shipsFrom} />
                       </div>
                       <div className="text-xs text-[var(--ink-muted)]">
-                        At {bp.retailer} · checked {formatDateUk(bp.checked)} · plain link, no
-                        affiliate tag
+                        At {bp.retailer} · checked {formatDateUk(bp.checked)}
+                        {outboundLink(bp.url, bp.retailerId).affiliate ? "" : " · plain link, no affiliate tag"}
                       </div>
                     </div>
-                    <a
-                      href={bp.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <RetailerLink
+                      url={bp.url}
+                      retailerId={bp.retailerId}
                       className="inline-flex items-center gap-2 rounded-2xl bg-[var(--volt)] px-5 py-3 text-sm font-bold text-[var(--volt-ink)] transition hover:bg-[var(--volt-hover)]"
                     >
                       Visit {bp.retailer}
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                    </a>
+                    </RetailerLink>
                   </>
                 ) : (
                   <div className="space-y-1">
@@ -527,7 +528,12 @@ export default async function RacketDetailPage({
               Retailer prices
             </h2>
             <p className="mt-1 text-xs text-[var(--ink-muted)]">
-              Dated snapshots from public retailer pages. No affiliate tags or referral tracking.
+              Dated snapshots from public retailer pages.{" "}
+              {hasAffiliateLink(racket.prices) ? (
+                <PriceDisclosure prices={racket.prices} className="inline" />
+              ) : (
+                "No affiliate tags or referral tracking."
+              )}
             </p>
           </div>
 
@@ -591,15 +597,14 @@ export default async function RacketDetailPage({
                           {formatDateUk(p.checked)}
                         </td>
                         <td className="px-6 py-3.5 text-right">
-                          <a
-                            href={p.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                          <RetailerLink
+                            url={p.url}
+                            retailerId={p.retailerId}
                             className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
                           >
                             Open
                             <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                          </a>
+                          </RetailerLink>
                         </td>
                       </tr>
                     );

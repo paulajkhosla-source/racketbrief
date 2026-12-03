@@ -28,6 +28,8 @@ import {
 import { AXES, encodeProfile, type Axis, type Pick, type Profile, type Result } from "@engine/engine";
 import { feel as computeFeel } from "@engine/feel";
 import type { Racket } from "@engine/types";
+import { RetailerLink, PriceDisclosure } from "@/components/RetailerLink";
+import { hasAffiliateLink } from "@/lib/affiliate";
 import {
   BALANCE_SHORT,
   CORE_LABEL,
@@ -177,6 +179,7 @@ export function ResultsView({
   const editHref = `/find/${profile.path}?${encodeProfile(profile)}`;
   const filteredEntries = Object.entries(result.filteredOut).sort((a, b) => b[1] - a[1]);
   const likedFeel = likedRacket ? computeFeel(likedRacket) : null;
+  const picksHaveAffiliate = hasAffiliateLink(result.picks.flatMap((pick) => pick.racket.prices));
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-10 print:py-0 print:px-0">
@@ -204,6 +207,7 @@ export function ResultsView({
                 }`
               : "No rackets cleared every filter"}
           </h1>
+          <PriceDisclosure prices={result.picks.flatMap((pick) => pick.racket.prices)} className="no-print text-xs text-[var(--ink-muted)]" />
 
           <p className="truncate text-xs text-[var(--ink-muted)] sm:whitespace-normal sm:text-sm print:whitespace-normal">
             {likedRacket ? (
@@ -530,7 +534,8 @@ export function ResultsView({
       <div className="hidden print:block mt-4 border-t border-slate-300 pt-2 text-[9pt] text-slate-600">
         <div>
           <strong>RacketBrief UK shortlist</strong> · Snapshot checked {formatDateUk(generatedAt)} ·
-          Prices are a dated snapshot from public retailer pages; no affiliate links are live.
+          Prices are a dated snapshot from public retailer pages
+          {picksHaveAffiliate ? "; some links may be affiliate links." : "; no affiliate links are live."}
         </div>
         {shareUrlText && (
           <div className="mt-1 font-mono text-[8.5pt] break-all">Share URL: {shareUrlText}</div>
@@ -715,15 +720,14 @@ function PickCard({
               </div>
 
               {bestPrice && (
-                <a
-                  href={bestPrice.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <RetailerLink
+                  url={bestPrice.url}
+                  retailerId={bestPrice.retailerId}
                   className="no-print inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--volt)] px-3.5 py-2.5 text-xs font-bold text-[var(--volt-ink)] transition hover:bg-[var(--volt-hover)]"
                 >
                   <span className="truncate">View at {bestPrice.retailer}</span>
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                </a>
+                </RetailerLink>
               )}
 
               {/* Compact 5-bar mini feel chart full-width below price/CTA on mobile */}
@@ -774,14 +778,13 @@ function PickCard({
                           className="flex items-center justify-between gap-2 rounded-lg bg-[var(--bg-elevated)] px-2.5 py-1.5 border border-[var(--border)]"
                         >
                           <div className="min-w-0">
-                            <a
-                              href={p.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
+                            <RetailerLink
+                              url={p.url}
+                              retailerId={p.retailerId}
                               className="font-medium text-[var(--ink)] hover:underline block truncate"
                             >
                               {p.retailer}
-                            </a>
+                            </RetailerLink>
                             <span className="text-[10px] text-[var(--ink-faint)]">
                               {p.inStock ? "In stock" : "Out of stock"} · {p.shipsFrom}
                             </span>
