@@ -183,6 +183,7 @@ test.describe("RacketBrief core UK padel flows", () => {
     await expect(
       page.getByText(/Some UK shops are not included because their terms don't allow automated collection/i).first()
     ).toBeVisible();
+    await expect(page.getByText("HELLO AWIN")).toBeVisible();
 
     await page.goto("/disclosure");
     await expect(
