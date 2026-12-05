@@ -1,0 +1,50 @@
+# RacketBrief
+
+> An independent UK padel racket finder. It helps players choose the right racket using UK retailer prices and stock, published specifications, and a deterministic feel model. Unknown values are left blank and never guessed.
+
+RacketBrief is not a shop, distributor or brand partner. It tracks public UK retailer listings in pounds sterling and records a source, checked date and confidence on every specification and every price. When sources disagree, the conflict is shown rather than hidden. Rankings come from a published feel model and engine: the same answers always produce the same shortlist, and no brand can pay to move up a slot.
+
+The current racket catalogue (2 December 2026) covers 762 rackets from 28 brands, built from 1,301 listings, with 594 showing a UK in-stock price. A separate balls catalogue covers 37 models from 15 brands.
+
+Base URL: https://racketbrief.xyz/
+
+## Find a racket
+
+The home page is the starting point. It offers four ways to a shortlist: buying a first racket, a guided upgrade path, finding something like a racket you already play, or an upgrade check on a specific pair. The first three paths ask a few questions and then rank the catalogue with the feel model. You can also browse every racket or compare two side by side.
+
+- [Home](https://racketbrief.xyz/): Entry point for the finder, with the four ways in and current UK catalogue figures.
+- [Buying my first racket](https://racketbrief.xyz/find/first): Guided path for players choosing their first padel racket.
+- [Ready to upgrade](https://racketbrief.xyz/find/upgrade): Guided path for players looking to move on from their current racket.
+- [Like my racket](https://racketbrief.xyz/find/like): Finds rackets with a similar feel to one you already play.
+- [All rackets](https://racketbrief.xyz/rackets): Searchable catalogue of every racket in the snapshot.
+- [Compare rackets](https://racketbrief.xyz/compare): Pick two rackets for a head-to-head comparison. Curated pairs also have their own `/compare/{pair}` pages.
+- [Upgrade check](https://racketbrief.xyz/upgrade): Spec-by-spec verdict on switching from one racket to another. Direction matters: Y is the racket you have, X is the one you are considering. Individual checks live at `/upgrade/{y}-vs-{x}`.
+
+## Example racket pages
+
+Each racket lives at `/rackets/{id}` and leads with the product photo, UK prices and stock, feel scores, and published specs. Every spec shows its source, date and confidence. Missing values stay blank.
+
+- [NOX AT10 Genius 18K Alum 2027](https://racketbrief.xyz/rackets/nox-at10-genius-18k-alum-2027)
+- [Bullpadel Vertex 05 2027](https://racketbrief.xyz/rackets/bullpadel-vertex-05-2027)
+- [Adidas Metalbone 2027](https://racketbrief.xyz/rackets/adidas-metalbone-2027)
+
+## Brands and guides
+
+- [Brands](https://racketbrief.xyz/brands): Index of the 28 brands in the catalogue. Each brand has a page at `/brands/{slug}`.
+- [Best-of guides](https://racketbrief.xyz/best): Guides by level, budget, shape, feel and model year. Individual guides live at `/best/{slug}` and are only published when enough UK in-stock rackets qualify.
+
+## How it works
+
+- [How we rank](https://racketbrief.xyz/how-we-rank): The published feel model and ranking engine — every rule, weight and feel-word definition. Feel scores are a spec-based approximation, not a laboratory test. Carbon K-count is not used for stiffness or feel.
+- [About](https://racketbrief.xyz/about): What RacketBrief is, how the catalogue is gathered, current snapshot figures, and known limitations.
+
+## Optional
+
+- [Padel balls](https://racketbrief.xyz/balls): UK prices, pack sizes and lab-backed speed or longevity scores where the evidence exists. Otherwise the score is left as "Not enough data".
+- [Compare balls](https://racketbrief.xyz/balls/compare): Head-to-head comparison of padel balls. Individual balls live at `/balls/{id}`.
+- [Image credits](https://racketbrief.xyz/image-credits): Credits for the product photographs used on the site.
+- [Disclosure](https://racketbrief.xyz/disclosure): Commercial disclosure and independence statement.
+- [Affiliate disclosure](https://racketbrief.xyz/affiliate-disclosure): How retailer links are disclosed.
+- [Privacy](https://racketbrief.xyz/privacy): Privacy policy.
+- [Contact](https://racketbrief.xyz/contact): How to get in touch.
+- [Sitemap](https://racketbrief.xyz/sitemap.xml): Full list of indexable pages.
