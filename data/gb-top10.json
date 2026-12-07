@@ -7,7 +7,7 @@
     "corroboratedBy": "https://www.ltapadel.org.uk/fan-zone/british-padel-players/",
     "rankingDate": "2026-11-30",
     "checked": "2026-12-03",
-    "note": "The LTA page shows the same top nine men and top ten women. Its men's #10 (Ethan Bardo) is stale against the 30 November list, which has Charlie Götke."
+    "note": "The LTA page shows the same top nine men and top ten women. Its men's #10 (Ethan Bardo) is stale against the 30 November list, which has Charlie G\u00f6tke."
   },
   "alternateRanking": {
     "name": "LTA Padel Rankings, Open (domestic, week 48-2026, updated 27 November 2026)",
@@ -167,7 +167,7 @@
     },
     {
       "rank": 10,
-      "player": "Charlie Götke",
+      "player": "Charlie G\u00f6tke",
       "racketBrand": null,
       "racketModel": null,
       "catalogueId": null,
@@ -206,13 +206,13 @@
       "player": "Aimee Gibson",
       "racketBrand": "Dunlop",
       "racketModel": "Galactica Pro LS",
-      "catalogueId": "dunlop-galactica-pro-ls",
+      "catalogueId": null,
       "linkNote": null,
       "confidence": "high",
       "sourceUrl": "https://www.youtube.com/watch?v=Oi5HBXQvFsE",
       "sourceDate": null,
       "checked": "2026-12-03",
-      "note": "In a PDHSports interview she says she chose the Galactica Pro LS (365 g) over the Pro. The video is from the 2025 launch (undated); StudyPadel also lists a Dunlop Galactica. Dunlop publishes her results (5 October 2026)."
+      "note": "In a PDHSports interview she says she chose the Galactica Pro LS (365 g) over the Pro. The video is from the 2025 launch (undated); StudyPadel also lists a Dunlop Galactica. Dunlop publishes her results (5 October 2026). As of the 7 Dec 2026 refresh the Galactica Pro LS listing had left the UK feeds, so the catalogue link was dropped; the model name is unchanged."
     },
     {
       "rank": 3,
@@ -225,7 +225,7 @@
       "sourceUrl": "https://www.youtube.com/shorts/pM4Ak9SAuIY",
       "sourceDate": "2025-10-18",
       "checked": "2026-12-03",
-      "note": "In a LivePadel YouTube short (18 Oct 2025) she says, on camera, that her racket is the Agustín Tapia Genius in 12K carbon, 'probably my favorite racket I've ever used from Nox'. The year of the model is not stated, so it is not linked to a catalogue page (the auto-transcript reads the model number as '8.1', which was not used). Medium, not high: the statement is 14 months old, and she joined R3 Sport (Bullpadel's UK distributor) for management in February 2026. A third-party site claiming a HEAD Gravity Team Light is auto-generated and was not used."
+      "note": "In a LivePadel YouTube short (18 Oct 2025) she says, on camera, that her racket is the Agust\u00edn Tapia Genius in 12K carbon, 'probably my favorite racket I've ever used from Nox'. The year of the model is not stated, so it is not linked to a catalogue page (the auto-transcript reads the model number as '8.1', which was not used). Medium, not high: the statement is 14 months old, and she joined R3 Sport (Bullpadel's UK distributor) for management in February 2026. A third-party site claiming a HEAD Gravity Team Light is auto-generated and was not used."
     },
     {
       "rank": 4,
@@ -289,7 +289,7 @@
     },
     {
       "rank": 8,
-      "player": "Olivia Çiftçi",
+      "player": "Olivia \u00c7ift\u00e7i",
       "racketBrand": null,
       "racketModel": null,
       "catalogueId": null,

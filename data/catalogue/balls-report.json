@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03",
+ "generatedAt": "2026-12-07",
  "balls": 37,
  "brands": 15,
  "byBrand": {
@@ -19,9 +19,9 @@
   "Stiga": 1,
   "The Padel Ball Co": 1
  },
- "sourceListings": 144,
- "ukListings": 125,
- "ukPriceOptions": 177,
+ "sourceListings": 146,
+ "ukListings": 127,
+ "ukPriceOptions": 179,
  "knownPct": {
   "speedCategory": 64.9,
   "type": 40.5,

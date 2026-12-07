@@ -1,5 +1,5 @@
 {
-"generatedAt": "2026-12-03",
+"generatedAt": "2026-12-07",
 "sample": false,
 "balls": [
 {
@@ -22,42 +22,42 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/adidas-speed-rx-padel-balls-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BPAD32478_SpeedRXdozen_P1.jpg?v=1718616409",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/adidas-speed-rx-padel-balls-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/adidas-Speed-RX-Padel-Balls-1.png?v=1782203546",
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/adidas-speed-rx-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0976/8045/8065/files/BotePelotasAdidasSpeedRX_6b2ff360-1a44-4913-94ab-fec9eb5dae96_1512x-Photoroom.png?v=1764742432",
 "source": "cortapadel",
 "kind": "retailer",
 "page": "https://cortapadel.com/products/adidas-speed-rx-padel-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/adidas_cdaab9cb-fb4e-430a-9688-570bfa7b3c74.jpg?v=1730293816",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/adidas-speed-rx-2023-24-tubes-of-3-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/8265.jpg?v=1725949950",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/adidas-speed-rx-tube-of-3-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -65,7 +65,7 @@
 "value": "pressurised",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/adidas-speed-rx-2023-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -80,7 +80,7 @@
 "value": "fast",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/adidas-speed-rx-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Fast Padel Ball"
 },
@@ -116,7 +116,7 @@
 "value": "natural + synthetic blend",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/adidas-speed-rx-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "wool and nylon, lightweight and very flexible"
 },
@@ -124,7 +124,7 @@
 "value": "rubber core",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/adidas-speed-rx-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Their high-density rubber core is wrappe",
 "conflict": [
@@ -146,7 +146,7 @@
 "value": "As a result, these balls are ideal for colder weather, slower court surfaces, or players who want extra power",
 "source": "cortapadel",
 "url": "https://cortapadel.com/products/adidas-speed-rx-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "As a result, these balls are ideal for colder weather, slower court surfaces, or players who want extra power"
 },
@@ -154,7 +154,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/adidas-speed-rx-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: adidas-speed-rx-padel-balls-x3"
 },
@@ -178,70 +178,70 @@
 "text": "Great on slower courts Durability for Longer Sessions Durability is a key strength of the Adidas Speed RX Padel Balls.",
 "source": "cortapadel",
 "url": "https://cortapadel.com/products/adidas-speed-rx-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Durability benefits:",
 "source": "cortapadel",
 "url": "https://cortapadel.com/products/adidas-speed-rx-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Long-lasting match consistency",
 "source": "cortapadel",
 "url": "https://cortapadel.com/products/adidas-speed-rx-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Adidas Cajon SPEED RX padel balls: speed, lively bounce and durability for every point The Adidas Cajon SPEED RX are Adidas padel balls designed to deliver a fast game, a lively bounce and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/adidas-speed-rx-2023-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "They come in packs of 24 tubes with 3 balls each (72 padel balls in total), intended for players seeking dynamism, precision and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/adidas-speed-rx-2023-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "High-quality felt: durability and grip The high-quality felt cover gives good grip on the racket and strong resistance to wear, extending the life of the balls and maintaining their performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/adidas-speed-rx-2023-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "These are pressurised yellow padel balls, designed to deliver fast play and excellent durability, both in training and in competition.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/adidas-speed-rx-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Materials, durability and performance of the Adidas Speed RX padel balls The Adidas Speed RX padel balls are specifically designed to offer professional-level performance and stand out for their consistency and durability in all playing conditions.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/adidas-speed-rx-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "They are manufactured with premium, high-quality materials: a lightweight wool and nylon felt and a high-density rubber that provide a long-lasting feel and excellent on-court performance.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/adidas-speed-rx-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Their high-density rubber core is wrapped in lightweight woven felt for a premium feel and maximum durability.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/adidas-speed-rx-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -275,7 +275,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/adidas-speed-rx-2023-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 24,
@@ -293,7 +293,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/adidas-speed-rx-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -311,7 +311,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/adidas-speed-rx-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -329,7 +329,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/adidas-speed-rx-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -347,7 +347,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/adidas-speed-rx-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -365,7 +365,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/adidas-speed-rx-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -383,7 +383,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/adidas-speed-rx-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": null,
@@ -401,7 +401,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://cortapadel.com/products/adidas-speed-rx-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "1 Pack",
 "cans": 1,
@@ -419,7 +419,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://cortapadel.com/products/adidas-speed-rx-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "4 Pack",
 "cans": 4,
@@ -437,7 +437,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://cortapadel.com/products/adidas-speed-rx-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "24 Pack",
 "cans": 24,
@@ -470,7 +470,7 @@
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/can-of-3-balls-adidas-world-cup-speed-rx",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -478,7 +478,7 @@
 "value": "pressurised",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/can-of-3-balls-adidas-world-cup-speed-rx",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Pressurised balls start losing pressure as soon as the can is opened: with use, the ball bounces less and becomes slower."
 },
@@ -528,7 +528,7 @@
 "value": "natural + synthetic blend",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/can-of-3-balls-adidas-world-cup-speed-rx",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "resistance rubber core and a light, flexible wool and nylon felt"
 },
@@ -536,7 +536,7 @@
 "value": "rubber core",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/can-of-3-balls-adidas-world-cup-speed-rx",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "didas lists a high-resistance rubber core and a lig"
 },
@@ -551,7 +551,7 @@
 "value": "On slow courts or in cold weather, this type of ball makes up for the lost pace; in summer and on fast courts, the",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/can-of-3-balls-adidas-world-cup-speed-rx",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "On slow courts or in cold weather, this type of ball makes up for the lost pace; in summer and on fast courts, the"
 },
@@ -582,7 +582,7 @@
 "text": "It's adidas's speed ball, with a commemorative look for the championship; for the standard version, adidas also highlights durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/can-of-3-balls-adidas-world-cup-speed-rx",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -596,7 +596,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/can-of-3-balls-adidas-world-cup-speed-rx",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": null,
@@ -628,21 +628,21 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/babolat-ace-padel-ball-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BPBA33495_AceDozen_P1.jpg?v=1718616397",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/babolat-ace-padel-ball-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/Babolat-Ace-Padel-Balls_58d66b93-aa6a-426c-bd26-bb60d2c717f9.webp?v=1782203577",
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/babolat-ace-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -664,7 +664,7 @@
 "value": "medium",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/babolat-ace-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Medium-Speed Padel Ball"
 },
@@ -695,7 +695,7 @@
 ],
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/babolat-ace-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Approved by the International Padel Federation, it delivers durability and dynamic response, ensuring reliable play duri | Approved by the International Padel Federation, it delivers durability and dynamic response, ensuring reliable play d"
 },
@@ -731,7 +731,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/babolat-ace-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: babolat-ace-padel-balls-x3"
 },
@@ -755,14 +755,14 @@
 "text": "Best for bounce and durability",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/babolat-ace-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Approved by the International Padel Federation, it delivers durability and dynamic response, ensuring reliable play during intense matches.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/babolat-ace-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -776,7 +776,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/babolat-ace-padel-ball-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -794,7 +794,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/babolat-ace-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -812,7 +812,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/babolat-ace-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -830,7 +830,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/babolat-ace-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -848,7 +848,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/babolat-ace-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -882,28 +882,28 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/babolat-court-padel-balls-6-dozen-box",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BPBA27413_CourtPadel3BallTube_P1.png?v=1718616408",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/babolat-court-padel-balls-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BPBA27414_CourtPadelDozen_P1.png?v=1718616402",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/babolat-court-padel-balls-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/Babolat-Single-Tube-scaled_4d21c8bd-9d2b-4300-9a35-b8f4b3a02d65.avif?v=1782203582",
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/babolat-court-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -925,7 +925,7 @@
 "value": "medium",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/babolat-court-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Medium-Speed Padel Ball"
 },
@@ -989,7 +989,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/babolat-court-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: babolat-court-padel-balls-x3"
 },
@@ -1013,14 +1013,14 @@
 "text": "Best for bounce and durability",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/babolat-court-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "The Babolat Court padel balls are designed for players who prioritize speed without compromising durability.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/babolat-court-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -1034,7 +1034,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/babolat-court-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -1052,7 +1052,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/babolat-court-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -1070,7 +1070,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/babolat-court-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -1088,7 +1088,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/babolat-court-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -1106,7 +1106,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/babolat-court-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -1124,7 +1124,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/babolat-court-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -1168,52 +1168,52 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/bullpadel-next-fip-padel-balls-3-ball-can",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/NextFip26dozen.png?v=1781776034",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/bullpadel-next-fip-padel-balls-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/Bullpadel-Next-FIP-Padel-Balls_40ed264f-6a2f-4339-9876-0d4da60939fb.png?v=1782203550",
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/bullpadel-next-fip-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/Bullpadel-Botex3-Next.jpg?v=1792748673",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-fip-next",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/Bullpadel-Cajon-Next-1_bb9ae31b-057f-4fc8-9bd1-1f2bb98ab68e.png?v=1784796018",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/bullpadel-next-24-tubes-of-3-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/Bullpadel-Bote3-Next-1.png?v=1784794676",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/bullpadel-fip-next-tube-of-3-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
 "type": {
 "value": "pressurised",
 "source": "padelmarket",
-"url": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-fip-next",
-"checked": "2026-12-02",
+"url": "https://padelmarket.com/en-gb/products/bullpadel-next-24-tubes-of-3-balls",
+"checked": "2026-12-07",
 "confidence": "retailer",
-"raw": "La FIP Next, con los datos de nuestra ficha De la pelota FIP Next escribimos en su día esto, y lo sostenemos: es pelota oficial de la FIP y del World Padel Tour"
+"raw": "Core: Pressurised rubber core"
 },
 "pressure": {
 "value": null,
@@ -1226,7 +1226,7 @@
 "value": "fast",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/bullpadel-next-fip-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Fast Padel Ball"
 },
@@ -1256,14 +1256,13 @@
 },
 "approvals": {
 "value": [
-"FIP",
-"World Padel Tour (historic)"
+"FIP"
 ],
 "source": "bullpadel",
 "url": "https://www.bullpadel.com/gb/1704-balls-pot-bullpadel-bp-fip-next.html",
 "checked": "2026-12-03",
 "confidence": "published",
-"raw": "title: BALLS POT BULLPADEL BP FIP NEXT | title: Bullpadel Next FIP Padel Balls | title: Pack 3 botes 3 Pelotas BULLPADEL FIP NEXT | La FIP Next, con los datos de nuestra ficha De la pelota FIP Next escribimos en su día esto, y lo sostenemos"
+"raw": "title: BALLS POT BULLPADEL BP FIP NEXT | title: Bullpadel Next FIP Padel Balls | title: Pack 3 botes 3 Pelotas BULLPADEL FIP NEXT | title: Box of 24 Bullpadel FIP Next Padle Ball Cans - 3 Balls Each | title: Bullpadel FIP Next can of 3 pade"
 },
 "felt": {
 "value": "natural + synthetic blend",
@@ -1276,7 +1275,7 @@
 {
 "value": "natural",
 "source": "padelmarket",
-"url": "https://padelmarket.com/en-gb/products/bullpadel-fip-next-tube-of-3-balls"
+"url": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-fip-next"
 },
 {
 "value": "natural",
@@ -1324,7 +1323,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/bullpadel-next-fip-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: bullpadel-next-fip-padel-balls-x3"
 },
@@ -1352,80 +1351,73 @@
 "confidence": "published"
 },
 {
-"text": "Le atribuimos buen bote , gran durabilidad y respuesta constante",
+"text": "It's a mark of standard and quality control, not a promise that it will last longer at your club.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-fip-next",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
-"text": "Por eso citamos el caucho de alta densidad y el fieltro resistente: son los dos campos que explican la durabilidad , mucho más que el logotipo del circuito.",
+"text": "A tip that comes from use rather than the factory: store the unopened cans somewhere cool and shaded, never in the car boot in summer, because heat speeds up pressure loss.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-fip-next",
-"checked": "2026-12-02",
-"confidence": "retailer"
-},
-{
-"text": "Nuestra ficha habla de gran durabilidad y respuesta constante , pero ninguna pelota presurizada mantiene el bote indefinidamente: con juego fuerte, dos o tres partidos es lo razonable.",
-"source": "padelmarket",
-"url": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-fip-next",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Bullpadel Cajon FIP NEXT padel balls: speed, lively bounce and durability for every point The Bullpadel Cajon FIP NEXT padel balls are padel balls from Bullpadel designed to deliver a fast game, a lively bounce and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-next-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "High-quality felt: durability and grip The high-quality felt cover gives good grip on the padel racket and high resistance to wear, extending the life of the balls and maintaining performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-next-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Those who value durability and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-next-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Manufactured with a pressurised rubber core and a durable felt, the Bullpadel FIP Next balls offer an optimal bounce, excellent durability and a consistent response shot after shot.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-fip-next-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Felt: durable, high-durability felt.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-fip-next-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Their pressurised rubber core provides an optimal bounce and strong rebound after impact, while the durable felt ensures excellent longevity and a uniform response throughout play.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-fip-next-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "The Next ball is a ball with maximum speed that allows to speed up the games and also has great durability.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/bullpadel-next-fip-padel-balls-3-ball-can",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "In addition, it has a high-density rubber core that prevents pressure loss, increasing the durability of the ball.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/bullpadel-next-fip-padel-balls-3-ball-can",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -1439,7 +1431,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/bullpadel-next-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 24,
@@ -1457,7 +1449,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-fip-next",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 3,
@@ -1475,7 +1467,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/bullpadel-fip-next-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 1,
@@ -1493,7 +1485,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/bullpadel-next-fip-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -1511,7 +1503,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/bullpadel-next-fip-padel-balls-3-ball-can",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -1529,7 +1521,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/bullpadel-next-fip-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -1547,7 +1539,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/bullpadel-next-fip-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -1565,7 +1557,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/bullpadel-next-fip-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -1611,42 +1603,42 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/bullpadel-next-pro-fip-padels-balls-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/NextProDoz26.png?v=1770297342",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/bullpadel-next-pro-fip-padels-balls-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/Bullpadel-Next-Pro-FIP-Padel-Balls-2026_a96af0a9-616c-4e97-8134-4b59a55d48ee.png?v=1782203553",
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/bullpadel-next-pro-fip-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/Bullpadel-Botex3-Pro.jpg?v=1792748130",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-fip-next-pro",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/CAJONNEXTPRO.jpg?v=1770797456",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/bullpadel-fip-next-pro-24-tubes-of-3-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/BOLASBULLPADEL_1_43cccc2c-4007-4149-beb8-673ac85b0ea7.jpg?v=1770797173",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/bullpadel-next-pro-tube-of-3-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -1654,7 +1646,7 @@
 "value": "pressurised",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-fip-next-pro-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -1714,7 +1706,14 @@
 "url": "https://www.bullpadel.com/gb/1705-balls-pot-bullpadel-bp-fip-next-pro.html",
 "checked": "2026-12-03",
 "confidence": "published",
-"raw": "Thanks to its premium natural felt"
+"raw": "Thanks to its premium natural felt",
+"conflict": [
+{
+"value": "natural + synthetic blend",
+"source": "padelmarket",
+"url": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-fip-next-pro"
+}
+]
 },
 "core": {
 "value": "high-density rubber core",
@@ -1755,7 +1754,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/bullpadel-next-pro-fip-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: bullpadel-next-pro-fip-padel-balls-x3"
 },
@@ -1783,73 +1782,80 @@
 "confidence": "published"
 },
 {
-"text": "La durabilidad , como decimos arriba, es la contrapartida de una felpa noble.",
+"text": "Durability , as we say above, is the trade-off for a quality felt.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-fip-next-pro",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
-"text": "Quien busque resistencia por encima de todo tiene más sentido en la versión estándar.",
+"text": "It is the old rule of competition balls: better feel, shorter lifespan.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-fip-next-pro",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
+"confidence": "retailer"
+},
+{
+"text": "If durability is what you want above all, the standard version makes more sense.",
+"source": "padelmarket",
+"url": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-fip-next-pro",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Bullpadel Cajon FIP NEXT PRO padel balls: speed, lively bounce and durability for every point The Bullpadel Cajon FIP NEXT PRO are Bullpadel padel balls designed to deliver fast play, a lively bounce and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-fip-next-pro-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "They are presented in a pack of 24 tubes with 3 balls each (72 padel balls in total), aimed at players who seek dynamism, precision and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-fip-next-pro-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "High-quality felt: durability and grip The high-quality felt cover gives good grip on the padel racket and strong resistance to wear, extending the life of the balls and maintaining their performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-fip-next-pro-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Designed for advanced and professional players, the FIP Next Pro features a high-density rubber core that prevents pressure loss and a high-quality natural felt to deliver fast play, a lively bounce and great durability match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-next-pro-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Core: high-density rubber core that helps prevent pressure loss.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-next-pro-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Their high-density rubber core helps reduce pressure loss and maintain the ball’s bounce for longer, resulting in greater durability and consistent performance throughout a match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-next-pro-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "The Next Pro ball is a ball with maximum speed that allows to speed up the games and also has great durability.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/bullpadel-next-pro-fip-padels-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "In addition, it has a high-density rubber core that prevents pressure loss, increasing the durability of the ball.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/bullpadel-next-pro-fip-padels-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -1883,7 +1889,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/bullpadel-fip-next-pro-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 24,
@@ -1901,7 +1907,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-fip-next-pro",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 3,
@@ -1919,7 +1925,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/bullpadel-next-pro-fip-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -1937,7 +1943,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/bullpadel-next-pro-fip-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -1955,7 +1961,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/bullpadel-next-pro-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 1,
@@ -1973,7 +1979,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/bullpadel-next-pro-fip-padels-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -1991,7 +1997,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/bullpadel-next-pro-fip-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -2009,7 +2015,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/bullpadel-next-pro-fip-padels-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -2056,49 +2062,49 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/bullpadel-premium-pro-padel-ball-6-dozen-box",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PremiumProDozen.png?v=1726831010",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/bullpadel-premium-pro-padel-ball-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PremiumProTube.png?v=1726830588",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/bullpadel-premium-pro-padel-ball-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/Bullpadel-Premium-Pro-Padel-Balls_76572c66-165b-4b7b-9c20-93575ca6868b.png?v=1782203554",
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/bullpadel-premium-pro-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/Bullpadel-Botex3-ProPremium.jpg?v=1792744809",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-premium-pro",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/10576.jpg?v=1729602490",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/bullpadel-premium-pro-24-tubes-of-3-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/10575.jpg?v=1725947950",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/bullpadel-premium-pro-tube-of-3-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -2106,7 +2112,7 @@
 "value": "pressurised",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-premium-pro-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -2114,7 +2120,7 @@
 "value": "High pressure for maximum speed",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-premium-pro-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Internal pressure: High pressure for maximum speed"
 },
@@ -2156,7 +2162,7 @@
 ],
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-premium-pro-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Technical features of the Bullpadel Premium Pro balls Brand: Bullpadel Model: Premium Pro Type: Tin of padel balls Conte"
 },
@@ -2179,7 +2185,7 @@
 "value": "rubber core",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/bullpadel-premium-pro-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "The high-density rubber core resists p",
 "conflict": [
@@ -2221,7 +2227,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/bullpadel-premium-pro-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: bullpadel-premium-pro-padel-balls-x3"
 },
@@ -2256,66 +2262,59 @@
 "confidence": "published"
 },
 {
-"text": "El primero, la durabilidad : nuestra ficha no habla de gran durabilidad en este modelo, como sí hacemos con la FIP Next, y no vamos a garantizar por nuestra cuenta lo que no está escrito.",
-"source": "padelmarket",
-"url": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-premium-pro",
-"checked": "2026-12-02",
-"confidence": "retailer"
-},
-{
 "text": "They come in a pack of 24 tubes with 3 balls each (72 balls in total), aimed at players taking part in regular training and casual matches who seek dynamism, precision and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-premium-pro-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "High-quality felt: durability and grip The high-quality felt cover offers good grip on the racket face and high resistance to wear, extending the life of the balls and maintaining their performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-premium-pro-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Those who value durability and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-premium-pro-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "The Bullpadel Premium Pro stands out as a dependable option for players looking for a product that combines speed, control and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-premium-pro-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "This ball makes for quick, dynamic play and offers excellent durability , which matters for those who play padel intensively and frequently.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-premium-pro-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Maximum durability (10/10 rating) Durability is one of the cornerstones of the Bullpadel Premium Pro",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bullpadel-premium-pro-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "The Bullpadel Premium Pro delivers maximum speed and exceptional durability for competitive play.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/bullpadel-premium-pro-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "The high-density rubber core resists pressure loss, ensuring reliable playability and extended lifespan.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/bullpadel-premium-pro-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -2329,7 +2328,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/bullpadel-premium-pro-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 24,
@@ -2347,7 +2346,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-bullpadel-premium-pro",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 3,
@@ -2358,24 +2357,6 @@
 "perBallGbp": 1.443
 },
 {
-"retailer": "PDHSports",
-"retailerId": "pdhsports",
-"priceGbp": 118.0,
-"priceRaw": 118.0,
-"currency": "GBP",
-"inStock": true,
-"url": "https://pdhsports.com/products/bullpadel-premium-pro-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
-"shipsFrom": "UK",
-"pack": null,
-"cans": null,
-"ballsPerCan": null,
-"balls": 72,
-"packNote": null,
-"perCanGbp": null,
-"perBallGbp": 1.639
-},
-{
 "retailer": "Padel Market",
 "retailerId": "padelmarket",
 "priceGbp": 4.99,
@@ -2383,7 +2364,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/bullpadel-premium-pro-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 1,
@@ -2396,12 +2377,48 @@
 {
 "retailer": "PDHSports",
 "retailerId": "pdhsports",
+"priceGbp": 118.0,
+"priceRaw": 118.0,
+"currency": "GBP",
+"inStock": false,
+"url": "https://pdhsports.com/products/bullpadel-premium-pro-padel-ball-6-dozen-box",
+"checked": "2026-12-07",
+"shipsFrom": "UK",
+"pack": null,
+"cans": null,
+"ballsPerCan": null,
+"balls": 72,
+"packNote": null,
+"perCanGbp": null,
+"perBallGbp": 1.639
+},
+{
+"retailer": "Everything Padel",
+"retailerId": "everythingpadel",
 "priceGbp": 19.99,
 "priceRaw": 19.99,
 "currency": "GBP",
-"inStock": true,
+"inStock": false,
+"url": "https://everythingpadel.co.uk/products/bullpadel-premium-pro-padel-balls-x3",
+"checked": "2026-12-07",
+"shipsFrom": "UK",
+"pack": "Dozen (4 Tubes)",
+"cans": 4,
+"ballsPerCan": 3,
+"balls": 12,
+"packNote": null,
+"perCanGbp": 5.0,
+"perBallGbp": 1.666
+},
+{
+"retailer": "PDHSports",
+"retailerId": "pdhsports",
+"priceGbp": 19.99,
+"priceRaw": 19.99,
+"currency": "GBP",
+"inStock": false,
 "url": "https://pdhsports.com/products/bullpadel-premium-pro-padel-ball-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -2412,14 +2429,32 @@
 "perBallGbp": 1.666
 },
 {
+"retailer": "Everything Padel",
+"retailerId": "everythingpadel",
+"priceGbp": 119.99,
+"priceRaw": 119.99,
+"currency": "GBP",
+"inStock": false,
+"url": "https://everythingpadel.co.uk/products/bullpadel-premium-pro-padel-balls-x3",
+"checked": "2026-12-07",
+"shipsFrom": "UK",
+"pack": "Box (24 Tubes)",
+"cans": 24,
+"ballsPerCan": 3,
+"balls": 72,
+"packNote": null,
+"perCanGbp": 5.0,
+"perBallGbp": 1.667
+},
+{
 "retailer": "PDHSports",
 "retailerId": "pdhsports",
 "priceGbp": 5.5,
 "priceRaw": 5.5,
 "currency": "GBP",
-"inStock": true,
+"inStock": false,
 "url": "https://pdhsports.com/products/bullpadel-premium-pro-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -2432,48 +2467,12 @@
 {
 "retailer": "Everything Padel",
 "retailerId": "everythingpadel",
-"priceGbp": 19.99,
-"priceRaw": 19.99,
-"currency": "GBP",
-"inStock": false,
-"url": "https://everythingpadel.co.uk/products/bullpadel-premium-pro-padel-balls-x3",
-"checked": "2026-12-02",
-"shipsFrom": "UK",
-"pack": "Dozen (4 Tubes)",
-"cans": 4,
-"ballsPerCan": 3,
-"balls": 12,
-"packNote": null,
-"perCanGbp": 5.0,
-"perBallGbp": 1.666
-},
-{
-"retailer": "Everything Padel",
-"retailerId": "everythingpadel",
-"priceGbp": 119.99,
-"priceRaw": 119.99,
-"currency": "GBP",
-"inStock": false,
-"url": "https://everythingpadel.co.uk/products/bullpadel-premium-pro-padel-balls-x3",
-"checked": "2026-12-02",
-"shipsFrom": "UK",
-"pack": "Box (24 Tubes)",
-"cans": 24,
-"ballsPerCan": 3,
-"balls": 72,
-"packNote": null,
-"perCanGbp": 5.0,
-"perBallGbp": 1.667
-},
-{
-"retailer": "Everything Padel",
-"retailerId": "everythingpadel",
 "priceGbp": 5.99,
 "priceRaw": 5.99,
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/bullpadel-premium-pro-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -2507,14 +2506,14 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/dunlop-eco-padel-balls-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/EcoPadelBallsTube.png?v=1748442893",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/dunlop-eco-padel-balls-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -2522,7 +2521,7 @@
 "value": "pressureless",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-eco-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Engineered with a pressureless core specifically optimised for padel, Dunlop's Eco Padel Balls deliver exceptional longevity and consistent performance."
 },
@@ -2572,7 +2571,7 @@
 "value": "synthetic",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-eco-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "The premium synthetic cloth"
 },
@@ -2601,7 +2600,7 @@
 "value": 3,
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-eco-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Dunlop Eco Padel Balls - 3 Ball Tube"
 },
@@ -2625,7 +2624,7 @@
 "text": "The premium synthetic cloth construction enhances durability while maintaining optimal court response.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-eco-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -2639,7 +2638,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/dunlop-eco-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -2657,7 +2656,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/dunlop-eco-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -2690,28 +2689,28 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/dunlop-fort-padel-balls-6-dozen-box",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/DFORTPADELBALL_can_ball_HR.jpg?v=1784119810",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/dunlop-fort-padel-balls-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BPDU32070_DunlopFortPadelDozen_P1.jpg?v=1718616346",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/dunlop-fort-padel-balls-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/Dunlop_7eb938a9-a052-4167-9ab0-0e828860dcfa.png?v=1782203649",
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/dunlop-fort-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -2733,7 +2732,7 @@
 "value": "medium",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/dunlop-fort-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Medium-Speed Padel Ball"
 },
@@ -2764,7 +2763,7 @@
 ],
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-fort-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "FIP Approved: Fully compliant with international padel standards, making it perfect for tournament play. | FIP Approved: Fully compliant with international padel standards, making it perfect for tournament play. | FIP Approved: Fully compli"
 },
@@ -2772,7 +2771,7 @@
 "value": "synthetic",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-fort-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Premium Synthetic Cloth"
 },
@@ -2801,7 +2800,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/dunlop-fort-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: dunlop-fort-padel-balls-x3"
 },
@@ -2825,21 +2824,21 @@
 "text": "Engineered with cutting-edge materials and a focus on sustainability, this ball delivers unmatched consistency, durability, and playability for every level of play.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-fort-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Premium Synthetic Cloth: Designed for extreme durability, offering exceptional resistance to wear and tear.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-fort-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "With its superior durability, advanced materials, and environmentally-conscious design, the Super Premium Padel Ball is more than just a ball—it’s an investment in performance, quality, and sustainability.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-fort-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -2853,7 +2852,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/dunlop-fort-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -2871,7 +2870,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/dunlop-fort-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -2889,7 +2888,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/dunlop-fort-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -2905,9 +2904,9 @@
 "priceGbp": 19.99,
 "priceRaw": 19.99,
 "currency": "GBP",
-"inStock": false,
+"inStock": true,
 "url": "https://everythingpadel.co.uk/products/dunlop-fort-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -2923,9 +2922,9 @@
 "priceGbp": 5.99,
 "priceRaw": 5.99,
 "currency": "GBP",
-"inStock": false,
+"inStock": true,
 "url": "https://everythingpadel.co.uk/products/dunlop-fort-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -2958,21 +2957,21 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/dunlop-match-padel-ball-6-dozen-box",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/MatchPadelDozen.jpg?v=1782913214",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/dunlop-match-padel-ball-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/MatchPadel5.jpg?v=1782912499",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/dunlop-match-padel-ball-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -3029,7 +3028,7 @@
 "value": "synthetic",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-match-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "The high-quality synthetic cloth"
 },
@@ -3058,7 +3057,7 @@
 "value": 3,
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-match-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Dunlop Match Padel Ball - 3 Ball Tube"
 },
@@ -3082,7 +3081,7 @@
 "text": "The high-quality synthetic cloth ensures exceptional durability through intense rallies and extended use.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-match-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -3096,7 +3095,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/dunlop-match-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -3114,7 +3113,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/dunlop-match-padel-ball-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -3132,7 +3131,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/dunlop-match-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -3165,28 +3164,28 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/dunlop-pro-padel-balls-6-dozen-box",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/DPROPADELBALL_can_ball_HR.jpg?v=1784119850",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/dunlop-pro-padel-balls-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BPDU27636_2024PadelProDozen_P1.jpg?v=1720774278",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/dunlop-pro-padel-balls-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/Dunlop-pro-Padel-ball_ffbd2c2c-c9b9-4255-adf5-925a27f42667.jpg?v=1782203543",
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/dunlop-pro-padel-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -3208,7 +3207,7 @@
 "value": "slow",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/dunlop-pro-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Slow Padel Ball"
 },
@@ -3239,7 +3238,7 @@
 ],
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-pro-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "FIP Approved: Certified for tournament play, meeting international padel standards. | FIP Approved: Certified for tournament play, meeting international padel standards. | FIP Approved: Certified for tournament play, meeting international p"
 },
@@ -3247,7 +3246,7 @@
 "value": "synthetic",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-pro-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Premium Synthetic Cloth"
 },
@@ -3276,7 +3275,7 @@
 "value": 3,
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-pro-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Dunlop Pro Padel Balls - 3 Ball Can"
 },
@@ -3300,21 +3299,21 @@
 "text": "Dunlop's premium padel ball – designed for maximum consistency, durability and feel.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-pro-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Exclusive Core Construction: Specially optimised for padel, delivering consistent performance and long-lasting reliability.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-pro-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Premium Synthetic Cloth: Designed for extreme durability with an enhanced feel for precise control and comfort.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-pro-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -3348,7 +3347,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/dunlop-pro-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -3366,7 +3365,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/dunlop-pro-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -3384,7 +3383,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/dunlop-pro-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -3400,9 +3399,9 @@
 "priceGbp": 19.99,
 "priceRaw": 19.99,
 "currency": "GBP",
-"inStock": false,
+"inStock": true,
 "url": "https://everythingpadel.co.uk/products/dunlop-pro-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -3418,9 +3417,9 @@
 "priceGbp": 6.5,
 "priceRaw": 6.5,
 "currency": "GBP",
-"inStock": false,
+"inStock": true,
 "url": "https://everythingpadel.co.uk/products/dunlop-pro-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -3436,9 +3435,9 @@
 "priceGbp": 119.99,
 "priceRaw": 119.99,
 "currency": "GBP",
-"inStock": false,
+"inStock": true,
 "url": "https://everythingpadel.co.uk/products/dunlop-pro-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -3472,28 +3471,28 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/dunlop-team-padel-ball-6-dozen-box",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/TeamPadelDozen.png?v=1729593536",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/dunlop-team-padel-ball-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/TeamPadel.png?v=1729593434",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/dunlop-team-padel-ball-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/Dunlop-Team-Single-1-scaled_d89136d5-593b-4f65-951e-4b879386aaea.webp?v=1782203546",
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/dunlop-team-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -3515,7 +3514,7 @@
 "value": "slow",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/dunlop-team-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Slow Padel Ball"
 },
@@ -3551,7 +3550,7 @@
 "value": "synthetic",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-team-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Exclusive core combined with a premium synthetic felt"
 },
@@ -3580,7 +3579,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/dunlop-team-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: dunlop-team-padel-balls-x3"
 },
@@ -3604,7 +3603,7 @@
 "text": "Exclusive core combined with a premium synthetic felt offers superior performance with exceptional durability.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/dunlop-team-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -3618,7 +3617,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/dunlop-team-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -3636,7 +3635,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/dunlop-team-padel-ball-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -3654,7 +3653,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/dunlop-team-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -3672,7 +3671,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/dunlop-team-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -3690,7 +3689,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/dunlop-team-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -3708,7 +3707,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/dunlop-team-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -3743,35 +3742,35 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/head-one-padel-ball-6-dozen-box",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BPHE33691_OneBallTube_P1.png?v=1718616305",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/head-one-padel-ball-3-ball-can",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BPHE33692_OneBallDozen_P1.jpg?v=1718616299",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/head-one-padel-ball-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0976/8045/8065/files/HEADPADELONEPELOTAS-Photoroomcopy.png?v=1764742436",
 "source": "cortapadel",
 "kind": "retailer",
 "page": "https://cortapadel.com/products/head-padel-one-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/7560.jpg?v=1725950334",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/head-padel-one-tube-of-3-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -3779,7 +3778,7 @@
 "value": "pressurised",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/head-padel-one-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -3794,7 +3793,7 @@
 "value": "medium",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/head-one-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Fast but not too fast, and offering excellent control and durability, t"
 },
@@ -3837,7 +3836,7 @@
 "value": "pressurised rubber",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/head-padel-one-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -3859,7 +3858,7 @@
 "value": 3,
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/head-padel-one-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Head Padel One can of 3 padel balls"
 },
@@ -3883,49 +3882,49 @@
 "text": "Ideal for training sessions Durability Built for Regular Use Durability is an important benefit of the Head Padel One.",
 "source": "cortapadel",
 "url": "https://cortapadel.com/products/head-padel-one-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Durability benefits:",
 "source": "cortapadel",
 "url": "https://cortapadel.com/products/head-padel-one-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Long-lasting internal pressure",
 "source": "cortapadel",
 "url": "https://cortapadel.com/products/head-padel-one-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Head ONE padel balls: speed, lively bounce and durability for every point The Head ONE padel balls are padel balls from the Head brand designed to offer fast play, a lively bounce and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/head-padel-one-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "They are presented in a can of 3 padel balls, aimed at players taking part in regular training and casual matches who seek dynamism, precision and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/head-padel-one-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "High-quality felt: durability and grip The high-quality felt cover delivers good grip on the padel racket and high resistance to wear, extending the life of the balls and maintaining their performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/head-padel-one-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Fast but not too fast, and offering excellent control and durability, the HEAD PADEL ONE is a performance ball designed for players who are developing their games.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/head-one-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -3939,7 +3938,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/head-one-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -3957,7 +3956,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/head-one-padel-ball-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -3975,7 +3974,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/head-one-padel-ball-3-ball-can",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -3993,7 +3992,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/head-padel-one-tube-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 1,
@@ -4011,7 +4010,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://cortapadel.com/products/head-padel-one-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "1 Pack",
 "cans": 1,
@@ -4029,7 +4028,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://cortapadel.com/products/head-padel-one-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "4 Packs",
 "cans": 4,
@@ -4047,7 +4046,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://cortapadel.com/products/head-padel-one-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "24 Packs",
 "cans": 24,
@@ -4085,49 +4084,49 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/head-padel-pro-s-padel-ball-dozen-1",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/540303_Padel_Pro_S-1.jpg?v=1740653495",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/head-padel-pro-s-padel-ball-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/Head-Padel-Pro-S-Balls-X3-1_9976e5c1-67c7-46c2-af9c-ef7c1ebe2894.webp?v=1782203565",
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/head-pro-s-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0976/8045/8065/files/Screenshot2025-11-08at17.13.30-Photoroom.png?v=1764742502",
 "source": "cortapadel",
 "kind": "retailer",
 "page": "https://cortapadel.com/products/head-padel-pro-s-plus",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/speed2.jpg?v=1731340365",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/tripack-3-botes-head-padel-pro-s",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/11776.jpg?v=1730993795",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/cajon-24-botes-de-3-pelotas-head-padel-pro-s",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/3-ball-head-padel-pro-s-single-can_1.jpg?v=1727335155",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/3-ball-head-padel-pro-s",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -4135,7 +4134,7 @@
 "value": "pressurised",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/tripack-3-botes-head-padel-pro-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -4150,7 +4149,7 @@
 "value": "medium",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/head-pro-s-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Medium-Speed Padel Ball"
 },
@@ -4193,7 +4192,7 @@
 "value": "pressurised rubber",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/tripack-3-botes-head-padel-pro-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber",
 "conflict": [
@@ -4215,7 +4214,7 @@
 "value": "Because of this extra speed, the Pro S+ is perfect for attacking players or colder courts where the ball moves slower",
 "source": "cortapadel",
 "url": "https://cortapadel.com/products/head-padel-pro-s-plus",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Because of this extra speed, the Pro S+ is perfect for attacking players or colder courts where the ball moves slower",
 "conflict": [
@@ -4230,7 +4229,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/head-pro-s-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: head-pro-s-padel-balls-x3"
 },
@@ -4254,98 +4253,98 @@
 "text": "Ideal for slower courts Durable Construction for Match and Training Use Durability is one of the main strengths of the Head Padel Pro S+.",
 "source": "cortapadel",
 "url": "https://cortapadel.com/products/head-padel-pro-s-plus",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Durability benefits:",
 "source": "cortapadel",
 "url": "https://cortapadel.com/products/head-padel-pro-s-plus",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Long-lasting pressure",
 "source": "cortapadel",
 "url": "https://cortapadel.com/products/head-padel-pro-s-plus",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Best for bounce and durability",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/head-pro-s-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Head PRO S+ padel balls: speed, lively bounce and durability for every point The Head PRO S+ padel balls from Head are designed to deliver fast play, a lively bounce and consistent performance point after point.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/tripack-3-botes-head-padel-pro-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "High-quality felt: durability and grip The high-quality felt cover gives good grip on the padel racket and strong resistance to wear, extending the life of the balls and maintaining their performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/tripack-3-botes-head-padel-pro-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Those who value durability and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/tripack-3-botes-head-padel-pro-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Head CAJON PRO S+ padel balls: speed, lively bounce and durability for every point The Head CAJON PRO S+ are Head padel balls designed to deliver a fast game, a lively bounce and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-de-3-pelotas-head-padel-pro-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "They come in a pack of 24 cans with 3 balls each (72 balls in total), intended for players taking part in regular training and casual matches who seek dynamism, precision and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-de-3-pelotas-head-padel-pro-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Can of 3 Head Padel Pro S+ padel balls The can of 3 Head Padel Pro S+ padel balls is a high-quality padel ball designed by Head to deliver fast play, good power and excellent durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/3-ball-head-padel-pro-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "With a thicker core and a new formula that helps retain pressure for longer, plus an exclusive felt developed for padel, the Head Pro S+ balls are aimed at players who want quick exchanges and a lively bounce match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/3-ball-head-padel-pro-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Core: thicker and more durable, with a new formula that maintains pressure for longer.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/3-ball-head-padel-pro-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "For extra durability, the core is made with a new formula which means this tournament ball will keep its pressure for longer during play.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/head-padel-pro-s-padel-ball-dozen-1",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "The new felt – which was developed exclusively for padel – also enhances the ball’s durability so you can keep playing fast for longer.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/head-padel-pro-s-padel-ball-dozen-1",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -4354,30 +4353,12 @@
 {
 "retailer": "PDHSports",
 "retailerId": "pdhsports",
-"priceGbp": 3.99,
-"priceRaw": 3.99,
-"currency": "GBP",
-"inStock": true,
-"url": "https://pdhsports.com/products/head-padel-pro-s-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
-"shipsFrom": "UK",
-"pack": null,
-"cans": 1,
-"ballsPerCan": 3,
-"balls": 3,
-"packNote": null,
-"perCanGbp": 3.99,
-"perBallGbp": 1.33
-},
-{
-"retailer": "PDHSports",
-"retailerId": "pdhsports",
 "priceGbp": 16.8,
 "priceRaw": 16.8,
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/head-padel-pro-s-padel-ball-dozen-1",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -4395,7 +4376,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-de-3-pelotas-head-padel-pro-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 24,
@@ -4413,7 +4394,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/tripack-3-botes-head-padel-pro-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 3,
@@ -4424,40 +4405,22 @@
 "perBallGbp": 1.554
 },
 {
-"retailer": "Everything Padel",
-"retailerId": "everythingpadel",
-"priceGbp": 21.99,
-"priceRaw": 21.99,
+"retailer": "PDHSports",
+"retailerId": "pdhsports",
+"priceGbp": 4.99,
+"priceRaw": 4.99,
 "currency": "GBP",
 "inStock": true,
-"url": "https://everythingpadel.co.uk/products/head-pro-s-padel-balls-x3",
-"checked": "2026-12-02",
+"url": "https://pdhsports.com/products/head-padel-pro-s-padel-ball-3-ball-tube",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
-"pack": "Dozen (4 Tubes)",
-"cans": 4,
-"ballsPerCan": 3,
-"balls": 12,
-"packNote": null,
-"perCanGbp": 5.5,
-"perBallGbp": 1.832
-},
-{
-"retailer": "Everything Padel",
-"retailerId": "everythingpadel",
-"priceGbp": 6.5,
-"priceRaw": 6.5,
-"currency": "GBP",
-"inStock": true,
-"url": "https://everythingpadel.co.uk/products/head-pro-s-padel-balls-x3",
-"checked": "2026-12-02",
-"shipsFrom": "UK",
-"pack": "Single Tube",
+"pack": null,
 "cans": 1,
 "ballsPerCan": 3,
 "balls": 3,
 "packNote": null,
-"perCanGbp": 6.5,
-"perBallGbp": 2.167
+"perCanGbp": 4.99,
+"perBallGbp": 1.663
 },
 {
 "retailer": "Padel Market",
@@ -4467,7 +4430,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/3-ball-head-padel-pro-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 3,
@@ -4485,7 +4448,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://cortapadel.com/products/head-padel-pro-s-plus",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "1 Pack",
 "cans": 1,
@@ -4503,7 +4466,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://cortapadel.com/products/head-padel-pro-s-plus",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "24 Pack",
 "cans": 24,
@@ -4521,7 +4484,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/head-pro-s-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -4532,6 +4495,42 @@
 "perBallGbp": 1.667
 },
 {
+"retailer": "Everything Padel",
+"retailerId": "everythingpadel",
+"priceGbp": 21.99,
+"priceRaw": 21.99,
+"currency": "GBP",
+"inStock": false,
+"url": "https://everythingpadel.co.uk/products/head-pro-s-padel-balls-x3",
+"checked": "2026-12-07",
+"shipsFrom": "UK",
+"pack": "Dozen (4 Tubes)",
+"cans": 4,
+"ballsPerCan": 3,
+"balls": 12,
+"packNote": null,
+"perCanGbp": 5.5,
+"perBallGbp": 1.832
+},
+{
+"retailer": "Everything Padel",
+"retailerId": "everythingpadel",
+"priceGbp": 6.5,
+"priceRaw": 6.5,
+"currency": "GBP",
+"inStock": false,
+"url": "https://everythingpadel.co.uk/products/head-pro-s-padel-balls-x3",
+"checked": "2026-12-07",
+"shipsFrom": "UK",
+"pack": "Single Tube",
+"cans": 1,
+"ballsPerCan": 3,
+"balls": 3,
+"packNote": null,
+"perCanGbp": 6.5,
+"perBallGbp": 2.167
+},
+{
 "retailer": "Corta Padel",
 "retailerId": "cortapadel",
 "priceGbp": 19.99,
@@ -4539,7 +4538,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://cortapadel.com/products/head-padel-pro-s-plus",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "4 Pack",
 "cans": 4,
@@ -4578,49 +4577,49 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/head-padel-pro-padel-ball-6-dozen-box",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PadelPro_Dozen.png?v=1737550014",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/head-padel-pro-padel-ball-dozen-1",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/540243_Padel_Pro.jpg?v=1737549774",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/head-padel-pro-padel-ball-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/Head-Pro-Padel-Balls-X3_14c31314-3978-4680-a7ae-84fa40176c57.jpg?v=1782203543",
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/head-pro-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/speed1.jpg?v=1731340274",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/tripack-3-botes-head-padel-pro",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/11775.jpg?v=1729670770",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/cajon-24-botes-de-3-pelotas-head-padel-pro",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/3-ball-head-padel-pro-single-can.jpg?v=1727334738",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/3-head-padel-pro-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -4628,7 +4627,7 @@
 "value": "pressurised",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/tripack-3-botes-head-padel-pro",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -4643,7 +4642,7 @@
 "value": "medium",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/head-pro-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Medium-Speed Padel Ball",
 "conflict": [
@@ -4681,7 +4680,7 @@
 ],
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/3-head-padel-pro-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Head Padel Pro+ Balls: Can of 3 Official Padel Balls The can of Head Padel Pro+ contains three high-end padel balls , th | Popular with discerning players who are looking for exceptional control, this official ball of the Spanish Padel Fede"
 },
@@ -4696,7 +4695,7 @@
 "value": "pressurised rubber",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/tripack-3-botes-head-padel-pro",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -4718,7 +4717,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/head-pro-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: head-pro-padel-balls-x3"
 },
@@ -4742,77 +4741,77 @@
 "text": "Best for bounce and durability",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/head-pro-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Head PRO + padel balls: speed, lively bounce and durability for every point The Head PRO + padel balls from Head are designed to deliver fast play, a lively bounce and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/tripack-3-botes-head-padel-pro",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "They come in a pack of 3 cans with 3 balls each (9 balls in total), intended for players taking part in a range of padel sessions who seek dynamism, precision and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/tripack-3-botes-head-padel-pro",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "High-quality felt: durability and grip The high-quality felt cover delivers good grip on the padel racket and strong resistance to wear, extending the lifespan of the balls and maintaining their performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/tripack-3-botes-head-padel-pro",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Head CAJON PRO + padel balls: speed, lively bounce and durability for every point The Head CAJON PRO + padel balls are padel balls from Head engineered to deliver fast play, a lively bounce and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-de-3-pelotas-head-padel-pro",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "They come as a pack of 24 cans with 3 padel balls each (72 padel balls in total), suited to players at any level who want dynamism, precision and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-de-3-pelotas-head-padel-pro",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "High-quality felt: durability and grip The high-quality felt cover gives good grip on the padel racket and strong resistance to wear, extending the balls' lifespan and maintaining their performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-de-3-pelotas-head-padel-pro",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Engineered with a new core and an exclusive felt , they offer superior durability , maximum speed and excellent performance in every match, with the precision and resistance required for competition.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/3-head-padel-pro-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "The exclusive felt adds strong resistance to wear, so the padel ball preserves its behaviour and durability even during intense play.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/3-head-padel-pro-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "The Head Padel Padel Pro+ balls are aimed at players who train and compete frequently and want a fast , durable and precise padel ball , offering an excellent balance of quality and performance",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/3-head-padel-pro-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "With the core made with a new formula that keeps its pressure for longer, along with a new felt that has been developed exclusively for padel, the HEAD PADEL PRO+ is now even more durable, while the thinner wall makes it easier to control.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/head-padel-pro-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -4826,7 +4825,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/head-padel-pro-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -4844,7 +4843,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/head-padel-pro-padel-ball-dozen-1",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -4862,7 +4861,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-de-3-pelotas-head-padel-pro",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 24,
@@ -4880,7 +4879,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/tripack-3-botes-head-padel-pro",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 3,
@@ -4898,7 +4897,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/3-head-padel-pro-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 1,
@@ -4916,7 +4915,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/head-padel-pro-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -4934,7 +4933,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/head-pro-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -4952,7 +4951,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/head-pro-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -4970,7 +4969,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/head-pro-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -5002,7 +5001,7 @@
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/head-padel-team-3-tubes-of-3-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -5010,7 +5009,7 @@
 "value": "pressurised",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/head-padel-team-3-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -5067,7 +5066,7 @@
 "value": "pressurised rubber",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/head-padel-team-3-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -5089,7 +5088,7 @@
 "value": 3,
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/head-padel-team-3-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Pack of 3 Cans with 3 Head Team Padel Balls"
 },
@@ -5113,21 +5112,21 @@
 "text": "Head TEAM padel balls: speed, lively bounce and durability for every point The Head TEAM padel balls are made by Head and are designed to deliver a fast game, a lively bounce and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/head-padel-team-3-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "They come in a pack of 3 tubes with 3 balls each (9 balls in total), intended for players taking part in regular training and casual matches who seek dynamism, precision and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/head-padel-team-3-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "High-quality felt: durability and grip The high-quality felt cover gives good grip on the padel racket and strong resistance to wear, extending the life of the balls and maintaining their performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/head-padel-team-3-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -5141,7 +5140,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://padelmarket.com/en-gb/products/head-padel-team-3-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 3,
@@ -5172,14 +5171,14 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/lok-fresh-padel-balls-1-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/Screenshot2026-06-04120700.png?v=1780571236",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/lok-fresh-padel-balls-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -5264,7 +5263,7 @@
 "value": 3,
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/lok-fresh-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Lok Fresh Padel Balls - 3 Ball Tube"
 },
@@ -5288,14 +5287,14 @@
 "text": "Engineered with durable materials, these balls withstand extended use without compromising quality.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/lok-fresh-padel-balls-1-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Ideal for players of all levels seeking dependable equipment that performs match after match.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/lok-fresh-padel-balls-1-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -5309,7 +5308,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/lok-fresh-padel-balls-1-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -5327,7 +5326,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/lok-fresh-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -5365,63 +5364,63 @@
 "source": "nox",
 "kind": "brand",
 "page": "https://noxsport.com/en/products/pack-3-botes-de-pelotas-nerbo",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/2232/3715/files/bote-bolas-nerbo-3-unidades-botboner3uni-8436603199759-140823.png?v=1738861923",
 "source": "nox",
 "kind": "brand",
 "page": "https://noxsport.com/en/products/nerbo-balls-3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/2232/3715/files/cajon-bolas-nerbo-24-botes-de-3-unidades-bolas-caboner3unnox-4231690.webp?v=1780540153",
 "source": "nox",
 "kind": "brand",
 "page": "https://noxsport.com/en/products/cajon-de-24-botes-de-3-bolas-nerbo",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/NerboBoxcopy.jpg?v=1781773138",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/nox-nerbo-padel-balls-6-dozen-box",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/NerboDozen.png?v=1746027462",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/nox-nerbo-padel-balls-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BOTBONER3UNI_1.png?v=1746026837",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/nox-nerbo-padel-balls-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/Nox-Nerbo-Padel-Balls-x3-1_5e9256ee-22e6-45aa-82ef-eeacadce318b.webp?v=1782203646",
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/nox-nerbo-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/Cajon24Botes3PelotasNOXNERBO_410c9469-0f92-4cb5-808f-35a800e16012.jpg?v=1746001756",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotas-nox-nerbo",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/BOTBONER3UNI_14.png?v=1783493806",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/bote-3-pelotas-nox-nerbo",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -5429,7 +5428,7 @@
 "value": "pressurised",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotas-nox-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -5444,7 +5443,7 @@
 "value": "fast",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/nox-nerbo-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Fast Padel Ball"
 },
@@ -5476,7 +5475,7 @@
 ],
 "source": "nox",
 "url": "https://noxsport.com/en/products/pack-3-botes-de-pelotas-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "Homologadas por la Federación Internacional de Pádel (FIP) , garantizando calidad, fiabilidad y durabilidad en las compe | Official A1 Padel circuit ball Approved by the International Padel Federation (FIP) , NERBO balls are the official ba"
 },
@@ -5491,7 +5490,7 @@
 "value": "pressurised rubber",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotas-nox-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -5513,7 +5512,7 @@
 "value": 3,
 "source": "nox",
 "url": "https://noxsport.com/en/products/nerbo-balls-3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "NERBO Padel Balls | 3-ball canister"
 },
@@ -5537,84 +5536,84 @@
 "text": "Su gran resistencia las convierte en la opción ideal para jugadores de todos los niveles que buscan velocidad y rendimiento superior en la pista",
 "source": "nox",
 "url": "https://noxsport.com/en/products/pack-3-botes-de-pelotas-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published"
 },
 {
 "text": "Homologadas por la Federación Internacional de Pádel (FIP) , garantizando calidad, fiabilidad y durabilidad en las competiciones más exigentes.",
 "source": "nox",
 "url": "https://noxsport.com/en/products/pack-3-botes-de-pelotas-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published"
 },
 {
 "text": "Official A1 Padel circuit ball Approved by the International Padel Federation (FIP) , NERBO balls are the official ball of the A1 Padel professional circuit , guaranteeing quality, reliability and durability in the most demanding competitions.",
 "source": "nox",
 "url": "https://noxsport.com/en/products/nerbo-balls-3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published"
 },
 {
 "text": "High resistance , maintaining its performance match after match.",
 "source": "nox",
 "url": "https://noxsport.com/en/products/nerbo-balls-3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published"
 },
 {
 "text": "Speed and durability at every point NERBO padel balls stand out for their speed and lively bounce , offering a dynamic and intense game.",
 "source": "nox",
 "url": "https://noxsport.com/en/products/cajon-de-24-botes-de-3-bolas-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published"
 },
 {
 "text": "Their great resistance makes them ideal for players of all levels who are looking for speed and maximum durability on the court.",
 "source": "nox",
 "url": "https://noxsport.com/en/products/cajon-de-24-botes-de-3-bolas-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published"
 },
 {
 "text": "High resistance , maintaining its performance over time.",
 "source": "nox",
 "url": "https://noxsport.com/en/products/cajon-de-24-botes-de-3-bolas-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published"
 },
 {
 "text": "Nox Cajon NERBO padel balls: speed, lively bounce and durability for every point The Nox Cajon NERBO padel balls are padel balls from Nox designed to deliver a fast game, a lively bounce and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotas-nox-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "They come in a pack of 24 cans with 3 balls each (72 balls in total), aimed at players taking part in regular training and casual matches who seek dynamism, precision and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotas-nox-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "High quality felt: durability and grip The high quality felt cover gives good grip on the racket and high resistance to wear, extending the balls' useful life and maintaining their performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotas-nox-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "NOX presents them as balls for fast, dynamic play , with a lively, consistent bounce that gives you control and precision, and with durability designed so that each can holds up match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bote-3-pelotas-nox-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "The brand highlights three things: fast play, a consistent bounce that lets you control and place your shot, and high resistance to wear for durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bote-3-pelotas-nox-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -5628,7 +5627,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/bote-3-pelotas-nox-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 1,
@@ -5646,7 +5645,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotas-nox-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 24,
@@ -5664,7 +5663,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://pdhsports.com/products/nox-nerbo-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -5682,7 +5681,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/nox-nerbo-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -5700,7 +5699,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://pdhsports.com/products/nox-nerbo-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -5718,7 +5717,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/nox-nerbo-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -5736,7 +5735,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://pdhsports.com/products/nox-nerbo-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -5754,7 +5753,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/nox-nerbo-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -5772,7 +5771,7 @@
 "currency": "EUR",
 "inStock": false,
 "url": "https://noxsport.com/en/products/nerbo-balls-3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": null,
 "cans": 1,
@@ -5790,7 +5789,7 @@
 "currency": "EUR",
 "inStock": false,
 "url": "https://noxsport.com/en/products/pack-3-botes-de-pelotas-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": null,
 "cans": 3,
@@ -5808,7 +5807,7 @@
 "currency": "EUR",
 "inStock": false,
 "url": "https://noxsport.com/en/products/cajon-de-24-botes-de-3-bolas-nerbo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": null,
 "cans": 24,
@@ -5849,63 +5848,63 @@
 "source": "nox",
 "kind": "brand",
 "page": "https://noxsport.com/en/products/pack-6-botes-de-pelotas-nerbo-speed",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/2232/3715/files/pack-3-botes-de-pelotas-nerbo-speed-bolas-nox-1173355.webp?v=1781780845",
 "source": "nox",
 "kind": "brand",
 "page": "https://noxsport.com/en/products/pack-3-botes-de-pelotas-nerbo-speed",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/2232/3715/files/cajon-24-botes-de-3-pelotas-de-padel-nerbo-speed-bolas-cabonersp3nox-5047322.png?v=1780454837",
 "source": "nox",
 "kind": "brand",
 "page": "https://noxsport.com/en/products/cajon-de-24-botes-de-3-bolas-nerbo-speed",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/2232/3715/files/bote-de-3-pelotas-de-padel-nerbo-speed-bolas-botbonersp3nox-3285798.png?v=1780372221",
 "source": "nox",
 "kind": "brand",
 "page": "https://noxsport.com/en/products/bote-de-3-bolas-nerbo-speed",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/NerboSpeedDozen.jpg?v=1795091613",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/nox-nerbo-speed-padel-balls-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/Screenshot2026-11-19122858.png?v=1795091508",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/nox-nerbo-speed-padel-balls-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/bote-de-3-pelotas-de-padel-nerbo-speed-bolas-botbonersp3nox-3285798.png?v=1786713464",
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/nox-nerbo-speed-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/NOX-CajaBolas-1.png?v=1783430175",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotas-nox-nerbo-plus-speed",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/BOTBONER3UNI_12.png?v=1783494093",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/can-of-balls-nox-nerbo-plus-speed",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -5913,7 +5912,7 @@
 "value": "pressurised",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotas-nox-nerbo-plus-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -5928,7 +5927,7 @@
 "value": "fast",
 "source": "nox",
 "url": "https://noxsport.com/en/products/pack-6-botes-de-pelotas-nerbo-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "model name: Pack 6 Botes de pelotas NERBO+ SPEED"
 },
@@ -5971,7 +5970,7 @@
 "value": "pressurised rubber",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotas-nox-nerbo-plus-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -5983,17 +5982,18 @@
 "confidence": null
 },
 "conditions": {
-"value": null,
-"source": null,
-"url": null,
-"checked": null,
-"confidence": null
+"value": "Store the balls at room temperature; extreme cold and heat change the bounce",
+"source": "padelmarket",
+"url": "https://padelmarket.com/en-gb/products/can-of-balls-nox-nerbo-plus-speed",
+"checked": "2026-12-07",
+"confidence": "retailer",
+"raw": "Store the balls at room temperature; extreme cold and heat change the bounce"
 },
 "ballsPerCan": {
 "value": 3,
 "source": "nox",
 "url": "https://noxsport.com/en/products/cajon-de-24-botes-de-3-bolas-nerbo-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "Cajón 24 botes de 3 pelotas de pádel NERBO+ SPEED"
 },
@@ -6017,49 +6017,49 @@
 "text": "Pensadas para jugadores exigentes, ofrecen potencia, velocidad y durabilidad, garantizando un rendimiento constante incluso en puntos de alta exigencia.",
 "source": "nox",
 "url": "https://noxsport.com/en/products/cajon-de-24-botes-de-3-bolas-nerbo-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published"
 },
 {
 "text": "Nox Cajon NERBO Plus Speed padel balls: speed, lively bounce and durability for every point The Nox Cajon NERBO Plus Speed padel balls are padel balls from Nox designed to deliver a fast game, a lively bounce and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotas-nox-nerbo-plus-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "They are supplied as a pack of 24 tubes with 3 balls each (72 balls in total), aimed at players taking part in a range of padel sessions who seek dynamism, precision and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotas-nox-nerbo-plus-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "High-quality felt: durability and grip The high-quality felt cover gives good grip on the racket and strong resistance to wear, extending the life of the balls and maintaining their performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotas-nox-nerbo-plus-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
-"text": "Nox NERBO Plus Speed padel balls: speed, lively bounce and durability for every point The Nox NERBO Plus Speed padel balls are padel balls from Nox designed to deliver a fast game, lively bounce and consistent performance match after match.",
+"text": "NOX aims them at demanding players looking for power, speed and durability",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/can-of-balls-nox-nerbo-plus-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
-"text": "They come in a tube of 3 balls, intended for players taking part in a range of padel sessions seeking dynamism, precision and durability.",
+"text": "Conclusion The NOX Nerbo+ Speed can of 3 balls offers a lively, stable bounce for fast, dynamic padel, with power and durability for demanding players.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/can-of-balls-nox-nerbo-plus-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Made for demanding players, they offer speed, power and durability for reliable performance during intense points.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/nox-nerbo-speed-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -6073,7 +6073,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotas-nox-nerbo-plus-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 24,
@@ -6091,7 +6091,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/nox-nerbo-speed-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -6109,7 +6109,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/nox-nerbo-speed-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -6127,7 +6127,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/nox-nerbo-speed-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -6145,7 +6145,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/nox-nerbo-speed-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -6163,7 +6163,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/nox-nerbo-speed-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -6181,7 +6181,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/can-of-balls-nox-nerbo-plus-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 1,
@@ -6199,7 +6199,7 @@
 "currency": "EUR",
 "inStock": true,
 "url": "https://noxsport.com/en/products/cajon-de-24-botes-de-3-bolas-nerbo-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": "",
 "cans": 24,
@@ -6217,7 +6217,7 @@
 "currency": "EUR",
 "inStock": false,
 "url": "https://noxsport.com/en/products/bote-de-3-bolas-nerbo-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": "",
 "cans": 1,
@@ -6235,7 +6235,7 @@
 "currency": "EUR",
 "inStock": false,
 "url": "https://noxsport.com/en/products/pack-3-botes-de-pelotas-nerbo-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": null,
 "cans": 3,
@@ -6253,7 +6253,7 @@
 "currency": "EUR",
 "inStock": false,
 "url": "https://noxsport.com/en/products/pack-6-botes-de-pelotas-nerbo-speed",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": null,
 "cans": 6,
@@ -6291,42 +6291,42 @@
 "source": "nox",
 "kind": "brand",
 "page": "https://noxsport.com/en/products/cajon-24-botes-de-4-pelotas-de-padel-pro-titanium",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/2232/3715/products/cajon-24-botes-de-3-pelotas-de-padel-pro-titanium-caboprti3un-8436049569932-7918849.jpg?v=1761752868",
 "source": "nox",
 "kind": "brand",
 "page": "https://noxsport.com/en/products/cajon-24-botes-de-3-pelotas-de-padel-pro-titanium",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/2232/3715/files/bote-de-3-pelotas-de-padel-pro-titanium-bolas-botboprti3unnox-7344714.png?v=1783438393",
 "source": "nox",
 "kind": "brand",
 "page": "https://noxsport.com/en/products/bote-de-3-pelotas-de-padel-pro-titanium",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/2232/3715/products/bote-de-4-pelotas-de-padel-pro-titanium-botboprti4un-8436049569963-147571.jpg?v=1625834661",
 "source": "nox",
 "kind": "brand",
 "page": "https://noxsport.com/en/products/bote-de-4-pelotas-de-padel-pro-titanium",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BPNO29702_3BallNoxProTitan_P1.jpg?v=1718616283",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/nox-pro-titanium-padel-balls-4-ball-can",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BPNO29703_DozNoxProTitan_P1.jpg?v=1718616280",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/nox-pro-titanium-padel-balls-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -6334,7 +6334,7 @@
 "value": "pressurised",
 "source": "nox",
 "url": "https://noxsport.com/en/products/cajon-24-botes-de-4-pelotas-de-padel-pro-titanium",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "Pressurized, high level of elasticity and stabilized pressure."
 },
@@ -6379,7 +6379,7 @@
 ],
 "source": "nox",
 "url": "https://noxsport.com/en/products/cajon-24-botes-de-4-pelotas-de-padel-pro-titanium",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "Approved by the FFT (Fédération Française de Tennis). | Approved by the FFT (Fédération Française de Tennis). | Approved by the FFT (Fédération Française de Tennis). | Approved by the FFT (Fédération Française de Tennis)."
 },
@@ -6415,7 +6415,7 @@
 "value": 4,
 "source": "nox",
 "url": "https://noxsport.com/en/products/cajon-24-botes-de-4-pelotas-de-padel-pro-titanium",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "Box of 24 containers of 4 PRO TITANIUM",
 "conflict": [
@@ -6451,21 +6451,21 @@
 "text": "Our balls offer the greatest durability and speed to ensure you enjoy playing even more.",
 "source": "nox",
 "url": "https://noxsport.com/en/products/cajon-24-botes-de-4-pelotas-de-padel-pro-titanium",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published"
 },
 {
 "text": "Their high elasticity and pressure stability make them well suited to padel courts, while their durable construction helps keep you in the game for longer.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/nox-pro-titanium-padel-balls-4-ball-can",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Made especially for padel courts, they deliver lasting durability and lively speed to keep every game enjoyable.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/nox-pro-titanium-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -6499,7 +6499,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/nox-pro-titanium-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -6517,7 +6517,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/nox-pro-titanium-padel-balls-4-ball-can",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -6535,7 +6535,7 @@
 "currency": "EUR",
 "inStock": true,
 "url": "https://noxsport.com/en/products/cajon-24-botes-de-3-pelotas-de-padel-pro-titanium",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": null,
 "cans": 24,
@@ -6553,7 +6553,7 @@
 "currency": "EUR",
 "inStock": false,
 "url": "https://noxsport.com/en/products/bote-de-3-pelotas-de-padel-pro-titanium",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": null,
 "cans": 1,
@@ -6571,7 +6571,7 @@
 "currency": "EUR",
 "inStock": false,
 "url": "https://noxsport.com/en/products/bote-de-4-pelotas-de-padel-pro-titanium",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": null,
 "cans": 1,
@@ -6589,7 +6589,7 @@
 "currency": "EUR",
 "inStock": false,
 "url": "https://noxsport.com/en/products/cajon-24-botes-de-4-pelotas-de-padel-pro-titanium",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": null,
 "cans": 24,
@@ -6620,7 +6620,7 @@
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/oxdog-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -6642,7 +6642,7 @@
 "value": "medium",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/oxdog-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Medium-Speed Padel Ball"
 },
@@ -6706,7 +6706,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/oxdog-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: oxdog-padel-balls-x3"
 },
@@ -6730,7 +6730,7 @@
 "text": "Best for bounce and durability",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/oxdog-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -6744,7 +6744,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/oxdog-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -6762,7 +6762,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/oxdog-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -6780,7 +6780,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/oxdog-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -6810,7 +6810,7 @@
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/oxdog-boost-speed-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -6832,7 +6832,7 @@
 "value": "fast",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/oxdog-boost-speed-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Fast Padel Ball"
 },
@@ -6896,7 +6896,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/oxdog-boost-speed-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: oxdog-boost-speed-padel-balls-x3"
 },
@@ -6926,7 +6926,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/oxdog-boost-speed-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -6944,7 +6944,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/oxdog-boost-speed-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -6962,7 +6962,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/oxdog-boost-speed-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -6984,23 +6984,39 @@
 "year": null,
 "titleSeen": [
 "Pallap Competition Padel Balls - 3 Ball Tube",
-"Pallap Competition Padel Balls - Dozen"
+"Pallap Competition Padel Balls - Dozen",
+"Pallap Competition Padel Balls Pink - 3 Ball Tube",
+"Pallap Competition Padel Balls Pink - Dozen"
 ],
-"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PallapBallDozen.png?v=1752137042",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PinkDOzen.jpg?v=1796302068",
 "imageCandidates": [
+{
+"src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PinkDOzen.jpg?v=1796302068",
+"source": "pdhsports",
+"kind": "retailer",
+"page": "https://pdhsports.com/products/pallap-competition-padel-balls-pink-dozen",
+"checked": "2026-12-07"
+},
+{
+"src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/Screenshot2026-12-03124422.png?v=1796301998",
+"source": "pdhsports",
+"kind": "retailer",
+"page": "https://pdhsports.com/products/pallap-competition-padel-balls-pink-3-ball-tube",
+"checked": "2026-12-07"
+},
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PallapBallDozen.png?v=1752137042",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/pallap-competition-padel-balls-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PallapBall.png?v=1752063726",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/pallap-competition-padel-balls-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -7084,10 +7100,10 @@
 "ballsPerCan": {
 "value": 3,
 "source": "pdhsports",
-"url": "https://pdhsports.com/products/pallap-competition-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"url": "https://pdhsports.com/products/pallap-competition-padel-balls-pink-3-ball-tube",
+"checked": "2026-12-07",
 "confidence": "retailer",
-"raw": "Pallap Competition Padel Balls - 3 Ball Tube"
+"raw": "Pallap Competition Padel Balls Pink - 3 Ball Tube"
 },
 "rebound": {
 "value": null,
@@ -7108,8 +7124,8 @@
 {
 "text": "Crafted specifically for both competition and training, the Pallap Competition padel balls feature a 57% wool composition that ensures excellent durability and an optimal feel.",
 "source": "pdhsports",
-"url": "https://pdhsports.com/products/pallap-competition-padel-balls-dozen",
-"checked": "2026-12-02",
+"url": "https://pdhsports.com/products/pallap-competition-padel-balls-pink-dozen",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -7123,7 +7139,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/pallap-competition-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -7141,7 +7157,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/pallap-competition-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -7150,6 +7166,42 @@
 "packNote": null,
 "perCanGbp": 5.95,
 "perBallGbp": 1.983
+},
+{
+"retailer": "PDHSports",
+"retailerId": "pdhsports",
+"priceGbp": 26.4,
+"priceRaw": 26.4,
+"currency": "GBP",
+"inStock": true,
+"url": "https://pdhsports.com/products/pallap-competition-padel-balls-pink-dozen",
+"checked": "2026-12-07",
+"shipsFrom": "UK",
+"pack": null,
+"cans": null,
+"ballsPerCan": null,
+"balls": 12,
+"packNote": null,
+"perCanGbp": null,
+"perBallGbp": 2.2
+},
+{
+"retailer": "PDHSports",
+"retailerId": "pdhsports",
+"priceGbp": 6.95,
+"priceRaw": 6.95,
+"currency": "GBP",
+"inStock": true,
+"url": "https://pdhsports.com/products/pallap-competition-padel-balls-pink-3-ball-tube",
+"checked": "2026-12-07",
+"shipsFrom": "UK",
+"pack": null,
+"cans": 1,
+"ballsPerCan": 3,
+"balls": 3,
+"packNote": null,
+"perCanGbp": 6.95,
+"perBallGbp": 2.317
 }
 ],
 "sources": [
@@ -7171,7 +7223,7 @@
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/pallap-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -7193,7 +7245,7 @@
 "value": "fast",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/pallap-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Fast Padel Ball"
 },
@@ -7257,7 +7309,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/pallap-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: pallap-padel-balls-x3"
 },
@@ -7281,7 +7333,7 @@
 "text": "Best for bounce and durability",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/pallap-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -7295,7 +7347,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/pallap-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes) / Yellow",
 "cans": 4,
@@ -7313,7 +7365,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/pallap-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes) / Pink",
 "cans": 4,
@@ -7331,7 +7383,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/pallap-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes) / Yellow",
 "cans": 24,
@@ -7349,7 +7401,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/pallap-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube / Yellow",
 "cans": 1,
@@ -7367,7 +7419,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://everythingpadel.co.uk/products/pallap-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube / Pink",
 "cans": 1,
@@ -7385,7 +7437,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/pallap-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes) / Pink",
 "cans": 24,
@@ -7415,7 +7467,7 @@
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/rs-champion-choice-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -7437,7 +7489,7 @@
 "value": "medium",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/rs-champion-choice-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Medium-Speed Padel Ball"
 },
@@ -7501,7 +7553,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/rs-champion-choice-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: rs-champion-choice-padel-balls-x3"
 },
@@ -7525,7 +7577,7 @@
 "text": "Best for bounce and durability",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/rs-champion-choice-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -7559,7 +7611,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/rs-champion-choice-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -7577,7 +7629,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/rs-champion-choice-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -7595,7 +7647,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/rs-champion-choice-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -7626,14 +7678,14 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/robin-soderling-padel-tour-x-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/Screenshot2026-04-15095402.png?v=1776243295",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/robin-soderling-padel-tour-x-3-ball-can",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -7718,7 +7770,7 @@
 "value": 3,
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/robin-soderling-padel-tour-x-3-ball-can",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Robin Soderling Padel Tour X - 3 Ball Can"
 },
@@ -7748,7 +7800,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/robin-soderling-padel-tour-x-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -7766,7 +7818,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/robin-soderling-padel-tour-x-3-ball-can",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -7798,21 +7850,21 @@
 "source": "siux",
 "kind": "brand",
 "page": "https://www.siuxpadel.com/en/products/cajon-siux-neo-balls-x24",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0655/2322/0662/files/3e06c287270ff2bad51d76d8de3dfa1f.jpg?v=1781265519",
 "source": "siux",
 "kind": "brand",
 "page": "https://www.siuxpadel.com/en/products/bote-de-bolas-siux-neo",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0655/2322/0662/files/neo_banner.webp?v=1785412211",
 "source": "siux",
 "kind": "brand",
 "page": "https://www.siuxpadel.com/en/products/cajon-24-bote-de-bolas-siux-neo",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -7890,7 +7942,7 @@
 "value": "They adapt to dry climates, mid-high latitudes, and high temperatures",
 "source": "siux",
 "url": "https://www.siuxpadel.com/en/products/cajon-siux-neo-balls-x24",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "They adapt to dry climates, mid-high latitudes, and high temperatures",
 "conflict": [
@@ -7928,21 +7980,21 @@
 "text": "Siux Neo Balls x24, padel balls resistant to pressure loss.",
 "source": "siux",
 "url": "https://www.siuxpadel.com/en/products/cajon-siux-neo-balls-x24",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published"
 },
 {
 "text": "Discover the case of 24 tubes of Siux Neo Speed: hard-wearing padel balls with great bounce and stable performance.",
 "source": "siux",
 "url": "https://www.siuxpadel.com/en/products/cajon-24-bote-de-bolas-siux-neo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published"
 },
 {
 "text": "Ideal for players looking for consistency and durability in training and matches.",
 "source": "siux",
 "url": "https://www.siuxpadel.com/en/products/cajon-24-bote-de-bolas-siux-neo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published"
 }
 ],
@@ -7956,7 +8008,7 @@
 "currency": "EUR",
 "inStock": true,
 "url": "https://www.siuxpadel.com/en/products/cajon-24-bote-de-bolas-siux-neo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": "RED",
 "cans": 24,
@@ -7974,7 +8026,7 @@
 "currency": "EUR",
 "inStock": false,
 "url": "https://www.siuxpadel.com/en/products/bote-de-bolas-siux-neo",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": "RED",
 "cans": 1,
@@ -7992,7 +8044,7 @@
 "currency": "EUR",
 "inStock": false,
 "url": "https://www.siuxpadel.com/en/products/cajon-siux-neo-balls-x24",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": null,
 "cans": 24,
@@ -8027,42 +8079,42 @@
 "source": "siux",
 "kind": "brand",
 "page": "https://www.siuxpadel.com/en/products/cajon-siux-neo-balls-s-x24",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0655/2322/0662/files/200134-01.webp?v=1790868426",
 "source": "siux",
 "kind": "brand",
 "page": "https://www.siuxpadel.com/en/products/cajon-24-bote-de-bolas-siux-neo-s",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/Siux-Neo-Speed-Padel-Balls_725a81e7-fa18-47de-bace-3250c3a0af77.png?v=1782203597",
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/siux-neo-speed-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/cajon-24-bote-de-bolas-siux-neo-speed-200134-1500x1500-vista1.png?v=1795176529",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotassiux-neo-s",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/pelotas-padel-siux-neoBOTE3-speed.png?v=1795174182",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-siux-neo-s",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/pelotas-padel-siux-neo-speed.png?v=1795174146",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/bote-3-pelotas-siux-neo-s",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -8084,7 +8136,7 @@
 "value": "fast",
 "source": "siux",
 "url": "https://www.siuxpadel.com/en/products/cajon-siux-neo-balls-s-x24",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "model name: SIUX NEO BALLS SPEED DRAWER x24",
 "conflict": [
@@ -8141,7 +8193,7 @@
 "value": "high",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bote-3-pelotas-siux-neo-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "designed for dry climates, high temperatures and medium or high altitude, from around 600 metres"
 },
@@ -8149,12 +8201,12 @@
 "value": "They adapt to dry climates, mid-high latitudes, and high temperatures",
 "source": "siux",
 "url": "https://www.siuxpadel.com/en/products/cajon-siux-neo-balls-s-x24",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "They adapt to dry climates, mid-high latitudes, and high temperatures",
 "conflict": [
 {
-"value": "The standard version is designed for dry climates, high temperatures and medium or high altitude, from around 600 metres",
+"value": "The standard version, designed for dry climates, high temperatures and medium or high altitude, from around 600 metres",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/bote-3-pelotas-siux-neo-s"
 }
@@ -8164,7 +8216,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/siux-neo-speed-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: siux-neo-speed-padel-balls-x3"
 },
@@ -8188,21 +8240,14 @@
 "text": "Siux Neo Balls Speed ​​x24 balls, padel balls resistant to pressure loss.",
 "source": "siux",
 "url": "https://www.siuxpadel.com/en/products/cajon-siux-neo-balls-s-x24",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published"
 },
 {
 "text": "Best for bounce and durability",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/siux-neo-speed-padel-balls-x3",
-"checked": "2026-12-02",
-"confidence": "retailer"
-},
-{
-"text": "Siux highlights two aspects of its manufacturing: top-quality felt and tubes designed to prevent pressure loss while the tube is sealed.",
-"source": "padelmarket",
-"url": "https://padelmarket.com/en-gb/products/bote-3-pelotas-siux-neo-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -8216,7 +8261,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/pack-3-botes-3-pelotas-siux-neo-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 3,
@@ -8234,7 +8279,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/cajon-24-botes-3-pelotassiux-neo-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 24,
@@ -8252,7 +8297,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/bote-3-pelotas-siux-neo-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 1,
@@ -8270,7 +8315,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/siux-neo-speed-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -8288,7 +8333,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/siux-neo-speed-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -8306,7 +8351,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/siux-neo-speed-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -8324,7 +8369,7 @@
 "currency": "EUR",
 "inStock": true,
 "url": "https://www.siuxpadel.com/en/products/cajon-24-bote-de-bolas-siux-neo-s",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": "BLUE",
 "cans": 24,
@@ -8342,7 +8387,7 @@
 "currency": "EUR",
 "inStock": false,
 "url": "https://www.siuxpadel.com/en/products/cajon-siux-neo-balls-s-x24",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "unknown",
 "pack": null,
 "cans": 24,
@@ -8375,14 +8420,14 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/stiga-ace-padel-balls-1-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PadelBallACE-2101-0209-01-1.jpg?v=1794317841",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/stiga-ace-padel-balls-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -8446,7 +8491,7 @@
 "value": "rubber core",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/stiga-ace-padel-balls-1-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "A durable rubber core delivers"
 },
@@ -8468,7 +8513,7 @@
 "value": 3,
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/stiga-ace-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Stiga ACE Padel Balls - 3 Ball Tube"
 },
@@ -8492,7 +8537,7 @@
 "text": "A durable rubber core delivers reliable bounce, while the quality felt covering helps maintain a consistent feel through play.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/stiga-ace-padel-balls-1-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -8506,7 +8551,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/stiga-ace-padel-balls-1-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -8524,7 +8569,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/stiga-ace-padel-balls-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -8555,14 +8600,14 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/tecnifibre-team-padel-ball-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/BPTE20804_PadelTeamBall_P1.jpg?v=1733835058",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/tecnifibre-team-padel-ball-3-ball-can",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -8619,7 +8664,7 @@
 "value": "synthetic",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/tecnifibre-team-padel-ball-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Specification It features 85% short synthetic felt"
 },
@@ -8648,7 +8693,7 @@
 "value": 3,
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/tecnifibre-team-padel-ball-3-ball-can",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Tecnifibre Team Padel Ball - 3 Ball Can"
 },
@@ -8672,14 +8717,14 @@
 "text": "Player Requirements The Padel Team ball is engineered for players who demand long-lasting performance in all conditions.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/tecnifibre-team-padel-ball-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Specification It features 85% short synthetic felt, specially engineered to reduce sand and water retention while maximizing long-term durability.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/tecnifibre-team-padel-ball-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -8693,7 +8738,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/tecnifibre-team-padel-ball-3-ball-can",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -8711,7 +8756,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/tecnifibre-team-padel-ball-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -8744,28 +8789,28 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/tecnifibre-x-one-padel-ball-6-dozen-box",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/X-OneDozen.png?v=1758894270",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/tecnifibre-x-one-padel-ball-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/TECNIFIBREXONEPADELback24.png?v=1758894254",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/tecnifibre-x-one-padel-ball-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/1075/1839/4706/files/Technifibre-X-One-Padel-Balls-x3_c7184887-44db-4cce-a93e-2ebd0a338d51.webp?v=1782203630",
 "source": "everythingpadel",
 "kind": "retailer",
 "page": "https://everythingpadel.co.uk/products/tecnifibre-x-one-padel-balls-x3",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -8787,7 +8832,7 @@
 "value": "medium",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/tecnifibre-x-one-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Medium-Speed Padel Ball"
 },
@@ -8818,7 +8863,7 @@
 ],
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/tecnifibre-x-one-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Player Requirements The ultimate padel ball for elite-level competition - and officially FIP approved. | title: Tecnifibre X-One FIP Padel Ball - Dozen | title: Tecnifibre X-One FIP Padel Ball - 3 Ball Tube"
 },
@@ -8826,7 +8871,7 @@
 "value": "natural",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/tecnifibre-x-one-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Specification Featuring 50% long natural Milliken wool felt"
 },
@@ -8855,7 +8900,7 @@
 "value": 3,
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/tecnifibre-x-one-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "listing URL: tecnifibre-x-one-padel-balls-x3"
 },
@@ -8879,7 +8924,7 @@
 "text": "Best for bounce + durability",
 "source": "everythingpadel",
 "url": "https://everythingpadel.co.uk/products/tecnifibre-x-one-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -8893,7 +8938,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/tecnifibre-x-one-padel-ball-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -8911,7 +8956,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/tecnifibre-x-one-padel-ball-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -8929,7 +8974,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/tecnifibre-x-one-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -8947,7 +8992,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/tecnifibre-x-one-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Dozen (4 Tubes)",
 "cans": 4,
@@ -8965,7 +9010,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/tecnifibre-x-one-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Box (24 Tubes)",
 "cans": 24,
@@ -8983,7 +9028,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://everythingpadel.co.uk/products/tecnifibre-x-one-padel-balls-x3",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Single Tube",
 "cans": 1,
@@ -9007,14 +9052,14 @@
 "titleSeen": [
 "Padel Balls X 3"
 ],
-"imageUrl": "https://cdn.shopify.com/s/files/1/0970/2513/0820/files/Packaging-Pics-v2-NEW2_1.jpg?v=1784277123",
+"imageUrl": "https://cdn.shopify.com/s/files/1/0970/2513/0820/files/Packaging_-_Front.jpg?v=1796406603",
 "imageCandidates": [
 {
-"src": "https://cdn.shopify.com/s/files/1/0970/2513/0820/files/Packaging-Pics-v2-NEW2_1.jpg?v=1784277123",
+"src": "https://cdn.shopify.com/s/files/1/0970/2513/0820/files/Packaging_-_Front.jpg?v=1796406603",
 "source": "thepadelballco",
 "kind": "retailer",
 "page": "https://thepadelballco.com/products/3-padel-balls",
-"checked": "2026-12-03"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -9078,7 +9123,7 @@
 "value": "rubber core",
 "source": "thepadelballco",
 "url": "https://thepadelballco.com/products/3-padel-balls",
-"checked": "2026-12-03",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "FEATURES High-density natural rubber core – provide"
 },
@@ -9123,7 +9168,7 @@
 "text": "FEATURES High-density natural rubber core – provides excellent durability and helps maintain pressure for longer.",
 "source": "thepadelballco",
 "url": "https://thepadelballco.com/products/3-padel-balls",
-"checked": "2026-12-03",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -9137,7 +9182,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://thepadelballco.com/products/3-padel-balls",
-"checked": "2026-12-03",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "12 for £54.00 (£4.50 per Tube)",
 "cans": 12,
@@ -9155,7 +9200,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://thepadelballco.com/products/3-padel-balls",
-"checked": "2026-12-03",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "9 for £42.75 (£4.75 per Tube)",
 "cans": 9,
@@ -9173,7 +9218,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://thepadelballco.com/products/3-padel-balls",
-"checked": "2026-12-03",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "6 for £30.00 (£5.00 per Tube)",
 "cans": 6,
@@ -9191,7 +9236,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://thepadelballco.com/products/3-padel-balls",
-"checked": "2026-12-03",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "3 for £15.75 (£5.25 per Tube) 🔥",
 "cans": 3,
@@ -9209,7 +9254,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://thepadelballco.com/products/3-padel-balls",
-"checked": "2026-12-03",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "1 Tube - £5.99",
 "cans": 1,
@@ -9241,21 +9286,21 @@
 "source": "wilson",
 "kind": "brand",
 "page": "https://www.wilson.com/en-gb/products/x3-padel-ball-wr8900800e",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/X3BallDozen.jpg?v=1770047756",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/wilson-x3-padel-ball-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/WR8900801E_4_PADEL_X3_BALL_Red_White.png.high-res.jpg?v=1770047544",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/wilson-x3-padel-ball-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -9312,7 +9357,7 @@
 "value": "Dura-Weave",
 "source": "wilson",
 "url": "https://www.wilson.com/en-gb/products/x3-padel-ball-wr8900800e",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "Its tightly wrapped Dura‑Weave felt"
 },
@@ -9334,7 +9379,7 @@
 "value": "Its tightly wrapped Dura‑Weave felt helps the ball move faster even in slower conditions",
 "source": "wilson",
 "url": "https://www.wilson.com/en-gb/products/x3-padel-ball-wr8900800e",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "Its tightly wrapped Dura‑Weave felt helps the ball move faster even in slower conditions"
 },
@@ -9342,7 +9387,7 @@
 "value": 3,
 "source": "wilson",
 "url": "https://www.wilson.com/en-gb/products/x3-padel-ball-wr8900800e",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "Each can includes three balls"
 },
@@ -9366,14 +9411,14 @@
 "text": "Engineered for the ideal blend of consistency, durability, and playability, the X3 performs reliably on all padel surfaces.",
 "source": "wilson",
 "url": "https://www.wilson.com/en-gb/products/x3-padel-ball-wr8900800e",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published"
 },
 {
 "text": "Each tube contains three tournament-ready balls, making them an ideal choice for serious padel players seeking reliability and durability without compromise.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/wilson-x3-padel-ball-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -9387,7 +9432,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/wilson-x3-padel-ball-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -9405,7 +9450,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/wilson-x3-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -9423,7 +9468,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://www.wilson.com/en-gb/products/x3-padel-ball-wr8900800e",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Yellow",
 "cans": null,
@@ -9454,7 +9499,7 @@
 "source": "cortapadel",
 "kind": "retailer",
 "page": "https://cortapadel.com/products/wilson-x3-performance-padel-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -9562,21 +9607,21 @@
 "text": "Wilson X3 Performance Padel Balls – Consistent Bounce & Control The Wilson X3 Performance Padel Balls are built for players who want reliable bounce, excellent control, and long-lasting playability.",
 "source": "cortapadel",
 "url": "https://cortapadel.com/products/wilson-x3-performance-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Ideal for technical players Durability Designed for Regular Play Durability is a highlight of the Wilson X3 Performance Padel Balls.",
 "source": "cortapadel",
 "url": "https://cortapadel.com/products/wilson-x3-performance-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Durability benefits:",
 "source": "cortapadel",
 "url": "https://cortapadel.com/products/wilson-x3-performance-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -9590,7 +9635,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://cortapadel.com/products/wilson-x3-performance-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "1 Pack",
 "cans": 1,
@@ -9608,7 +9653,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://cortapadel.com/products/wilson-x3-performance-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "4 Pack",
 "cans": 4,
@@ -9626,7 +9671,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://cortapadel.com/products/wilson-x3-performance-padel-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "24 Pack",
 "cans": 24,
@@ -9662,49 +9707,49 @@
 "source": "wilson",
 "kind": "brand",
 "page": "https://www.wilson.com/en-gb/products/premier-padel-ball-wr8908400",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PremierPadelBox.jpg?v=1781621584",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/wilson-premier-padel-balls-6-dozen-box",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PremierPadelDozen.jpg?v=1724324576",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/wilson-premier-padel-balls-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/WR8908401_0_Premier_Padel_3Ball_Can_Silver_Yellow.png.high-res.jpg?v=1724324388",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/wilson-premier-padel-balls-3-ball-can",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/10392.jpg?v=1731058926",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-3-pack-9-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/10391.jpg?v=1731062867",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/wilson-premier-24-tubes-of-3-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/10390.jpg?v=1725951130",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-tin",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -9712,7 +9757,7 @@
 "value": "pressurised",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-3-pack-9-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -9727,7 +9772,7 @@
 "value": "slow",
 "source": "wilson",
 "url": "https://www.wilson.com/en-gb/products/premier-padel-ball-wr8908400",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "The Wilson Premier Padel ball features a core optimized for faster conditions"
 },
@@ -9758,7 +9803,7 @@
 ],
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-tin",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Can of 3 Wilson Padel Premier balls The can of 3 Wilson Padel Premier balls is the official ball of the Premier Padel ci | The official ball of Premier Padel, it's engineered for a blend of playability and consistency. | The official ball o"
 },
@@ -9766,7 +9811,7 @@
 "value": "Dura-Weave",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-tin",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "new Dura-Weave Felt"
 },
@@ -9774,7 +9819,7 @@
 "value": "pressurised rubber",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-3-pack-9-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -9782,7 +9827,7 @@
 "value": "high",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-tin",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "specifically designed to slow the game on fast surfaces, at high altitudes or in warm, humid climates, o"
 },
@@ -9790,7 +9835,7 @@
 "value": "The Wilson Premier Padel ball features a core optimized for faster conditions, plus enhances durability and consistency for pro-level control at any level of play",
 "source": "wilson",
 "url": "https://www.wilson.com/en-gb/products/premier-padel-ball-wr8908400",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "The Wilson Premier Padel ball features a core optimized for faster conditions, plus enhances durability and consistency for pro-level control at any level of pl",
 "conflict": [
@@ -9810,7 +9855,7 @@
 "value": 3,
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-3-pack-9-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Wilson Premier pack of 3 cans with 3 padel balls each"
 },
@@ -9834,63 +9879,63 @@
 "text": "The Wilson Premier Padel ball features a core optimized for faster conditions, plus enhances durability and consistency for pro-level control at any level of play.",
 "source": "wilson",
 "url": "https://www.wilson.com/en-gb/products/premier-padel-ball-wr8908400",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published"
 },
 {
 "text": "Wilson PREMIER padel balls: speed, lively bounce and durability for every point The Wilson PREMIER padel balls from Wilson are designed to deliver a fast game, a lively bounce and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-3-pack-9-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "They come in a pack of 3 tubes with 3 balls each (9 balls in total), suitable for players of varying levels who want dynamism, precision and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-3-pack-9-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "High-quality felt: durability and grip The high-quality felt cover gives good grip on the padel racket and high resistance to wear, extending the useful life of the balls and maintaining their performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-3-pack-9-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Wilson Cajon PREMIER padel balls: speed, lively bounce and durability for every point The Wilson Cajon PREMIER padel balls are padel balls from Wilson designed to deliver a fast game, a lively bounce and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "They come in a box of 24 cans with 3 balls each (72 balls in total), intended for players taking part in a range of padel sessions who seek dynamism, precision and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "The new Dura-Weave Felt provides excellent durability and a consistent response shot after shot, while the HiVis colours improve ball visibility on court.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-tin",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Buying the can of 3 Wilson Padel Premier balls guarantees a pressurised ball, ready to play from the first point, with the new Dura-Weave Felt and HiVis colours that provide durability and visibility.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-tin",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "With an excellent feel and long lifespan, these 3 Wilson balls resist rally after rally, maintaining a consistent bounce throughout the match without abruptly speeding up the game.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-tin",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -9904,7 +9949,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/wilson-premier-padel-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -9922,7 +9967,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/wilson-premier-padel-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -9940,7 +9985,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 24,
@@ -9958,7 +10003,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/wilson-premier-padel-balls-3-ball-can",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -9976,7 +10021,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-3-pack-9-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 3,
@@ -9994,7 +10039,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-3-ball-tin",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": null,
@@ -10012,7 +10057,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://www.wilson.com/en-gb/products/premier-padel-ball-wr8908400",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Yellow / White",
 "cans": null,
@@ -10050,49 +10095,49 @@
 "source": "wilson",
 "kind": "brand",
 "page": "https://www.wilson.com/en-gb/products/premier-padel-speed-ball-wr8908500",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PremierPadelSpeedBox.jpg?v=1781621705",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/wilson-premier-padel-speed-balls-6-dozen-box",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/PremierPadelSpeenDozen.png?v=1738082494",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/wilson-premier-padel-speed-balls-dozen",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0693/3849/7281/files/WR8908501_0_Premier_Padel_3Ball_Can_Gold_Yellow.png.high-res.jpg?v=1738082121",
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/wilson-premier-padel-speed-balls-3-ball-can",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/10345.jpg?v=1729668638",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/pack-of-3-tubes-of-3-wilson-premier-padel-speed-balls-9-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/wilson_87b68734-95db-4319-9511-4ca92b6e45ac.jpg?v=1731596893",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/wilson-premier-padel-speed-24-tubes-of-3-balls",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 },
 {
 "src": "https://cdn.shopify.com/s/files/1/0646/3671/5163/files/10301.jpg?v=1725951119",
 "source": "padelmarket",
 "kind": "retailer",
 "page": "https://padelmarket.com/en-gb/products/wilson-premier-padel-speed-3-ball-set",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -10100,7 +10145,7 @@
 "value": "pressurised",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/pack-of-3-tubes-of-3-wilson-premier-padel-speed-balls-9-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -10115,7 +10160,7 @@
 "value": "fast",
 "source": "wilson",
 "url": "https://www.wilson.com/en-gb/products/premier-padel-speed-ball-wr8908500",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "The Wilson Premier Padel ball features a core optimized for slower conditions"
 },
@@ -10146,7 +10191,7 @@
 ],
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/wilson-premier-padel-speed-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "The official ball of Premier Padel, it's engineered for an ideal blend of playability and consistency. | The official ball of Premier Padel, it's engineered for an ideal blend of playability and consistency. | The official ball of Premier P"
 },
@@ -10154,7 +10199,7 @@
 "value": "Dura-Weave",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-speed-3-ball-set",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Material: Dura-Weave felt"
 },
@@ -10162,7 +10207,7 @@
 "value": "pressurised rubber",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/pack-of-3-tubes-of-3-wilson-premier-padel-speed-balls-9-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Core: Pressurised rubber"
 },
@@ -10170,7 +10215,7 @@
 "value": "low",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-speed-3-ball-set",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Their core, optimised for slow surfaces, cold climates and low altitudes, makes them a versatile optio"
 },
@@ -10178,7 +10223,7 @@
 "value": "The Wilson Premier Padel ball features a core optimized for slower conditions, so players at every level can enjoy a more lively game and faster play",
 "source": "wilson",
 "url": "https://www.wilson.com/en-gb/products/premier-padel-speed-ball-wr8908500",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "published",
 "raw": "The Wilson Premier Padel ball features a core optimized for slower conditions, so players at every level can enjoy a more lively game and faster play",
 "conflict": [
@@ -10198,7 +10243,7 @@
 "value": 3,
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/pack-of-3-tubes-of-3-wilson-premier-padel-speed-balls-9-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Pack of 3 Cans with 3 Wilson Premier Speed Padel Balls"
 },
@@ -10222,56 +10267,56 @@
 "text": "Wilson PREMIER Speed padel balls: speed, lively bounce and durability for every point The Wilson PREMIER Speed padel balls are padel balls from Wilson designed to deliver fast play, a lively bounce and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/pack-of-3-tubes-of-3-wilson-premier-padel-speed-balls-9-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "They come in a pack of 3 cans with 3 balls in each (9 padel balls in total), aimed at players taking part in regular training and casual matches who seek dynamism, precision and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/pack-of-3-tubes-of-3-wilson-premier-padel-speed-balls-9-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "High-quality felt: durability and grip The high-quality felt cover gives good grip on the padel racket and high resistance to wear, extending the life of the balls and maintaining their performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/pack-of-3-tubes-of-3-wilson-premier-padel-speed-balls-9-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Wilson Cajon PREMIER Speed padel balls: speed, lively bounce and durability for every point The Wilson Cajon PREMIER Speed padel balls are padel balls from Wilson designed to deliver fast play, a lively bounce and consistent performance match after match.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-speed-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "They come in a pack of 24 cans with 3 padel balls each (72 padel balls in total), intended for players at any level who want dynamism, precision and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-speed-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "It is a material specifically engineered to provide a firm and resilient outer covering around the core, ensuring superior durability and an optimal response on impact with the racket and the court surface.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-speed-3-ball-set",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "Premium Materials and Durability The selection of materials used in the construction of these padel balls is fundamental to ensuring a long service life and consistent playability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-speed-3-ball-set",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 },
 {
 "text": "This tube of 3 Wilson Premier Padel Speed balls is designed especially for: Padel players looking for maximum pace, control and durability.",
 "source": "padelmarket",
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-speed-3-ball-set",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -10285,7 +10330,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-speed-24-tubes-of-3-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 24,
@@ -10303,7 +10348,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/wilson-premier-padel-speed-balls-6-dozen-box",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -10321,7 +10366,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/wilson-premier-padel-speed-balls-dozen",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": null,
@@ -10339,7 +10384,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://pdhsports.com/products/wilson-premier-padel-speed-balls-3-ball-can",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
@@ -10357,7 +10402,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/wilson-premier-padel-speed-3-ball-set",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": 3,
@@ -10375,7 +10420,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://www.wilson.com/en-gb/products/premier-padel-speed-ball-wr8908500",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": "Yellow / White",
 "cans": null,
@@ -10393,7 +10438,7 @@
 "currency": "GBP",
 "inStock": true,
 "url": "https://padelmarket.com/en-gb/products/pack-of-3-tubes-of-3-wilson-premier-padel-speed-balls-9-balls",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "ES",
 "pack": null,
 "cans": null,
@@ -10425,7 +10470,7 @@
 "source": "pdhsports",
 "kind": "retailer",
 "page": "https://pdhsports.com/products/wilson-x3-speed-padel-ball-3-ball-tube",
-"checked": "2026-12-02"
+"checked": "2026-12-07"
 }
 ],
 "specs": {
@@ -10447,7 +10492,7 @@
 "value": "fast",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/wilson-x3-speed-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "model name: Wilson X3 Speed Padel Ball 3 Ball Tube"
 },
@@ -10504,7 +10549,7 @@
 "value": "Ideal for slower court surfaces, the X3 Speed features a premium woven felt and a resilient core for an excellen",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/wilson-x3-speed-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Ideal for slower court surfaces, the X3 Speed features a premium woven felt and a resilient core for an excellen"
 },
@@ -10512,7 +10557,7 @@
 "value": 3,
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/wilson-x3-speed-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer",
 "raw": "Wilson X3 Speed Padel Ball 3 Ball Tube"
 },
@@ -10536,7 +10581,7 @@
 "text": "Engineered for the best blend of consistency, durability and playability, Wilson's X3 series elevates expectations for padel ball performance.",
 "source": "pdhsports",
 "url": "https://pdhsports.com/products/wilson-x3-speed-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "confidence": "retailer"
 }
 ],
@@ -10550,7 +10595,7 @@
 "currency": "GBP",
 "inStock": false,
 "url": "https://pdhsports.com/products/wilson-x3-speed-padel-ball-3-ball-tube",
-"checked": "2026-12-02",
+"checked": "2026-12-07",
 "shipsFrom": "UK",
 "pack": null,
 "cans": 1,
