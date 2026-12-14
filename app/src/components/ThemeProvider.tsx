@@ -24,27 +24,25 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [resolved, setResolved] = useState<"light" | "dark">("light");
 
   useEffect(() => {
-    const stored = window.localStorage.getItem("rb-theme") as ThemeChoice | null;
-    const initial: ThemeChoice =
-      stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
-    setThemeState(initial);
+    setResolved(document.documentElement.classList.contains("dark") ? "dark" : "light");
+    try {
+      const stored = window.localStorage.getItem("rb-theme");
+      if (stored === "dark" || stored === "light") setThemeState(stored);
+    } catch {
+      // The initial script used the system preference.
+    }
+  }, []);
 
+  useEffect(() => {
+    if (theme !== "system") return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const apply = (choice: ThemeChoice) => {
-      const isDark = choice === "dark" || (choice === "system" && media.matches);
-      document.documentElement.classList.toggle("dark", isDark);
-      document.documentElement.style.colorScheme = isDark ? "dark" : "light";
-      setResolved(isDark ? "dark" : "light");
-    };
-
-    apply(initial);
     const onMediaChange = () => {
-      const current = (window.localStorage.getItem("rb-theme") as ThemeChoice | null) ?? "system";
-      if (current === "system") apply("system");
+      document.documentElement.classList.toggle("dark", media.matches);
+      setResolved(media.matches ? "dark" : "light");
     };
     media.addEventListener("change", onMediaChange);
     return () => media.removeEventListener("change", onMediaChange);
-  }, []);
+  }, [theme]);
 
   const setTheme = (next: ThemeChoice) => {
     setThemeState(next);
@@ -56,7 +54,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const mediaDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const isDark = next === "dark" || (next === "system" && mediaDark);
     document.documentElement.classList.toggle("dark", isDark);
-    document.documentElement.style.colorScheme = isDark ? "dark" : "light";
     setResolved(isDark ? "dark" : "light");
   };
 

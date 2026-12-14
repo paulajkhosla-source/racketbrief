@@ -187,6 +187,15 @@ describe("upgrade slugs and the sitemap pair set", () => {
   const pairs = buildUpgradePairs(all);
   const ids = new Set(all.map((r) => r.id));
 
+  it("lists the Oxdog 2026 to 2027 successor exactly when both IDs exist", () => {
+    const slug = "oxdog-ultimate-pro-light-2026-vs-oxdog-ultimate-pro-light-2027";
+    const [y, x] = slug.split("-vs-");
+    expect(pairs.filter((p) => p.slug === slug)).toMatchObject(ids.has(y) && ids.has(x) ? [
+      { kind: "successor", y: { id: y, year: 2026 }, x: { id: x, year: 2027 } },
+    ] : []);
+    expect(pairs.some((p) => p.slug === `${x}-vs-${y}`)).toBe(false);
+  });
+
   it("parses y-vs-x and rejects malformed slugs", () => {
     expect(parseUpgradeSlug("a-vs-b")).toEqual(["a", "b"]);
     expect(parseUpgradeSlug("a-vs-")).toBeNull();

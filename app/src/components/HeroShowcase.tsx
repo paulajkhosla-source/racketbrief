@@ -1,12 +1,11 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   AnimatePresence,
   motion,
   useMotionValue,
-  useReducedMotion,
   useSpring,
   useTransform,
 } from "motion/react";
@@ -24,7 +23,15 @@ export function HeroShowcase({
 }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
+  // Render the same still controls on the server and during hydration.
+  const [prefersReduced, setPrefersReduced] = useState(true);
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setPrefersReduced(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
 
   const px = useMotionValue(0);
   const py = useMotionValue(0);
@@ -78,6 +85,7 @@ export function HeroShowcase({
         {/* Floating large hero product photo */}
         <div className="relative z-10 my-3 flex h-[220px] sm:h-[300px] w-full items-center justify-center">
           <motion.div
+            className="motion-reduce:transform-none!"
             style={
               prefersReduced
                 ? undefined
@@ -90,12 +98,12 @@ export function HeroShowcase({
                   }
             }
           >
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={active.id}
-                initial={{ opacity: 0, scale: 0.94, rotate: -4 }}
+                initial={prefersReduced ? false : { opacity: 0, scale: 0.94, rotate: -4 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                exit={{ opacity: 0, scale: 0.94, rotate: 4 }}
+                exit={prefersReduced ? undefined : { opacity: 0, scale: 0.94, rotate: 4 }}
                 transition={{ type: "spring", stiffness: 260, damping: 24 }}
               >
                 <Link
@@ -170,10 +178,10 @@ export function HeroShowcase({
                 whileHover={prefersReduced ? undefined : { y: -8, rotate: 0, scale: 1.05 }}
                 whileTap={prefersReduced ? undefined : { scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                className={`relative flex flex-1 flex-col items-center rounded-2xl border p-2 sm:p-2.5 text-center transition-colors cursor-pointer ${
+                className={`relative flex min-w-0 flex-1 flex-col items-center rounded-2xl border p-2 sm:p-2.5 text-center transition-colors cursor-pointer motion-reduce:transform-none! ${
                   isActive
                     ? "z-20 border-[var(--volt)] bg-[var(--bg-elevated)] shadow-[0_8px_24px_-8px_rgba(196,248,42,0.35)]"
-                    : "z-10 border-[var(--border-strong)] bg-[var(--bg-elevated)]/75 opacity-85 hover:opacity-100"
+                    : "z-10 border-[var(--border-strong)] bg-[var(--bg-elevated)] hover:border-[var(--ink-muted)]"
                 }`}
               >
                 <RacketPhoto

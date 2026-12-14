@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
+import { oxdogUpgradeRedirects } from "./src/lib/oxdogUpgrade";
 
 const workspaceRoot = path.resolve(__dirname, "..");
 
@@ -18,6 +20,9 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   async redirects() {
+    // Only a refreshed full catalogue can establish a permanent removal.
+    const file = path.join(workspaceRoot, "data/catalogue/rackets.json");
+    const oxdog = existsSync(file) ? oxdogUpgradeRedirects(JSON.parse(readFileSync(file, "utf8"))) : [];
     return [
       {
         source: "/:path((?!_vercel|google[0-9a-f]+\\.html).*)",
@@ -25,6 +30,7 @@ const nextConfig: NextConfig = {
         destination: "https://racketbrief.xyz/:path",
         permanent: true,
       },
+      ...oxdog,
     ];
   },
   // Dynamic routes (/results, /compare, /find) read the catalogue JSON at request time.

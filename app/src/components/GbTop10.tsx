@@ -26,11 +26,11 @@ function Row({ p, category }: { p: GbDisplayPlayer; category: Tab }) {
     <li
       data-testid="gb-top10-row"
       data-kind={label.kind}
-      className={`flex items-start gap-3 border-t border-[var(--border)] px-4 py-3.5 first:border-t-0 sm:items-center sm:px-6 sm:py-4 ${label.kind === "model" ? "" : "opacity-80"}`}
+      className={`flex items-start gap-3 border-t border-[var(--border)] px-4 py-3.5 first:border-t-0 sm:items-center sm:px-6 sm:py-4 ${label.kind === "model" ? "" : "opacity-90"}`}
     >
       <span
         data-testid="gb-top10-rank"
-        className="font-mono-num mt-0.5 w-9 shrink-0 text-right text-sm font-extrabold text-[var(--ink-faint)] sm:mt-0"
+        className="font-mono-num mt-0.5 w-9 shrink-0 text-right text-sm font-extrabold text-[var(--ink-muted)] sm:mt-0"
       >
         {rankTag(category, p.rank)}
       </span>
@@ -41,7 +41,7 @@ function Row({ p, category }: { p: GbDisplayPlayer; category: Tab }) {
             <Link
               href={`/rackets/${p.catalogueId}`}
               data-testid="gb-top10-racket-link"
-              className="font-medium text-[var(--accent)] hover:underline"
+              className="font-medium text-[var(--accent)] underline underline-offset-2"
             >
               {label.text}
               {p.linkNote ? <span className="font-normal text-[var(--ink-muted)]"> ({p.linkNote})</span> : null}
@@ -52,7 +52,10 @@ function Row({ p, category }: { p: GbDisplayPlayer; category: Tab }) {
             </span>
           )}
           {conf ? (
-            <span className="ml-2 rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-1.5 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-[var(--ink-muted)]">
+            <span
+              data-testid="gb-top10-confidence"
+              className="ml-2 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-1.5 py-0.5 align-middle text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]"
+            >
               {conf}
             </span>
           ) : null}
@@ -116,7 +119,7 @@ export function GbTop10({ men, women, rankingDateLabel, rankingSourceUrl, basis 
 
       <p className="mt-1 text-xs text-[var(--ink-muted)]" data-testid="gb-top10-note">
         Rankings: GB ranking (FIP), as of {rankingDateLabel}.{" "}
-        <a href={rankingSourceUrl} rel="noopener noreferrer" className="font-medium text-[var(--accent)] hover:underline">
+        <a href={rankingSourceUrl} rel="noopener noreferrer" className="font-medium text-[var(--accent)] underline underline-offset-2">
           Ranking source
         </a>
       </p>
@@ -135,7 +138,7 @@ export function GbTop10({ men, women, rankingDateLabel, rankingSourceUrl, basis 
                 <li key={p.rank}>
                   <span className="font-mono-num">{rankTag(t.key, p.rank)}</span> {p.player}:{" "}
                   {p.sourceLabel ? <>{p.sourceLabel}; model page: </> : null}
-                  <a href={p.sourceUrl} rel="noopener noreferrer" className="text-[var(--accent)] hover:underline">
+                  <a href={p.sourceUrl} rel="noopener noreferrer" className="text-[var(--accent)] underline underline-offset-2">
                     source
                   </a>{" "}
                   ({formatShort(p.sourceDate)}, checked {formatShort(p.checked)})

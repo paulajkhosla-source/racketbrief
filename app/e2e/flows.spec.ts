@@ -48,6 +48,36 @@ test.describe("RacketBrief core UK padel flows", () => {
     ).toBeVisible();
   });
 
+  test("the skip link and compact navigation work by keyboard without moving the page", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    const main = page.getByRole("main");
+    await expect(main).toBeFocused();
+    await expect(page.locator("html")).toHaveCSS("scroll-behavior", "auto");
+
+    const header = page.getByRole("banner");
+    const menu = page.getByRole("navigation", { name: "Mobile navigation" });
+    for (const width of [320, 768]) {
+      await page.setViewportSize({ width, height: 568 });
+      const toggle = header.getByRole("button", { name: /menu/i });
+      await toggle.focus();
+      const before = await main.boundingBox();
+      await page.keyboard.press("Enter");
+      await expect(menu).toBeVisible();
+      await expect(header).toHaveCSS("height", "64px");
+      expect((await main.boundingBox())!.y).toBe(before!.y);
+      await page.keyboard.press("Tab");
+      await expect(menu.getByRole("link", { name: "Finder" })).toBeFocused();
+      await page.keyboard.press("Escape");
+      await expect(menu).toBeHidden();
+      await expect(toggle).toBeFocused();
+      await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    }
+  });
+
   test("Find my racket scrolls to the four options, and the upgrade quiz card still opens the quiz", async ({
     page,
   }) => {

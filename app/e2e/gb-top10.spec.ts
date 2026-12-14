@@ -60,6 +60,41 @@ test.describe("Homepage: What GB's top players use", () => {
     expect(await op(brandRow)).toBeLessThan(await op(modelRow));
   });
 
+  test("ranks and confidence labels retain 4.5:1 contrast after row opacity in both themes", async ({ page }) => {
+    await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+    await page.goto("/");
+    for (const theme of ["light", "dark"]) {
+      if (theme === "dark") await page.getByRole("button", { name: "Switch to dark theme" }).click();
+      await expect(page.locator("html")).toHaveCSS("color-scheme", theme);
+      for (const name of ["Men", "Women"]) {
+        await page.getByRole("tab", { name, exact: true }).click();
+        const panel = page.getByRole("tabpanel", { name, exact: true });
+        await expect(panel.getByTestId("gb-top10-confidence").first()).toBeVisible();
+        const ratios = await panel.evaluate((card) => {
+          const rgb = (colour: string) => colour.match(/[\d.]+/g)!.map(Number);
+          const surface = rgb(getComputedStyle(card).backgroundColor);
+          // Composite each opaque text or badge colour onto the card before computing luminance.
+          const luminance = (colour: number[], opacity: number) => {
+            const [r, g, b] = surface.map((base, i) => {
+              const c = (colour[i] * opacity + base * (1 - opacity)) / 255;
+              return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+            });
+            return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+          };
+          return [...card.querySelectorAll('[data-testid="gb-top10-rank"], [data-testid="gb-top10-confidence"]')].map((label) => {
+            const opacity = Number(getComputedStyle(label.closest("li")!).opacity);
+            const style = getComputedStyle(label);
+            const bg = rgb(style.backgroundColor);
+            const a = luminance(rgb(style.color), opacity);
+            const b = luminance(bg[3] === 0 ? surface : bg, opacity);
+            return { text: label.textContent, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
+          });
+        });
+        for (const { text, ratio } of ratios) expect(ratio, `${theme} ${name} ${text}`).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+
   test("racket links go to RacketBrief racket pages that resolve", async ({ page, request }) => {
     await page.goto("/");
     const expected = [...gb.men, ...gb.women].filter((p) => p.catalogueId).map((p) => `/rackets/${p.catalogueId}`);

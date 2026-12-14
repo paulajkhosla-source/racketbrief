@@ -11,11 +11,11 @@ export function SiteFooter() {
   return (
     <footer className="no-print mt-20 border-t border-[var(--border)] bg-[var(--bg-elevated)]">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-6 space-y-3.5">
-            <Link href="/" className="inline-flex items-center gap-2.5">
+        <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="space-y-4 sm:col-span-2 lg:col-span-6">
+            <Link href="/" className="inline-flex min-h-11 items-center gap-2.5 rounded-lg">
               <BrandMark className="h-8 w-8" />
-              <span className="font-display text-lg font-bold text-[var(--ink)]">RacketBrief</span>
+              <span className="font-display text-xl font-extrabold text-[var(--ink)]">RacketBrief</span>
             </Link>
             <p className="max-w-md text-sm leading-relaxed text-[var(--ink-muted)]">
               Prices are a dated snapshot from public retailer pages. Specs come from brand and
@@ -26,7 +26,7 @@ export function SiteFooter() {
               {report.rackets} rackets · {report.brands} brands · {report.sourcesCount} public{" "}
               {report.sourcesCount === 1 ? "source" : "sources"} ({report.sourceListings} listings).
             </p>
-            <p className="text-xs leading-relaxed text-[var(--ink-faint)]">
+            <p className="max-w-[65ch] text-sm leading-relaxed text-[var(--ink-muted)]">
               Some UK shops are not included because their terms don&apos;t allow automated
               collection. Independent UK padel guide: rules choose, nothing is paid placement.
               RacketBrief itself sets no cookies; shops you click through to may set their own.
@@ -34,11 +34,11 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-faint)]">
+          <div className="space-y-2 lg:col-span-3">
+            <h2 className="border-b border-[var(--border)] pb-3 text-sm font-bold text-[var(--ink)]">
               Find &amp; browse
             </h2>
-            <ul className="space-y-2 text-sm">
+            <ul className="text-sm [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline [&_a]:underline-offset-4">
               <li>
                 <Link href="/find/first" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
                   Buying my first racket
@@ -97,11 +97,11 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="md:col-span-3 space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ink-faint)]">
+          <div className="space-y-2 lg:col-span-3">
+            <h2 className="border-b border-[var(--border)] pb-3 text-sm font-bold text-[var(--ink)]">
               Transparency
             </h2>
-            <ul className="space-y-2 text-sm">
+            <ul className="text-sm [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline [&_a]:underline-offset-4">
               <li>
                 <Link href="/how-we-rank" className="text-[var(--ink-muted)] hover:text-[var(--ink)]">
                   How we rank &amp; feel model

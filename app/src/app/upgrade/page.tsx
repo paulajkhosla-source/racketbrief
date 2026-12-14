@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getSlimCatalogue } from "@/lib/catalogue";
+import { OXDOG_UPGRADE_SLUG } from "@/lib/oxdogUpgrade";
 import { getUpgradePairs } from "@/lib/seo";
 import { pageMetadata } from "@/lib/site";
 import { racketName } from "@/lib/jsonld";
@@ -23,7 +24,11 @@ export default async function UpgradeIndexPage({ searchParams }: { searchParams:
   const slim = getSlimCatalogue();
   const ids = new Set(slim.items.map((r) => r.id));
   const y = one(sp.y), x = one(sp.x);
-  const popular = getUpgradePairs().slice(0, 12);
+  const pairs = getUpgradePairs();
+  const popular = pairs.slice(0, 12);
+  // Keep the search landing page linked even when it falls outside the first twelve.
+  const oxdog = pairs.find((p) => p.slug === OXDOG_UPGRADE_SLUG);
+  if (oxdog && !popular.includes(oxdog)) popular.push(oxdog);
 
   return (
     <div className="court-mesh min-h-[calc(100dvh-4rem)]">

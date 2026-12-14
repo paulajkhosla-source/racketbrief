@@ -1,13 +1,14 @@
 import { test, expect, type Page } from "@playwright/test";
 import fs from "node:fs";
 import path from "node:path";
+import type { Racket } from "../../engine/types";
+import { upgradeCheck } from "../../engine/upgrade";
 
 const ORIGIN = "https://racketbrief.xyz";
 
-interface R { id: string; brand: string; model: string; audience: string; specs: Record<string, { value: unknown }> }
-const rackets: R[] = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../data/catalogue/rackets.json"), "utf8")).rackets;
+const rackets: Racket[] = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../../data/catalogue/rackets.json"), "utf8")).rackets;
 const adults = rackets.filter((r) => r.audience !== "junior");
-const has = (r: R, k: string) => r.specs[k]?.value != null;
+const has = (r: Racket, k: keyof Racket["specs"]) => r.specs[k]?.value != null;
 
 async function sitemapUpgradeSlugs(page: Page): Promise<string[]> {
   const xml = await (await page.request.get("/sitemap.xml")).text();
@@ -17,6 +18,81 @@ async function jsonLd(page: Page): Promise<Record<string, any>[]> {
   const raw = await page.locator('script[type="application/ld+json"]').allTextContents();
   return raw.flatMap((t) => { const p = JSON.parse(t); return Array.isArray(p) ? p : [p]; });
 }
+
+test.describe("Oxdog search landing page without JavaScript", () => {
+  // Ask Next to send the metadata in the initial head, including on the dev server.
+  test.use({ javaScriptEnabled: false, userAgent: "Google-InspectionTool/1.0" });
+  const pairPath = "/upgrade/oxdog-ultimate-pro-light-2026-vs-oxdog-ultimate-pro-light-2027";
+  const url = ORIGIN + pairPath;
+  const [y, x] = pairPath.slice("/upgrade/".length).split("-vs-");
+  const older = rackets.find((r) => r.id === y);
+  const newer = rackets.find((r) => r.id === x);
+
+  if (!older || !newer) {
+    const remaining = older ?? newer;
+    const destination = remaining ? `/rackets/${remaining.id}` : "/upgrade";
+    test("returns a direct 301 to a working replacement after removal", async ({ request }) => {
+      const response = await request.get(pairPath, { maxRedirects: 0 });
+      expect(response.status()).toBe(301);
+      expect(response.headers().location).toBe(destination);
+      expect((await request.get(destination, { maxRedirects: 0 })).status()).toBe(200);
+    });
+
+    test("omits the retired comparison from the sitemap and picker", async ({ page }) => {
+      const slugs = await sitemapUpgradeSlugs(page);
+      expect(slugs).not.toContain(`${y}-vs-${x}`);
+      expect(slugs).not.toContain(`${x}-vs-${y}`);
+      await page.goto("/upgrade");
+      await expect(page.locator(`a[href="${pairPath}"]`)).toHaveCount(0);
+    });
+    return;
+  }
+
+  test("returns an indexable 200 with the ordered comparison in HTML", async ({ page }) => {
+    const response = await page.request.get(pairPath, { maxRedirects: 0 });
+    expect(response.status()).toBe(200);
+    expect(response.headers().location).toBeUndefined();
+    expect(response.headers()["x-robots-tag"] ?? "").not.toMatch(/\b(noindex|none)\b/i);
+    await page.goto(pairPath);
+    const robots = page.locator('meta[name="robots" i], meta[name="googlebot" i]');
+    for (const tag of await robots.all()) {
+      expect((await tag.getAttribute("content")) ?? "").not.toMatch(/\b(noindex|none)\b/i);
+    }
+
+    const names = "Oxdog Ultimate Pro Light 2026 to Oxdog Ultimate Pro Light 2027";
+    await expect(page).toHaveTitle(`${names}: Worth the Upgrade? · RacketBrief`);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", url);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute("content", url);
+    const crumbs = (await jsonLd(page)).find((d) => d["@type"] === "BreadcrumbList");
+    expect(crumbs?.itemListElement.at(-1)).toMatchObject({ name: names, item: url });
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Oxdog Ultimate Pro Light 2026.*Oxdog Ultimate Pro Light 2027/);
+    const links = page.getByRole("region", { name: "The two rackets" }).getByRole("link");
+    await expect(links.nth(0)).toHaveAttribute("href", `/rackets/${y}`);
+    await expect(links.nth(1)).toHaveAttribute("href", `/rackets/${x}`);
+
+    const verdict = upgradeCheck(older, newer);
+    await expect(page.getByTestId("verdict-headline")).toBeVisible();
+    await expect(page.getByTestId("verdict-headline")).toHaveText(verdict.headline);
+    if (verdict.armNote) await expect(page.getByTestId("arm-note")).toContainText(verdict.armNote);
+    if (verdict.limitedNote) await expect(page.getByTestId("limited-note")).toHaveText(verdict.limitedNote);
+    const table = page.getByTestId("diff-table");
+    await expect(table.getByRole("rowheader")).toHaveCount(9);
+    for (const row of verdict.rows) {
+      await expect(table.getByTestId(`row-${row.key}`).getByRole("cell")).toHaveText([row.y, row.x, /\S/]);
+    }
+  });
+
+  test("is listed once in the sitemap and linked from the picker and both rackets", async ({ page }) => {
+    const xml = await (await page.request.get("/sitemap.xml")).text();
+    const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+    expect(urls.filter((loc) => loc === url)).toEqual([url]);
+    expect(urls).not.toContain(`${ORIGIN}/upgrade/${x}-vs-${y}`);
+    for (const source of ["/upgrade", `/rackets/${y}`, `/rackets/${x}`]) {
+      await page.goto(source);
+      await expect(page.locator(`a[href="${pairPath}"]`)).toBeVisible();
+    }
+  });
+});
 
 test.describe("Upgrade check", () => {
   test("picker: search both rackets, then see the verdict page", async ({ page }) => {

@@ -137,14 +137,14 @@ export default function HomePage() {
     <div className="court-mesh relative">
       {/* Hero */}
       <section className="relative z-10 mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 sm:pb-16 sm:pt-16">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="space-y-5 lg:col-span-7 sm:space-y-7">
             <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--ink-muted)] sm:text-xs">
               <span className="h-2 w-2 rounded-full bg-[var(--volt)] ring-2 ring-[var(--volt)]/30" aria-hidden="true" />
               Independent UK padel guide
             </p>
 
-            <h1 className="font-display text-[2.75rem] font-extrabold leading-[0.92] tracking-[-0.045em] text-[var(--ink)] sm:text-7xl lg:text-[clamp(4rem,6vw,6rem)]">
+            <h1 className="font-display text-[2.625rem] font-extrabold leading-[0.98] tracking-[-0.05em] text-[var(--ink)] min-[350px]:text-[2.75rem] min-[350px]:tracking-[-0.045em] sm:text-7xl lg:text-[clamp(4rem,6vw,6rem)]">
               Find the right padel racket in{" "}
               <span className="relative inline-block">
                 <span className="relative z-10">plain English.</span>

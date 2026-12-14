@@ -1,10 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
-import { Menu, Moon, Scale, Sun, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { useCompare } from "./CompareProvider";
 
@@ -17,13 +16,13 @@ export function BrandMark({ className = "h-8 w-8" }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      <rect width="40" height="40" rx="11" className="fill-[#0A1628] dark:fill-[#14213B]" />
+      <rect width="40" height="40" rx="8" className="fill-[#0A1628] dark:fill-[var(--bg-subtle)]" />
       <rect
         x="0.75"
         y="0.75"
         width="38.5"
         height="38.5"
-        rx="10.25"
+        rx="7.25"
         stroke="currentColor"
         strokeOpacity="0.14"
         strokeWidth="1.5"
@@ -65,23 +64,61 @@ export function SiteHeader() {
   const { resolved, toggle } = useTheme();
   const { items } = useCompare();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   const compareHref =
     items.length > 0
       ? `/compare?ids=${encodeURIComponent(items.map((i) => i.id).join(","))}`
       : "/compare";
 
+  const links = NAV_LINKS.map((item) => {
+    const compare = item.href === "/compare";
+    const active = pathname === item.matchPrefix || pathname.startsWith(`${item.matchPrefix}/`);
+    return (
+      <Link
+        key={item.href}
+        href={compare ? compareHref : item.href}
+        aria-current={active ? (pathname === item.href ? "page" : "location") : undefined}
+        onClick={() => setMobileOpen(false)}
+        className={`flex min-h-11 items-center justify-between gap-1.5 whitespace-nowrap px-3 py-2 font-medium hover:text-[var(--ink)] xl:px-2.5 xl:text-sm ${
+          active
+            ? "bg-[var(--bg-subtle)] text-[var(--ink)] xl:bg-transparent xl:underline xl:decoration-2 xl:underline-offset-8"
+            : "text-[var(--ink-muted)]"
+        }`}
+      >
+        {item.label}
+        {compare && (
+          // Reserve the counter space while the comparison tray restores from storage.
+          <span className="font-mono-num inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--volt)] text-xs font-bold text-[var(--volt-ink)] empty:invisible">
+            {items.length || null}
+          </span>
+        )}
+      </Link>
+    );
+  });
+
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg-glass)] backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+    <header
+      className={`no-print sticky top-0 h-16 border-b border-[var(--border)] bg-[var(--bg-elevated)] ${mobileOpen ? "z-60" : "z-40"}`}
+      onKeyDown={(event) => {
+        if (mobileOpen && event.key === "Escape") {
+          setMobileOpen(false);
+          menuButton.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setMobileOpen(false);
+      }}
+    >
+      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2.5 rounded-xl focus-visible:outline-offset-4"
+          className="inline-flex min-h-11 items-center gap-2.5 rounded-lg"
           onClick={() => setMobileOpen(false)}
         >
-          <BrandMark className="h-9 w-9 transition-transform duration-200 group-hover:scale-105" />
+          <BrandMark className="h-9 w-9" />
           <div className="flex flex-col leading-none">
-            <span className="font-display text-lg font-bold tracking-tight text-[var(--ink)]">
+            <span className="font-display text-xl font-extrabold leading-tight text-[var(--ink)]">
               RacketBrief
             </span>
             <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--ink-muted)]">
@@ -90,40 +127,8 @@ export function SiteHeader() {
           </div>
         </Link>
 
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-1">
-          {NAV_LINKS.map((item) => {
-            const href = item.href === "/compare" ? compareHref : item.href;
-            const active =
-              pathname === item.href ||
-              (item.matchPrefix && pathname.startsWith(item.matchPrefix));
-            return (
-              <Link
-                key={item.href}
-                href={href}
-                className={`relative rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
-                  active
-                    ? "text-[var(--ink)]"
-                    : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                }`}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="nav-active-pill"
-                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 -z-10 rounded-xl bg-[var(--bg-subtle)] border border-[var(--border)]"
-                  />
-                )}
-                <span className="inline-flex items-center gap-1.5">
-                  {item.label}
-                  {item.href === "/compare" && items.length > 0 && (
-                    <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-[var(--volt)] px-1.5 font-mono-num text-[11px] font-bold text-[var(--volt-ink)]">
-                      {items.length}
-                    </span>
-                  )}
-                </span>
-              </Link>
-            );
-          })}
+        <nav aria-label="Primary" className="hidden xl:flex">
+          {links}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -131,83 +136,52 @@ export function SiteHeader() {
             type="button"
             onClick={toggle}
             aria-label={resolved === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--ink)] transition hover:border-[var(--border-strong)] cursor-pointer"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-[var(--ink)] hover:bg-[var(--bg-subtle)]"
           >
             {resolved === "dark" ? (
-              <Sun className="h-4 w-4 text-[var(--volt)]" aria-hidden="true" />
+              <Sun className="h-5 w-5 text-[var(--volt)]" aria-hidden="true" />
             ) : (
-              <Moon className="h-4 w-4 text-[var(--ink)]" aria-hidden="true" />
+              <Moon className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
 
           <Link
             href="/find/first"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-[var(--volt)] px-4 py-2 text-sm font-semibold text-[var(--volt-ink)] transition hover:bg-[var(--volt-hover)]"
+            onClick={() => setMobileOpen(false)}
+            className="hidden min-h-11 items-center whitespace-nowrap rounded-lg bg-[var(--volt)] px-4 text-sm font-bold text-[var(--volt-ink)] hover:bg-[var(--volt-hover)] sm:inline-flex"
           >
             Start quiz
           </Link>
 
           <button
+            ref={menuButton}
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex md:hidden h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--ink)] cursor-pointer"
+            aria-controls="mobile-navigation"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-[var(--border-strong)] text-[var(--ink)] xl:hidden"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-[var(--border)] bg-[var(--bg-elevated)] md:hidden"
-          >
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-1 p-4">
-              {NAV_LINKS.map((item) => {
-                const href = item.href === "/compare" ? compareHref : item.href;
-                const active =
-                  pathname === item.href ||
-                  (item.matchPrefix && pathname.startsWith(item.matchPrefix));
-                return (
-                  <Link
-                    key={item.href}
-                    href={href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`flex items-center justify-between rounded-xl px-4 py-3 text-base font-medium ${
-                      active
-                        ? "bg-[var(--bg-subtle)] text-[var(--ink)]"
-                        : "text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)]"
-                    }`}
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      {item.href === "/compare" && <Scale className="h-4 w-4" aria-hidden="true" />}
-                      {item.label}
-                    </span>
-                    {item.href === "/compare" && items.length > 0 && (
-                      <span className="inline-flex h-6 min-w-6 items-center justify-center rounded-full bg-[var(--volt)] px-2 font-mono-num text-xs font-bold text-[var(--volt-ink)]">
-                        {items.length}
-                      </span>
-                    )}
-                  </Link>
-                );
-              })}
-              <Link
-                href="/disclosure"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-4 py-3 text-base font-medium text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)]"
-              >
-                Disclosure
-              </Link>
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <nav
+        id="mobile-navigation"
+        aria-label="Mobile navigation"
+        hidden={!mobileOpen}
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-y border-[var(--border)] bg-[var(--bg-elevated)] p-4 shadow-[var(--shadow-card)] xl:hidden"
+      >
+        {links}
+        <Link
+          href="/disclosure"
+          onClick={() => setMobileOpen(false)}
+          className="flex min-h-11 items-center px-3 py-2 font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"
+        >
+          Disclosure
+        </Link>
+      </nav>
     </header>
   );
 }

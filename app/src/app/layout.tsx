@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -10,24 +10,10 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
-const displayFont = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const sansFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-sans",
-  display: "swap",
-});
-
-const monoFont = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
+const displayFont = localFont({
+  src: "./fonts/bricolage-grotesque-latin.woff2",
+  weight: "200 800",
+  variable: "--font-bricolage",
   display: "swap",
 });
 
@@ -68,11 +54,17 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: [
     { media: "(prefers-color-scheme: light)", color: "#f6f5f0" },
-    { media: "(prefers-color-scheme: dark)", color: "#070d19" },
+    { media: "(prefers-color-scheme: dark)", color: "#060e1a" },
   ],
 };
 
-const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("rb-theme");var m=window.matchMedia("(prefers-color-scheme: dark)").matches;var d=s==="dark"||(s!=="light"&&m);document.documentElement.classList.toggle("dark",d);document.documentElement.style.colorScheme=d?"dark":"light";}catch(e){}})();`;
+// Apply the theme before hydration, even when storage is unavailable.
+const THEME_INIT_SCRIPT = `(function(){
+  var theme;
+  try { theme = localStorage.getItem("rb-theme"); } catch {}
+  var dark = theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.classList.toggle("dark", dark);
+})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -80,7 +72,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en-GB"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable}`}
+      className={displayFont.variable}
     >
       <head>
         {/* Impact looks for value=, which is not in React's MetaHTMLAttributes, so the prop is asserted. */}
@@ -89,7 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {...({ value: "f4524a29-27df-4ee2-9bfb-92015967267c" } as React.MetaHTMLAttributes<HTMLMetaElement>)}
         />
       </head>
-      <body className="grain-overlay flex min-h-dvh flex-col antialiased selection:bg-[var(--volt)] selection:text-[var(--volt-ink)]">
+      <body className="flex min-h-dvh flex-col antialiased selection:bg-[var(--volt)] selection:text-[var(--volt-ink)]">
         <Script id="rb-theme-init" strategy="beforeInteractive">
           {THEME_INIT_SCRIPT}
         </Script>
@@ -97,12 +89,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <CompareProvider>
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-[var(--volt)] focus:px-4 focus:py-2 focus:font-semibold focus:text-[var(--volt-ink)]"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-[var(--volt)] focus:px-4 focus:py-3 focus:font-semibold focus:text-[var(--volt-ink)]"
             >
               Skip to main content
             </a>
             <SiteHeader />
-            <main id="main-content" className="flex-1">
+            <main id="main-content" tabIndex={-1} className="flex-1 scroll-mt-16">
               {children}
             </main>
             <SiteFooter />
