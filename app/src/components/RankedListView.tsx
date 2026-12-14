@@ -8,17 +8,15 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
-  ExternalLink,
   HelpCircle,
   Search,
   X,
 } from "lucide-react";
-import type { BalanceBand, FaceMaterial, FeelScores, Shape, Surface } from "@engine/types";
+import type { BalanceBand, FaceMaterial, FeelScores, PriceSnapshot, Shape, Surface } from "@engine/types";
 import { encodeProfile, type Pick, type Profile } from "@engine/engine";
 import {
   BALANCE_SHORT,
   formatDateUk,
-  formatPriceGbp,
   formatTouch,
   formatWeight,
   SHAPE_LABEL,
@@ -29,7 +27,7 @@ import { FitDots } from "./FitDots";
 import { ConfidenceBadge, RoleBadge } from "./Badges";
 import { ConflictPopover, type ConflictEntry } from "./ConflictPopover";
 import { CompareButton } from "./CompareButton";
-import { RetailerLink, PriceDisclosure } from "./RetailerLink";
+import { RacketPriceLinks, PriceDisclosure } from "./RetailerLink";
 
 export interface RankedRow {
   rank: number;
@@ -52,14 +50,7 @@ export interface RankedRow {
   sameFamilyAsLiked: boolean;
   changeChecks: { label: string; status: boolean | null }[];
   conflicts: ConflictEntry[];
-  bestPriceGbp: number | null;
-  retailer: string | null;
-  retailerId: string | null;
-  retailerUrl: string | null;
-  priceChecked: string | null;
-  primaryRetailer: string | null;
-  primaryRetailerId: string | null;
-  primaryRetailerUrl: string | null;
+  offers: PriceSnapshot[];
 }
 
 const PAGE_SIZE = 30;
@@ -129,9 +120,7 @@ export function RankedListView({
         <h1 className="font-display text-3xl font-extrabold text-[var(--ink)] sm:text-4xl">
           All {rows.length} matching UK rackets
         </h1>
-        <PriceDisclosure
-          prices={rows.filter((r) => r.retailerUrl).map((r) => ({ url: r.retailerUrl!, retailerId: r.retailerId ?? undefined }))}
-        />
+        <PriceDisclosure prices={pageRows.flatMap((row) => row.offers)} />
         <p className="max-w-2xl text-sm text-[var(--ink-muted)]">
           Ordered strictly by engine score from highest to lowest without brand caps or family
           deduplication.{" "}
@@ -313,31 +302,7 @@ export function RankedListView({
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0 shrink-0">
                 <FitDots fit={row.fit} />
                 <div className="text-right">
-                  <div className="font-mono-num text-base font-extrabold text-[var(--ink)]">
-                    {formatPriceGbp(row.bestPriceGbp)}
-                  </div>
-                  {row.retailer && row.retailerUrl && row.primaryRetailerUrl && row.primaryRetailer && row.primaryRetailerUrl !== row.retailerUrl ? (
-                    <>
-                      <div className="text-[11px] text-[var(--ink-muted)]">from {row.retailer}</div>
-                      <RetailerLink
-                        url={row.primaryRetailerUrl}
-                        retailerId={row.primaryRetailerId ?? undefined}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
-                      >
-                        {row.primaryRetailer}
-                        <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
-                      </RetailerLink>
-                    </>
-                  ) : row.retailer && row.retailerUrl ? (
-                    <RetailerLink
-                      url={row.retailerUrl}
-                      retailerId={row.retailerId ?? undefined}
-                      className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
-                    >
-                      {row.retailer}
-                      <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
-                    </RetailerLink>
-                  ) : null}
+                  <RacketPriceLinks offers={row.offers} />
                 </div>
                 <CompareButton
                   entry={{

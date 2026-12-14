@@ -64,6 +64,10 @@ export function CompareView({
   const [query, setQuery] = useState("");
 
   const currentIds = bundles.map((b) => b.racket.id);
+  // Compare links only GBP listings. The picker links to no retailers.
+  const priceLists = bundles.map(({ racket }) =>
+    sortPricesForDisplay(racket.prices.filter((p) => p.priceGbp != null)),
+  );
 
   const candidates = useMemo(() => {
     const filtered = slimItems.filter((item) => !currentIds.includes(item.id));
@@ -128,6 +132,8 @@ export function CompareView({
           )}
         </div>
       </div>
+
+      <PriceDisclosure prices={priceLists.flat()} className="mt-3 text-xs text-[var(--ink-muted)]" />
 
       {/* Add Racket Picker Panel */}
       {pickerOpen && currentIds.length < 4 && (
@@ -521,8 +527,7 @@ export function CompareView({
                   Prices
                 </th>
                 {bundles.map(({ racket }, bIdx) => {
-                  // UK GBP prices only in compare (Euro brand list prices belong only on detail page)
-                  const ukPrices = sortPricesForDisplay(racket.prices.filter((p) => p.priceGbp != null));
+                  const ukPrices = priceLists[bIdx];
                   return (
                     <td
                       key={racket.id}
@@ -545,9 +550,8 @@ export function CompareView({
                             >
                               <div className="flex items-center justify-between gap-1.5">
                                 <RetailerLink
-                                  url={p.url}
-                                  retailerId={p.retailerId}
-                                  className="inline-flex items-center gap-1 font-semibold text-[var(--ink)] hover:text-[var(--accent)] truncate"
+                                  offer={p}
+                                  className="inline-flex flex-wrap items-center gap-1 font-semibold text-[var(--ink)] hover:text-[var(--accent)]"
                                 >
                                   {p.retailer}
                                   <ExternalLink className="h-2.5 w-2.5 shrink-0" aria-hidden="true" />
@@ -574,10 +578,6 @@ export function CompareView({
             </tbody>
           </table>
         </div>
-        <PriceDisclosure
-          prices={bundles.flatMap(({ racket }) => racket.prices)}
-          className="mt-3 text-xs text-[var(--ink-muted)]"
-        />
         </>
       )}
     </div>

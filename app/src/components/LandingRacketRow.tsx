@@ -1,30 +1,27 @@
 import React from "react";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
 import type { Racket } from "@engine/types";
 import { feel } from "@engine/feel";
-import { bestPrice } from "@engine/engine";
-import { preferredBuyOffer } from "@/lib/affiliate";
 import type { RacketPhotoData } from "@/lib/photo";
-import { BALANCE_SHORT, formatDateUk, formatPriceGbp, formatTouch, formatWeight, SHAPE_LABEL } from "@/lib/format";
+import { BALANCE_SHORT, formatTouch, formatWeight, SHAPE_LABEL } from "@/lib/format";
 import { RacketPhoto } from "./RacketPhoto";
-import { RetailerLink } from "./RetailerLink";
+import { RacketPriceLinks } from "./RetailerLink";
 import { ConfidenceBadge } from "./Badges";
 
-/** One ranked racket on a landing page. Server component: plain links, no client state. */
+/** One ranked racket on a landing page. Uses the same offers as the guide disclosure. */
 export function LandingRacketRow({
   rank,
   racket,
+  offers,
   photo,
 }: {
   rank: number;
   racket: Racket;
+  offers: Racket["prices"];
   photo: RacketPhotoData | null;
 }) {
   const s = racket.specs;
   const f = feel(racket);
-  const bp = bestPrice(racket);
-  const buy = preferredBuyOffer(racket.prices) ?? bp;
   return (
     <li className="flex flex-col gap-4 rounded-2xl rb-card p-4 sm:flex-row sm:items-center sm:justify-between" data-testid="landing-row">
       <div className="flex min-w-0 items-start gap-3.5">
@@ -67,30 +64,7 @@ export function LandingRacketRow({
       </div>
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0">
         <div className="text-right">
-          <div className="font-mono-num text-base font-extrabold text-[var(--ink)]">{formatPriceGbp(bp?.priceGbp)}</div>
-          {bp && buy && buy !== bp ? (
-            <>
-              <div className="text-[11px] text-[var(--ink-muted)]">from {bp.retailer}</div>
-              <RetailerLink
-                url={buy.url}
-                retailerId={buy.retailerId}
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
-              >
-                {buy.retailer}
-                <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
-              </RetailerLink>
-            </>
-          ) : bp ? (
-            <RetailerLink
-              url={bp.url}
-              retailerId={bp.retailerId}
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:underline"
-            >
-              {bp.retailer}
-              <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
-            </RetailerLink>
-          ) : null}
-          {bp && <div className="font-mono-num text-[10px] text-[var(--ink-faint)]">Checked {formatDateUk(bp.checked)}</div>}
+          <RacketPriceLinks offers={offers} showDate />
         </div>
         <Link
           href={`/rackets/${racket.id}`}

@@ -2,13 +2,13 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import type { Ball } from "@engine/balls";
-import { bestPerBall, bestPerCan, ballName, longevityScore, speedScore, TIER_LABEL } from "@engine/balls";
+import { bestPerCan, ballName, longevityScore, speedScore, TIER_LABEL } from "@engine/balls";
 import { pageMetadata } from "@/lib/site";
 import { getBalls, getBallPhotos } from "@/lib/balls";
-import { formatPerBall, packLabel, SCORE_CONFIDENCE_LABEL } from "@/lib/ballView";
+import { ballPriceOffers, SCORE_CONFIDENCE_LABEL } from "@/lib/ballView";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { RetailerLink } from "@/components/RetailerLink";
-import { preferredBuyOffer } from "@/lib/affiliate";
+import { PriceDisclosure } from "@/components/RetailerLink";
+import { BallPriceLinks } from "@/components/balls/BallPriceLinks";
 import { BallPhoto } from "@/components/balls/BallPhoto";
 
 export const metadata: Metadata = pageMetadata({
@@ -24,30 +24,12 @@ function idsFrom(sp: Record<string, string | string[] | undefined>): string[] {
   return [...new Set(raw.split(",").map((s) => s.trim()).filter(Boolean))].slice(0, MAX);
 }
 
-type Row = { label: string; get: (b: Ball) => React.ReactNode };
+type Row = { label: string; get: (b: Ball, offers: Ball["prices"]) => React.ReactNode };
 const notPub = <span className="text-[var(--ink-faint)]">Not published</span>;
 const ROWS: Row[] = [
   { label: "Speed", get: (b) => { const s = speedScore(b); return <span title={s.basis}>{s.label}{s.confidence && <span className="block text-[11px] text-[var(--ink-muted)]">{SCORE_CONFIDENCE_LABEL[s.confidence]}</span>}</span>; } },
   { label: "Longevity", get: (b) => { const s = longevityScore(b); return <span title={s.basis}>{s.label}{s.confidence && <span className="block text-[11px] text-[var(--ink-muted)]">{SCORE_CONFIDENCE_LABEL[s.confidence]}</span>}</span>; } },
-  { label: "Price per ball (UK, in stock)", get: (b) => {
-      const p = bestPerBall(b);
-      if (!p) return "Price unavailable";
-      const buy = preferredBuyOffer(b.prices, {
-        eligible: (x) => x.priceGbp != null && x.inStock && x.perBallGbp != null,
-        priceOf: (x) => x.perBallGbp,
-      });
-      const caption = <span className="block text-[11px] font-normal text-[var(--ink-muted)]">{p.retailer}, {packLabel(p)}</span>;
-      if (buy && buy !== p) {
-        return (
-          <span className="font-mono-num font-bold text-[var(--ink)]">
-            {formatPerBall(p.perBallGbp)}
-            {caption}
-            <RetailerLink url={buy.url} retailerId={buy.retailerId} className="font-medium text-[var(--accent)] hover:underline">{buy.retailer}</RetailerLink>
-          </span>
-        );
-      }
-      return <RetailerLink url={p.url} retailerId={p.retailerId} className="font-mono-num font-bold text-[var(--accent)] hover:underline">{formatPerBall(p.perBallGbp)}{caption}</RetailerLink>;
-    } },
+  { label: "Price per ball (UK, in stock)", get: (_, offers) => <BallPriceLinks offers={offers} /> },
   { label: "Price per can", get: (b) => { const p = bestPerCan(b); return p ? <span className="font-mono-num">£{p.perCanGbp!.toFixed(2)}</span> : "—"; } },
   { label: "Type", get: (b) => b.specs.type.value ? (b.specs.type.value === "pressurised" ? "Pressurised" : "Pressureless") : notPub },
   { label: "Speed (stated)", get: (b) => b.specs.speedCategory.value ? TIER_LABEL[b.specs.speedCategory.value] : notPub },
@@ -68,6 +50,7 @@ export default async function BallComparePage({ searchParams }: { searchParams: 
   const photos = getBallPhotos();
   const ids = idsFrom(sp);
   const chosen = ids.map((id) => balls.find((b) => b.id === id)).filter((b): b is Ball => Boolean(b));
+  const priceLists = chosen.map((b) => ballPriceOffers(b));
   const pickers = Math.max(2, Math.min(MAX, chosen.length + 1));
 
   return (
@@ -89,6 +72,7 @@ export default async function BallComparePage({ searchParams }: { searchParams: 
           <button type="submit" className="rounded-xl bg-[var(--volt)] px-4 py-2 text-sm font-bold text-[var(--volt-ink)] hover:bg-[var(--volt-hover)] cursor-pointer">Compare</button>
         </form>
 
+        <PriceDisclosure prices={priceLists.flat()} />
         {chosen.length === 0 ? (
           <p className="text-sm text-[var(--ink-muted)]">Pick two or more balls above, or tick &ldquo;Compare&rdquo; on the <Link href="/balls" className="font-semibold text-[var(--accent)] hover:underline">balls list</Link>.</p>
         ) : (
@@ -112,7 +96,7 @@ export default async function BallComparePage({ searchParams }: { searchParams: 
                 {ROWS.map((r) => (
                   <tr key={r.label} className="border-b border-[var(--border)] last:border-0 align-top">
                     <th scope="row" className="px-4 py-2.5 text-xs font-semibold text-[var(--ink-muted)]">{r.label}</th>
-                    {chosen.map((b) => <td key={b.id} className="px-4 py-2.5 text-[var(--ink)]">{r.get(b)}</td>)}
+                    {chosen.map((b, i) => <td key={b.id} className="px-4 py-2.5 text-[var(--ink)]">{r.get(b, priceLists[i])}</td>)}
                   </tr>
                 ))}
               </tbody>

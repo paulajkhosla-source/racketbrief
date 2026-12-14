@@ -13,9 +13,9 @@ export function ScoreChip({ name, score, testId }: { name: string; score: BallSc
           ? "bg-[var(--accent-soft)] text-[var(--accent)]"
           : "bg-[var(--amber-soft)] text-[var(--amber)]";
   return (
-    <span data-testid={testId} title={score.basis} className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${tone}`}>
+    <span data-testid={testId} title={score.basis} className={`inline-block max-w-full rounded-2xl px-2.5 py-0.5 text-xs font-semibold ${tone}`}>
       <span className="font-medium opacity-80">{name}:</span> {score.label}
-      {score.confidence && <span className="font-normal opacity-75">· {SCORE_CONFIDENCE_LABEL[score.confidence]}</span>}
+      {score.confidence && <span className="font-normal opacity-75"> · {SCORE_CONFIDENCE_LABEL[score.confidence]}</span>}
     </span>
   );
 }

@@ -1,7 +1,7 @@
 import React from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { preferredBuyOffer } from "@/lib/affiliate";
+import { summaryOffers } from "@/lib/affiliate";
 import {
   AXES,
   bestPrice,
@@ -99,14 +99,7 @@ export default async function FullRankedResultsPage({
       sameFamilyAsLiked: Boolean(likedFam && familyKey(racket) === likedFam),
       changeChecks,
       conflicts: getRacketConflictEntries(racket),
-      bestPriceGbp: bp?.priceGbp ?? null,
-      retailer: bp?.retailer ?? null,
-      retailerId: bp?.retailerId ?? null,
-      retailerUrl: bp?.url ?? null,
-      priceChecked: bp?.checked ?? null,
-      primaryRetailer: (preferredBuyOffer(racket.prices) ?? bp)?.retailer ?? null,
-      primaryRetailerId: (preferredBuyOffer(racket.prices) ?? bp)?.retailerId ?? null,
-      primaryRetailerUrl: (preferredBuyOffer(racket.prices) ?? bp)?.url ?? null,
+      offers: summaryOffers(bp, racket.prices),
     };
   });
 

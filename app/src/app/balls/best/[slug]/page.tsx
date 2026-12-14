@@ -5,14 +5,15 @@ import type { Metadata } from "next";
 import { Info } from "lucide-react";
 import { absUrl, pageMetadata } from "@/lib/site";
 import { getBalls, getBallPhotos } from "@/lib/balls";
-import { toBallRow, formatPerBall, type BallRow } from "@/lib/ballView";
+import { toBallRow, type BallRow } from "@/lib/ballView";
 import { buildItemListJsonLd } from "@/lib/jsonld";
 import { formatDateUk } from "@/lib/format";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { BallPhoto } from "@/components/balls/BallPhoto";
 import { ScoreChip } from "@/components/balls/ScoreChip";
-import { RetailerLink, PriceDisclosure } from "@/components/RetailerLink";
+import { BallPriceLinks } from "@/components/balls/BallPriceLinks";
+import { PriceDisclosure } from "@/components/RetailerLink";
 
 export const dynamicParams = false;
 
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 function Row({ rank, r }: { rank: number | null; r: BallRow }) {
   return (
-    <li data-testid="ball-guide-row" className="flex items-center gap-3.5 rounded-2xl rb-card p-4">
+    <li data-testid="ball-guide-row" className="flex flex-wrap items-center gap-3.5 rounded-2xl rb-card p-4">
       {rank != null && <span className="w-8 shrink-0 text-center font-mono-num text-sm font-extrabold text-[var(--ink)]">#{rank}</span>}
       <Link href={`/balls/${r.id}`} className="shrink-0" aria-label={`${r.name} details`}><BallPhoto src={r.photo} alt={r.name} cutout={r.photoCutout} className="h-16 w-16" /></Link>
       <div className="min-w-0 flex-1 space-y-1">
@@ -37,16 +38,8 @@ function Row({ rank, r }: { rank: number | null; r: BallRow }) {
         <div className="flex flex-wrap gap-1.5"><ScoreChip name="Speed" score={r.speed} /><ScoreChip name="Longevity" score={r.longevity} /></div>
         <p className="text-[11px] text-[var(--ink-muted)]">{r.speed.basis}</p>
       </div>
-      <div className="shrink-0 text-right">
-        <div className="font-mono-num text-base font-extrabold text-[var(--ink)]">{formatPerBall(r.perBall)}</div>
-        {r.perBallUrl && r.perBallPrimaryUrl && r.perBallPrimaryRetailer ? (
-          <>
-            <div className="text-[11px] text-[var(--ink-muted)]">{r.perBallRetailer} · {r.perBallPack}</div>
-            <RetailerLink url={r.perBallPrimaryUrl} retailerId={r.perBallPrimaryRetailerId ?? undefined} className="text-[11px] font-medium text-[var(--accent)] hover:underline">{r.perBallPrimaryRetailer}</RetailerLink>
-          </>
-        ) : r.perBallUrl ? (
-          <RetailerLink url={r.perBallUrl} retailerId={r.perBallRetailerId ?? undefined} className="text-[11px] font-medium text-[var(--accent)] hover:underline">{r.perBallRetailer} · {r.perBallPack}</RetailerLink>
-        ) : null}
+      <div className="w-full sm:w-auto sm:max-w-[220px]">
+        <BallPriceLinks offers={r.offers} />
       </div>
     </li>
   );
@@ -72,9 +65,7 @@ export default async function BallGuidePage({ params }: { params: Promise<{ slug
             <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span>{g.basis}</span>
           </p>
         </header>
-        <PriceDisclosure
-          prices={[...ranked, ...also].filter((r) => r.perBallUrl).map((r) => ({ url: r.perBallUrl!, retailerId: r.perBallRetailerId ?? undefined }))}
-        />
+        <PriceDisclosure prices={[...ranked, ...also].flatMap((r) => r.offers)} />
         <ol className="space-y-3" aria-label={g.h1}>{ranked.map((r, i) => <Row key={r.id} rank={i + 1} r={r} />)}</ol>
         {also.length > 0 && (
           <section className="space-y-3" aria-labelledby="also-h">

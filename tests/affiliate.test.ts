@@ -1,10 +1,17 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { bestPrice, rankAll, recommend } from "../engine/engine";
+import type { Racket } from "../engine/types";
+import type { Ball } from "../engine/balls";
+import { ballPriceOffers } from "../app/src/lib/ballView";
 import {
   outboundLink,
   affiliateEnabled,
   hasAffiliateLink,
   sortPricesForDisplay,
   preferredBuyOffer,
+  summaryOffers,
+  AFFILIATE_DISCLOSURE_LINE,
   AFFILIATE_REL,
   PLAIN_REL,
   type AffiliateRegistry,
@@ -314,5 +321,69 @@ describe("sortPricesForDisplay and preferredBuyOffer", () => {
     const onlyOos: Offer[] = [offer("pdhsports", 80), offer("padelmarket", 70, false)];
     expect(preferredBuyOffer(onlyOos, on)).toBeNull();
     expect(preferredBuyOffer([offer("pdhsports", 80)], on)).toBeNull();
+  });
+});
+
+describe("offers linked next to the lowest price", () => {
+  const registry = mk([{ id: "padel-market", status: "approved" }]);
+  const on = { enabled: true, registry };
+  const off = { enabled: false, registry };
+  const direct = offer("pdhsports", 80);
+  const partner = offer("padelmarket", 95);
+
+  it("keeps the exact disclosure and the rel for each actual destination", () => {
+    expect(AFFILIATE_DISCLOSURE_LINE).toBe(
+      "RacketBrief may earn a commission at no extra cost. It doesn't affect rankings or specs.",
+    );
+    const prices = [direct, partner, offer("padelmarket", 70, false)];
+    const links = summaryOffers(direct, prices, on);
+    expect(links).toEqual([direct, partner]);
+    expect(hasAffiliateLink(links, on)).toBe(true);
+    expect(links.map((p) => outboundLink(p.url, p.retailerId, on).rel)).toEqual([
+      "noopener noreferrer", "sponsored nofollow noopener",
+    ]);
+    expect(summaryOffers(direct, prices, off)).toEqual([direct]);
+    expect(summaryOffers(direct, prices, { enabled: true, registry: mk() })).toEqual([direct]);
+  });
+
+  it("does not disclose an unlinked offer or duplicate a preferred lowest offer", () => {
+    const prices = [direct, offer("padelmarket", 70, false), offer("padelmarket", null)];
+    expect(hasAffiliateLink(prices, on)).toBe(true);
+    expect(hasAffiliateLink(summaryOffers(direct, prices, on), on)).toBe(false);
+    expect(summaryOffers(null, prices.slice(1), on)).toEqual([]);
+    expect(summaryOffers(partner, [partner], on)).toEqual([partner]);
+    const tied = offer("padelmarket", 80);
+    expect(summaryOffers(direct, [direct, tied], on)).toEqual([direct, tied]);
+  });
+
+  it("compares ball packs by their unit prices, ignoring packs with no unit price", () => {
+    const ball: Ball = JSON.parse(readFileSync("data/catalogue/balls.json", "utf8")).balls[0];
+    const base = ball.prices[0];
+    const cheap = { ...base, ...offer("pdhsports", 12), perBallGbp: 1 };
+    const dear = { ...base, ...offer("padelmarket", 6), perBallGbp: 2 };
+    ball.prices = [cheap, dear, { ...dear, priceGbp: 4, perBallGbp: null }, { ...dear, priceGbp: 5, perBallGbp: 2.5 }];
+    expect(ballPriceOffers(ball, off)).toEqual([cheap]);
+    expect(ballPriceOffers(ball, on)).toEqual([cheap, dear]);
+  });
+
+  it("keeps engine scores, order, picks and budget eligibility with a dearer preferred shop", () => {
+    const rackets: Racket[] = JSON.parse(readFileSync("data/catalogue/rackets.json", "utf8")).rackets;
+    const profile = { path: "first", budgetMax: 90 } as const;
+    const target = recommend(rackets, profile).picks[0].racket;
+    const base = bestPrice(target)!;
+    target.prices = [{ ...base, ...direct }, { ...base, ...partner }];
+    const ranks = () => rankAll(rackets, profile).map(({ racket, score }) => [racket.id, score]);
+    const picks = () => recommend(rackets, profile).picks.map(({ racket, role }) => [racket.id, role]);
+    const originalRanks = ranks();
+    const originalPicks = picks();
+    expect(originalRanks.some(([id]) => id === target.id)).toBe(true);
+    for (const opts of [off, on]) {
+      const links = summaryOffers(bestPrice(target), target.prices, opts);
+      expect(links.map((p) => p.priceGbp)).toEqual(opts.enabled ? [80, 95] : [80]);
+      sortPricesForDisplay(target.prices, opts);
+      expect(bestPrice(target)?.priceGbp).toBe(80);
+      expect(ranks()).toEqual(originalRanks);
+      expect(picks()).toEqual(originalPicks);
+    }
   });
 });

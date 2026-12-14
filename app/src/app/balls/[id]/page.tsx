@@ -115,6 +115,7 @@ export default async function BallPage({ params }: { params: Promise<{ id: strin
           <div className="min-w-0 flex-1 space-y-3">
             <p className="text-xs font-bold uppercase tracking-wider text-[var(--ink-faint)]">{b.brand}{b.year ? ` · ${b.year}` : ""}</p>
             <h1 className="font-display text-3xl font-extrabold text-[var(--ink)] sm:text-4xl">{name} padel balls</h1>
+            <PriceDisclosure prices={b.prices} />
             <div className="flex flex-wrap items-baseline gap-3">
               <span className="font-mono-num text-2xl font-extrabold text-[var(--ink)]" data-testid="detail-per-ball">{formatPerBall(pb?.perBallGbp ?? null)}</span>
               {pb && <span className="text-sm text-[var(--ink-muted)]">per ball, lowest UK in-stock ({pb.retailer}, {packLabel(pb)}, {formatPriceGbp(pb.priceGbp)}{pb.shipsFrom !== "UK" ? `, ships from ${pb.shipsFrom}` : ""})</span>}
@@ -215,7 +216,6 @@ export default async function BallPage({ params }: { params: Promise<{ id: strin
         <section aria-labelledby="prices-h" className="space-y-3">
           <h2 id="prices-h" className="font-display text-xl font-bold text-[var(--ink)]">UK prices</h2>
           <div className="overflow-x-auto rounded-2xl rb-card">
-            <PriceDisclosure prices={b.prices} className="px-4 py-2 text-[11px] text-[var(--ink-muted)]" />
             <table className="w-full text-left text-sm" data-testid="ball-prices">
               <thead className="text-[11px] uppercase tracking-wider text-[var(--ink-faint)]">
                 <tr><th className="px-4 py-2">Shop</th><th className="px-4 py-2">Pack</th><th className="px-4 py-2">Price</th><th className="px-4 py-2">Per can</th><th className="px-4 py-2">Per ball</th><th className="px-4 py-2">Stock</th></tr>
@@ -223,7 +223,7 @@ export default async function BallPage({ params }: { params: Promise<{ id: strin
               <tbody>
                 {sortPricesForDisplay(b.prices).map((p, i) => (
                   <tr key={`${p.url}-${i}`} className="border-t border-[var(--border)]">
-                    <td className="px-4 py-2"><RetailerLink url={p.url} retailerId={p.retailerId} className="inline-flex items-center gap-1 font-medium text-[var(--accent)] hover:underline">{p.retailer}<ExternalLink className="h-2.5 w-2.5" aria-hidden="true" /></RetailerLink>
+                    <td className="px-4 py-2"><RetailerLink offer={p} className="inline-flex items-center gap-1 font-medium text-[var(--accent)] hover:underline">{p.retailer}<ExternalLink className="h-2.5 w-2.5" aria-hidden="true" /></RetailerLink>
                       <div className="text-[10px] text-[var(--ink-faint)]">Checked {formatDateUk(p.checked)}{p.priceGbp == null ? " · not a UK price" : p.shipsFrom !== "UK" ? ` · ships from ${p.shipsFrom}` : ""}</div></td>
                     <td className="px-4 py-2 text-xs text-[var(--ink-muted)]">{p.packNote ? `Pack unclear (${p.packNote})` : packLabel(p)}</td>
                     <td className="px-4 py-2 font-mono-num">{formatRawPrice(p.priceRaw, p.currency)}</td>

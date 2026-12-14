@@ -2,12 +2,12 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ExternalLink, Scale, Search } from "lucide-react";
+import { Scale, Search } from "lucide-react";
 import type { BallRow } from "@/lib/ballView";
-import { formatPerBall } from "@/lib/ballView";
+import { BallPriceLinks } from "./BallPriceLinks";
 import { BallPhoto } from "./BallPhoto";
 import { ScoreChip } from "./ScoreChip";
-import { RetailerLink, PriceDisclosure } from "@/components/RetailerLink";
+import { PriceDisclosure } from "@/components/RetailerLink";
 
 type Sort = "speed" | "price" | "longevity" | "name";
 const MAX_COMPARE = 4;
@@ -104,9 +104,7 @@ export function BallBrowser({ rows, brands, approvals }: { rows: BallRow[]; bran
         <p className="text-sm text-[var(--ink-muted)]" data-testid="ball-count">
           {shown.length} of {rows.length} balls
         </p>
-        <PriceDisclosure
-          prices={shown.filter((r) => r.perBallUrl).map((r) => ({ url: r.perBallUrl!, retailerId: r.perBallRetailerId ?? undefined }))}
-        />
+        <PriceDisclosure prices={shown.flatMap((r) => r.offers)} />
         {picked.length > 0 && (
           <Link href={`/balls/compare?ids=${encodeURIComponent(picked.join(","))}`} data-testid="ball-compare-link"
             className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--volt)] px-4 py-2 text-sm font-bold text-[var(--volt-ink)] hover:bg-[var(--volt-hover)]">
@@ -136,20 +134,7 @@ export function BallBrowser({ rows, brands, approvals }: { rows: BallRow[]; bran
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <div>
-                  <span className="font-mono-num text-base font-extrabold text-[var(--ink)]" data-testid="per-ball">{formatPerBall(r.perBall)}</span>
-                  {r.perBall != null && <span className="text-[11px] text-[var(--ink-muted)]"> per ball</span>}
-                  {r.perBallUrl && r.perBallPrimaryUrl && r.perBallPrimaryRetailer ? (
-                    <>
-                      <span className="ml-2 text-[11px] text-[var(--ink-muted)]">{r.perBallRetailer} · {r.perBallPack}{r.perBallShipsFrom && r.perBallShipsFrom !== "UK" ? ` · ships from ${r.perBallShipsFrom}` : ""}</span>
-                      <RetailerLink url={r.perBallPrimaryUrl} retailerId={r.perBallPrimaryRetailerId ?? undefined} className="ml-2 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:underline">
-                        {r.perBallPrimaryRetailer} <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
-                      </RetailerLink>
-                    </>
-                  ) : r.perBallUrl ? (
-                    <RetailerLink url={r.perBallUrl} retailerId={r.perBallRetailerId ?? undefined} className="ml-2 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--accent)] hover:underline">
-                      {r.perBallRetailer} · {r.perBallPack}{r.perBallShipsFrom && r.perBallShipsFrom !== "UK" ? ` · ships from ${r.perBallShipsFrom}` : ""} <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
-                    </RetailerLink>
-                  ) : null}
+                  <BallPriceLinks offers={r.offers} />
                 </div>
                 <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-muted)]">
                   <input type="checkbox" checked={picked.includes(r.id)} onChange={() => toggle(r.id)} aria-label={`Compare ${r.name}`}

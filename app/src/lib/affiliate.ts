@@ -29,8 +29,9 @@ export const PLAIN_REL = "noopener noreferrer";
 export const AFFILIATE_DISCLOSURE_LINE =
   "RacketBrief may earn a commission at no extra cost. It doesn't affect rankings or specs.";
 
-export function affiliateEnabled(env: Record<string, string | undefined> = process.env): boolean {
-  return env.AFFILIATE_LINKS_ENABLED === "true";
+export function affiliateEnabled(env?: Record<string, string | undefined>): boolean {
+  // Next inlines the direct property access in client components at build time.
+  return (env ? env.AFFILIATE_LINKS_ENABLED : process.env.AFFILIATE_LINKS_ENABLED) === "true";
 }
 
 export interface OutboundLink {
@@ -188,4 +189,15 @@ export function preferredBuyOffer<T extends OfferLike>(
     return a.index - b.index;
   });
   return candidates[0].offer;
+}
+
+/** The engine's lowest price first, then the primary buy offer if it differs. */
+export function summaryOffers<T extends OfferLike>(
+  lowest: T | null,
+  prices: readonly T[],
+  opts: PreferredBuyOpts<T> = {},
+): T[] {
+  if (!lowest) return [];
+  const preferred = preferredBuyOffer(prices, opts);
+  return preferred && preferred !== lowest ? [lowest, preferred] : [lowest];
 }

@@ -16,7 +16,7 @@ import type { PriceSnapshot, Racket, Sourced } from "@engine/types";
 import { FEEL_WORDS, feel, feelWord, type FeelWord } from "@engine/feel";
 import { bestPrice, recommend } from "@engine/engine";
 import { RetailerLink, PriceDisclosure } from "@/components/RetailerLink";
-import { outboundLink, hasAffiliateLink, sortPricesForDisplay, preferredBuyOffer } from "@/lib/affiliate";
+import { isAffiliateOffer, hasAffiliateLink, sortPricesForDisplay, preferredBuyOffer } from "@/lib/affiliate";
 import { getCatalogue, getRacketById } from "@/lib/catalogue";
 import { getImageManifest } from "@/lib/images";
 import { formatImageCredit } from "@/lib/photo";
@@ -293,6 +293,7 @@ export default async function RacketDetailPage({
                 </div>
               </div>
 
+              <PriceDisclosure prices={listedPrices} />
               {/* Best UK Price Callout */}
               <div className="flex flex-wrap items-center justify-between gap-5 rounded-2xl border border-[var(--border-strong)] bg-[var(--bg)] p-6 sm:p-7">
                 {bp ? (
@@ -308,18 +309,19 @@ export default async function RacketDetailPage({
                         <ShipsFromBadge shipsFrom={bp.shipsFrom} />
                       </div>
                       <div className="text-xs text-[var(--ink-muted)]">
-                        At {bp.retailer} · checked {formatDateUk(bp.checked)}
-                        {outboundLink(bp.url, bp.retailerId).affiliate
-                          ? ""
-                          : " · plain link, no affiliate tag"}
+                        At {buy !== bp ? (
+                          <RetailerLink offer={bp} className="font-semibold text-[var(--accent)] underline">
+                            {bp.retailer}
+                          </RetailerLink>
+                        ) : bp.retailer} · checked {formatDateUk(bp.checked)}
+                        {!isAffiliateOffer(buy) && " · plain link, no affiliate tag"}
                       </div>
                     </div>
                     <RetailerLink
-                      url={buy.url}
-                      retailerId={buy.retailerId}
-                      className="inline-flex items-center gap-2 rounded-2xl bg-[var(--volt)] px-6 py-3.5 text-sm font-extrabold text-[var(--volt-ink)] transition hover:bg-[var(--volt-hover)]"
+                      offer={buy}
+                      className="inline-flex flex-wrap items-center gap-2 rounded-2xl bg-[var(--volt)] px-6 py-3.5 text-sm font-extrabold text-[var(--volt-ink)] transition hover:bg-[var(--volt-hover)]"
                     >
-                      Visit {buy.retailer}
+                      Visit {buy.retailer}{buy !== bp && ` · ${formatPriceGbp(buy.priceGbp)}`}
                       <ExternalLink className="h-4 w-4" aria-hidden="true" />
                     </RetailerLink>
                   </>
@@ -367,11 +369,7 @@ export default async function RacketDetailPage({
             </h2>
             <p className="mt-1 text-xs text-[var(--ink-muted)]">
               Dated snapshots from public retailer pages.{" "}
-              {hasAffiliateLink(racket.prices) ? (
-                <PriceDisclosure prices={racket.prices} className="inline" />
-              ) : (
-                "No affiliate tags or referral tracking."
-              )}
+              {!hasAffiliateLink(listedPrices) && "No affiliate tags or referral tracking."}
             </p>
           </div>
 
@@ -395,11 +393,10 @@ export default async function RacketDetailPage({
                       </p>
                     </div>
                     <RetailerLink
-                      url={p.url}
-                      retailerId={p.retailerId}
-                      className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
+                      offer={p}
+                      className="inline-flex flex-wrap items-center justify-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
                     >
-                      Open
+                      Open<span className="sr-only"> {p.retailer}</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
                     </RetailerLink>
                   </div>
@@ -456,11 +453,10 @@ export default async function RacketDetailPage({
                       </td>
                       <td className="px-6 py-3.5 text-right">
                         <RetailerLink
-                          url={p.url}
-                          retailerId={p.retailerId}
+                          offer={p}
                           className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
                         >
-                          Open
+                          Open<span className="sr-only"> {p.retailer}</span>
                           <ExternalLink className="h-3 w-3" aria-hidden="true" />
                         </RetailerLink>
                       </td>

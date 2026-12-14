@@ -1,6 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, Info } from "lucide-react";
+import { bestPrice } from "@engine/engine";
+import { summaryOffers } from "@/lib/affiliate";
 import type { LandingPage } from "@/lib/landing";
 import { getLandingPages } from "@/lib/seo";
 import { getImageManifest } from "@/lib/images";
@@ -18,7 +20,10 @@ export const MORE_MAX = 45;
 /** Shared body for guide (/best/*) and brand (/brands/*) landing pages. */
 export function LandingView({ page, crumbs, generatedAt }: { page: LandingPage; crumbs: Crumb[]; generatedAt: string }) {
   const manifest = getImageManifest();
-  const featured = page.ranked.slice(0, FEATURED);
+  const featured = page.ranked.slice(0, FEATURED).map(({ racket }) => ({
+    racket,
+    offers: summaryOffers(bestPrice(racket), racket.prices),
+  }));
   const more = page.ranked.slice(FEATURED, FEATURED + MORE_MAX);
   const related = getLandingPages()
     .filter((p) => p.slug !== page.slug && (p.kind === "brand" ? page.kind === "brand" : p.group === page.group || p.kind === "budget"))
@@ -27,6 +32,7 @@ export function LandingView({ page, crumbs, generatedAt }: { page: LandingPage; 
   return (
     <div className="court-mesh min-h-[calc(100dvh-4rem)] overflow-x-clip">
       <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+        <PriceDisclosure prices={featured.flatMap((x) => x.offers)} />
         <Breadcrumbs crumbs={crumbs} />
 
         <header className="max-w-3xl space-y-3">
@@ -58,10 +64,9 @@ export function LandingView({ page, crumbs, generatedAt }: { page: LandingPage; 
           <h2 id="ranked-heading" className="font-display text-xl font-bold text-[var(--ink)]">
             Top {featured.length} of {page.total}, best first
           </h2>
-          <PriceDisclosure prices={featured.flatMap((x) => x.racket.prices)} />
           <ol className="space-y-3" aria-label={`Ranked ${page.h1}`}>
             {featured.map((x, i) => (
-              <LandingRacketRow key={x.racket.id} rank={i + 1} racket={x.racket} photo={manifest.byId.get(x.racket.id) ?? null} />
+              <LandingRacketRow key={x.racket.id} rank={i + 1} racket={x.racket} offers={x.offers} photo={manifest.byId.get(x.racket.id) ?? null} />
             ))}
           </ol>
         </section>

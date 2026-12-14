@@ -29,7 +29,7 @@ import { AXES, encodeProfile, type Axis, type Pick, type Profile, type Result } 
 import { feel as computeFeel } from "@engine/feel";
 import type { Racket } from "@engine/types";
 import { RetailerLink, PriceDisclosure } from "@/components/RetailerLink";
-import { hasAffiliateLink, preferredBuyOffer, sortPricesForDisplay } from "@/lib/affiliate";
+import { hasAffiliateLink, summaryOffers, sortPricesForDisplay } from "@/lib/affiliate";
 import {
   BALANCE_SHORT,
   CORE_LABEL,
@@ -81,6 +81,7 @@ export function ResultsView({
 }: ResultsViewProps) {
   const router = useRouter();
   const [shareState, setShareState] = useState<"idle" | "copied" | "shared">("idle");
+  const [expandedPrices, setExpandedPrices] = useState<Record<string, boolean>>({});
   const [showFiltered, setShowFiltered] = useState(false);
   const [shareUrlText, setShareUrlText] = useState("");
 
@@ -179,7 +180,16 @@ export function ResultsView({
   const editHref = `/find/${profile.path}?${encodeProfile(profile)}`;
   const filteredEntries = Object.entries(result.filteredOut).sort((a, b) => b[1] - a[1]);
   const likedFeel = likedRacket ? computeFeel(likedRacket) : null;
-  const picksHaveAffiliate = hasAffiliateLink(result.picks.flatMap((pick) => pick.racket.prices));
+  const cards = result.picks.map((pick) => {
+    const offers = summaryOffers(pick.bestPrice, pick.racket.prices);
+    const otherPrices = sortPricesForDisplay(
+      pick.racket.prices.filter((p) => p.priceGbp != null && !offers.includes(p)),
+    );
+    return { pick, offers, otherPrices, showOtherPrices: !!expandedPrices[pick.racket.id] };
+  });
+  const linkedPrices = cards.flatMap(({ offers, otherPrices, showOtherPrices }) =>
+    showOtherPrices ? [...offers, ...otherPrices] : offers,
+  );
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-10 print:py-0 print:px-0">
@@ -207,7 +217,7 @@ export function ResultsView({
                 }`
               : "No rackets cleared every filter"}
           </h1>
-          <PriceDisclosure prices={result.picks.flatMap((pick) => pick.racket.prices)} className="no-print text-xs text-[var(--ink-muted)]" />
+          <PriceDisclosure prices={linkedPrices} className="no-print text-xs text-[var(--ink-muted)]" />
 
           <p className="truncate text-xs text-[var(--ink-muted)] sm:whitespace-normal sm:text-sm print:whitespace-normal">
             {likedRacket ? (
@@ -381,10 +391,16 @@ export function ResultsView({
       {/* Picks List — rendered in EXACT order from recommend(), with TargetRadar right below Pick #1 so mobile keeps #1 above the fold */}
       {result.picks.length > 0 ? (
         <div className="mt-3.5 space-y-5 sm:mt-6 sm:space-y-6 print:mt-3 print:space-y-3">
-          {result.picks.map((pick, index) => (
+          {cards.map(({ pick, offers, otherPrices, showOtherPrices }, index) => (
             <React.Fragment key={pick.racket.id}>
               <PickCard
                 pick={pick}
+                buy={offers.at(-1)}
+                otherPrices={otherPrices}
+                showOtherPrices={showOtherPrices}
+                togglePrices={() => setExpandedPrices((open) => ({
+                  ...open, [pick.racket.id]: !open[pick.racket.id],
+                }))}
                 index={index}
                 target={result.target}
                 photo={photosById[pick.racket.id] ?? null}
@@ -535,7 +551,7 @@ export function ResultsView({
         <div>
           <strong>RacketBrief UK shortlist</strong> · Snapshot checked {formatDateUk(generatedAt)} ·
           Prices are a dated snapshot from public retailer pages
-          {picksHaveAffiliate ? "; some links may be affiliate links." : "; no affiliate links are live."}
+          {hasAffiliateLink(linkedPrices) ? "; some links may be affiliate links." : "; no affiliate links are live."}
         </div>
         {shareUrlText && (
           <div className="mt-1 font-mono text-[8.5pt] break-all">Share URL: {shareUrlText}</div>
@@ -576,26 +592,27 @@ function TweakPill({
 
 function PickCard({
   pick,
+  buy,
+  otherPrices,
+  showOtherPrices,
+  togglePrices,
   index,
   target,
   photo,
 }: {
   pick: Pick;
+  buy: Racket["prices"][number] | undefined;
+  otherPrices: Racket["prices"];
+  showOtherPrices: boolean;
+  togglePrices: () => void;
   index: number;
   target: Result["target"];
   photo: RacketPhotoData | null;
 }) {
-  const [showOtherPrices, setShowOtherPrices] = useState(false);
   const [expandedMobile, setExpandedMobile] = useState(false);
   const { racket, feel, role, fit, reasons, tradeoffs, bestPrice } = pick;
   const s = racket.specs;
   const conflictEntries = getRacketConflictEntries(racket);
-  const buy = preferredBuyOffer(racket.prices) ?? bestPrice;
-  // UK GBP prices only in results cards (Euro brand list prices belong only on detail page)
-  const otherPrices = sortPricesForDisplay(
-    racket.prices.filter((p) => p !== buy && p.priceGbp != null),
-  );
-
   const knownSpecChips: string[] = [];
   const missingSpecLabels: string[] = [];
 
@@ -712,7 +729,11 @@ function PickCard({
                       </span>
                     </div>
                     <div className="text-[11px] text-[var(--ink-muted)] break-words">
-                      {bestPrice.retailer} · checked {formatDateUk(bestPrice.checked)}
+                      {buy !== bestPrice ? (
+                        <RetailerLink offer={bestPrice} className="font-semibold text-[var(--accent)] underline">
+                          {bestPrice.retailer}
+                        </RetailerLink>
+                      ) : bestPrice.retailer} · checked {formatDateUk(bestPrice.checked)}
                     </div>
                   </>
                 ) : (
@@ -724,11 +745,10 @@ function PickCard({
 
               {buy && (
                 <RetailerLink
-                  url={buy.url}
-                  retailerId={buy.retailerId}
-                  className="no-print inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--volt)] px-3.5 py-2.5 text-xs font-bold text-[var(--volt-ink)] transition hover:bg-[var(--volt-hover)]"
+                  offer={buy}
+                  className="no-print inline-flex w-full flex-wrap items-center justify-center gap-1.5 rounded-xl bg-[var(--volt)] px-3.5 py-2.5 text-xs font-bold text-[var(--volt-ink)] transition hover:bg-[var(--volt-hover)]"
                 >
-                  <span className="truncate">View at {buy.retailer}</span>
+                  <span>View at {buy.retailer}{buy !== bestPrice && ` · ${formatPriceGbp(buy.priceGbp)}`}</span>
                   <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 </RetailerLink>
               )}
@@ -764,7 +784,7 @@ function PickCard({
                   <button
                     type="button"
                     aria-expanded={showOtherPrices}
-                    onClick={() => setShowOtherPrices((v) => !v)}
+                    onClick={togglePrices}
                     className="text-xs font-semibold text-[var(--accent)] hover:underline cursor-pointer"
                   >
                     {showOtherPrices
@@ -782,9 +802,8 @@ function PickCard({
                         >
                           <div className="min-w-0">
                             <RetailerLink
-                              url={p.url}
-                              retailerId={p.retailerId}
-                              className="font-medium text-[var(--ink)] hover:underline block truncate"
+                              offer={p}
+                              className="font-medium text-[var(--ink)] hover:underline block break-words"
                             >
                               {p.retailer}
                             </RetailerLink>
