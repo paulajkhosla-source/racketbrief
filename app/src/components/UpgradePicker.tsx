@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Check, Search, X } from "lucide-react";
-import { fuzzySearchSlim, type SlimRacket } from "@/lib/slim";
+import { fuzzySearchSlim, type PickerRacket } from "@/lib/slim";
 import { formatPriceGbp } from "@/lib/format";
 import { RacketPhoto } from "./RacketPhoto";
 
@@ -20,10 +20,10 @@ function Slot({
   id: string;
   label: string;
   hint: string;
-  items: SlimRacket[];
-  selected: SlimRacket | null;
+  items: PickerRacket[];
+  selected: PickerRacket | null;
   excludeId: string | null;
-  onSelect: (r: SlimRacket) => void;
+  onSelect: (r: PickerRacket) => void;
   onClear: () => void;
 }) {
   const [query, setQuery] = useState("");
@@ -102,14 +102,14 @@ export function UpgradePicker({
   initialY,
   initialX,
 }: {
-  items: SlimRacket[];
+  items: PickerRacket[];
   initialY: string | null;
   initialX: string | null;
 }) {
   const router = useRouter();
   const byId = useMemo(() => new Map(items.map((r) => [r.id, r])), [items]);
-  const [y, setY] = useState<SlimRacket | null>(initialY ? byId.get(initialY) ?? null : null);
-  const [x, setX] = useState<SlimRacket | null>(initialX ? byId.get(initialX) ?? null : null);
+  const [y, setY] = useState<PickerRacket | null>(initialY ? byId.get(initialY) ?? null : null);
+  const [x, setX] = useState<PickerRacket | null>(initialX ? byId.get(initialX) ?? null : null);
   const ready = y != null && x != null && y.id !== x.id;
 
   return (

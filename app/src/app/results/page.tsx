@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/site";
 import { decodeProfile, rankAll, recommend } from "@engine/engine";
 import { getCatalogue } from "@/lib/catalogue";
 import { getPhotoForRacket } from "@/lib/images";
-import type { RacketPhotoData } from "@/lib/photo";
+import { photoSources, type RacketPhotoSources } from "@/lib/photo";
 import { ResultsView } from "@/components/ResultsView";
 
 export const metadata: Metadata = pageMetadata({
@@ -34,9 +34,9 @@ export default async function ResultsPage({
     ? catalogue.rackets.find((r) => r.id === profile.likedId) ?? null
     : null;
 
-  const photosById: Record<string, RacketPhotoData | null> = {};
+  const photosById: Record<string, RacketPhotoSources | null> = {};
   for (const p of result.picks) {
-    photosById[p.racket.id] = getPhotoForRacket(p.racket.id);
+    photosById[p.racket.id] = photoSources(getPhotoForRacket(p.racket.id));
   }
 
   return (

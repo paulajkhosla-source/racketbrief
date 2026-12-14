@@ -1,11 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { Racket } from "@engine/types";
-import { feel, weightMid } from "@engine/feel";
-import { bestPrice } from "@engine/engine";
+import type { Racket } from "../../../engine/types";
+import { feel, weightMid } from "../../../engine/feel";
+import { bestPrice } from "../../../engine/engine";
 import type { SlimRacket } from "./slim";
 import { getImageManifest, getImageManifestMtime } from "./images";
-import type { RacketPhotoData } from "./photo";
+import { photoSources, type RacketPhotoData } from "./photo";
 
 interface CatalogueFile {
   generatedAt: string;
@@ -87,7 +87,6 @@ export function toSlimRacket(r: Racket, photo: RacketPhotoData | null = null): S
     weightMax: r.specs.weightMax.value,
     weightMid: weightMid(r),
     face: r.specs.face.value,
-    carbonK: r.specs.carbonK.value,
     core: r.specs.core.value,
     surface: r.specs.surface.value,
     level: r.specs.level.value,
@@ -98,17 +97,11 @@ export function toSlimRacket(r: Racket, photo: RacketPhotoData | null = null): S
     bestPriceGbp: bp?.priceGbp ?? null,
     anyGbp,
     ukInStock: bp != null,
-    shipsFrom: bp?.shipsFrom ?? null,
-    retailer: bp?.retailer ?? null,
-    priceChecked: bp?.checked ?? r.prices[0]?.checked ?? null,
-    imageUrl: r.imageUrl,
-    photo,
+    photo: photoSources(photo),
     feel: {
       power: f.power,
       control: f.control,
-      manoeuvrability: f.manoeuvrability,
       comfort: f.comfort,
-      grip: f.grip,
     },
   };
 }

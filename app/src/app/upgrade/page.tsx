@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getSlimCatalogue } from "@/lib/catalogue";
+import { toPickerRacket } from "@/lib/slim";
 import { OXDOG_UPGRADE_SLUG } from "@/lib/oxdogUpgrade";
 import { getUpgradePairs } from "@/lib/seo";
 import { pageMetadata } from "@/lib/site";
@@ -45,7 +46,7 @@ export default async function UpgradeIndexPage({ searchParams }: { searchParams:
           </p>
         </header>
 
-        <UpgradePicker items={slim.items} initialY={y && ids.has(y) ? y : null} initialX={x && ids.has(x) ? x : null} />
+        <UpgradePicker items={slim.items.map(toPickerRacket)} initialY={y && ids.has(y) ? y : null} initialX={x && ids.has(x) ? x : null} />
 
         {popular.length > 0 && (
           <section aria-labelledby="popular-heading" className="space-y-3">

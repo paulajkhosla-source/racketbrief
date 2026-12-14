@@ -1,0 +1,99 @@
+.hero {
+  background: #050e1d;
+  overflow: clip;
+  color: white;
+}
+
+.frame {
+  position: relative;
+  display: grid;
+  align-items: end;
+  isolation: isolate;
+  max-width: 34rem;
+  margin: auto;
+}
+
+.media, .copy {
+  grid-area: 1 / 1;
+  position: relative;
+  min-width: 0;
+}
+
+.media {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  align-self: start;
+  z-index: -1;
+}
+
+.copy {
+  padding: 0 5.2% 1.75rem;
+  margin-top: 61%;
+}
+
+.copy h1 {
+  font: 800 clamp(2.55rem,14.15vw,5rem)/1.03 var(--font-display-stack);
+  letter-spacing: -.04em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem clamp(.75rem, 4.8vw, 1.75rem);
+  margin-top: 1.4rem;
+  font-size: clamp(.8125rem, 3.5vw, 1rem);
+}
+
+.actions a {
+  display: inline-flex;
+  gap: .4rem;
+  align-items: center;
+  font-weight: 650;
+  min-height: 3rem;
+}
+
+.primary {
+  padding: .75rem clamp(.85rem,4.7vw,1.6rem);
+  background: var(--volt);
+  border-radius: 5rem;
+  color: var(--volt-ink);
+}
+
+.primary:hover { background: #e2ff85; }
+
+@media (max-width: 47.99rem) {
+  .media { position: absolute; top: 0; height: 100%; }
+  .media img, .media video { object-fit: cover; object-position: top; }
+}
+
+@media (min-width: 34rem) and (max-width: 47.99rem) {
+  .media { mask-image: linear-gradient(to right,transparent,black 12% 88%,transparent); }
+  .media button { left: 15%; }
+}
+
+@media (min-width: 48rem) {
+  .frame {
+    max-width: 77.5rem;
+    align-items: center;
+    min-height: clamp(24rem,40vw,31rem);
+  }
+  .media {
+    position: absolute;
+    inset: 0 auto 0 15%;
+    width: 87%;
+    aspect-ratio: auto;
+    height: 100%;
+    mask-image: linear-gradient(to right,transparent,black 22% 94%,transparent);
+  }
+  .media img, .media video { object-fit: cover; object-position: 60% 37%; }
+  .media button { right: 10%; }
+  .copy {
+    margin: 0;
+    padding: 3.25rem 0 3.75rem max(1.25rem, (100% - 75rem) / 2);
+    width: 58%;
+  }
+  .copy h1 { font-size: clamp(3.875rem, 7.4vw, 6.1rem); }
+  .actions { margin-top: 2rem; }
+  .actions a { min-height: 3.5rem; gap: .625rem; }
+}

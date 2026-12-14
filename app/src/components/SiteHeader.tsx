@@ -59,6 +59,10 @@ const NAV_LINKS = [
   { href: "/about", matchPrefix: "/about", label: "About" },
 ];
 
+export function hasWideLayout(pathname: string) {
+  return pathname === "/" || /^\/(rackets|brands)\/[^/]+$/.test(pathname);
+}
+
 export function SiteHeader() {
   const pathname = usePathname();
   const { resolved, toggle } = useTheme();
@@ -71,6 +75,7 @@ export function SiteHeader() {
       ? `/compare?ids=${encodeURIComponent(items.map((i) => i.id).join(","))}`
       : "/compare";
 
+  const wide = hasWideLayout(pathname);
   const links = NAV_LINKS.map((item) => {
     const compare = item.href === "/compare";
     const active = pathname === item.matchPrefix || pathname.startsWith(`${item.matchPrefix}/`);
@@ -110,7 +115,7 @@ export function SiteHeader() {
         if (!event.currentTarget.contains(event.relatedTarget)) setMobileOpen(false);
       }}
     >
-      <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+      <div className={`mx-auto flex h-full items-center justify-between gap-3 ${wide ? "max-w-[77.5rem] px-5" : "max-w-6xl px-4 sm:px-6"}`}>
         <Link
           href="/"
           className="inline-flex min-h-11 items-center gap-2.5 rounded-lg"
@@ -118,12 +123,14 @@ export function SiteHeader() {
         >
           <BrandMark className="h-9 w-9" />
           <div className="flex flex-col leading-none">
-            <span className="font-display text-xl font-extrabold leading-tight text-[var(--ink)]">
+            <span className={`font-display font-extrabold leading-tight text-[var(--ink)] ${wide ? "text-2xl" : "text-xl"}`}>
               RacketBrief
             </span>
-            <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--ink-muted)]">
-              UK Padel Guide
-            </span>
+            {!wide && (
+              <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                UK Padel Guide
+              </span>
+            )}
           </div>
         </Link>
 

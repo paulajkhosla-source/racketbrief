@@ -3,17 +3,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import type { RacketPhotoData } from "@/lib/photo";
+import { toCompareEntry, type CompareEntry } from "@/lib/compareEntry";
 
 const CompareDock = dynamic(() => import("./CompareDock"), { loading: () => null });
 
-export interface CompareEntry {
-  id: string;
-  brand: string;
-  model: string;
-  year: number | null;
-  photo?: RacketPhotoData | null;
-}
+export type { CompareEntry } from "@/lib/compareEntry";
 
 interface CompareContextValue {
   items: CompareEntry[];
@@ -40,18 +34,6 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CompareEntry[]>([]);
   const pathname = usePathname();
 
-  useEffect(() => {
-    try {
-      const raw = window.sessionStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as CompareEntry[];
-        if (Array.isArray(parsed)) setItems(parsed.slice(0, MAX_COMPARE));
-      }
-    } catch {
-      // Ignore storage errors
-    }
-  }, []);
-
   const persist = useCallback((next: CompareEntry[]) => {
     setItems(next);
     try {
@@ -61,10 +43,24 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  useEffect(() => {
+    try {
+      const raw = window.sessionStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as CompareEntry[];
+        // Older rb-compare-v1 entries may include full photo credits or no photo.
+        if (Array.isArray(parsed)) persist(parsed.slice(0, MAX_COMPARE).map(toCompareEntry));
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, [persist]);
+
   const has = useCallback((id: string) => items.some((x) => x.id === id), [items]);
 
   const toggle = useCallback(
-    (entry: CompareEntry) => {
+    (racket: CompareEntry) => {
+      const entry = toCompareEntry(racket);
       setItems((prev) => {
         const exists = prev.some((x) => x.id === entry.id);
         let next: CompareEntry[];

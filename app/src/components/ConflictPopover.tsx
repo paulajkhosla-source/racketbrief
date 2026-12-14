@@ -13,10 +13,12 @@ export interface ConflictEntry {
 export function ConflictPopover({
   entries,
   compact = false,
+  openOnHover = true,
   align = "left",
 }: {
   entries: ConflictEntry[];
   compact?: boolean;
+  openOnHover?: boolean;
   align?: "left" | "right";
 }) {
   const [open, setOpen] = useState(false);
@@ -47,8 +49,8 @@ export function ConflictPopover({
     <span
       ref={wrapRef}
       className="relative inline-flex items-center"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onMouseEnter={openOnHover ? () => setOpen(true) : undefined}
+      onMouseLeave={openOnHover ? () => setOpen(false) : undefined}
     >
       <button
         type="button"

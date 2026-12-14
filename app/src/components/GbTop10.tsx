@@ -1,13 +1,18 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { formatDateUk } from "@/lib/format";
-import { CONFIDENCE_LABEL, racketLabel, rankTag, shownPlayers, type GbDisplayPlayer } from "@/lib/gbTop10";
+import { CONFIDENCE_LABEL, racketLabel, rankTag, type GbDisplayPlayer } from "@/lib/gbDisplay";
+import type { RacketPhotoSources } from "@/lib/photo";
+import { useNearby } from "./useNearby";
+import styles from "./GbTop10.module.css";
 
 interface Props {
   men: GbDisplayPlayer[];
   women: GbDisplayPlayer[];
+  photos: Record<string, RacketPhotoSources | null>;
   rankingDateLabel: string;
   rankingSourceUrl: string;
   basis: string;
@@ -19,80 +24,157 @@ function formatShort(iso: string | null): string {
   return iso ? formatDateUk(iso) : "undated";
 }
 
-function Row({ p, category }: { p: GbDisplayPlayer; category: Tab }) {
-  const label = racketLabel(p);
-  const conf = CONFIDENCE_LABEL[p.confidence];
+function ModelLink({ player, compact = false }: { player: GbDisplayPlayer; compact?: boolean }) {
+  const model = racketLabel(player).text;
   return (
-    <li
-      data-testid="gb-top10-row"
-      data-kind={label.kind}
-      className={`flex items-start gap-3 border-t border-[var(--border)] px-4 py-3.5 first:border-t-0 sm:items-center sm:px-6 sm:py-4 ${label.kind === "model" ? "" : "opacity-90"}`}
+    <Link
+      href={`/rackets/${player.catalogueId}`}
+      prefetch={false}
+      className={compact ? styles.shortcut : undefined}
+      data-testid="gb-top10-racket-link"
     >
-      <span
-        data-testid="gb-top10-rank"
-        className="font-mono-num mt-0.5 w-9 shrink-0 text-right text-sm font-extrabold text-[var(--ink-muted)] sm:mt-0"
-      >
-        {rankTag(category, p.rank)}
+      <span className={compact ? "sr-only" : undefined}>
+        {model}
+        {player.linkNote && <small> {player.linkNote}</small>}
       </span>
-      <div className="min-w-0 flex-1 sm:grid sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:items-center sm:gap-4">
-        <div className={`truncate text-[15px] text-[var(--ink)] ${label.kind === "model" ? "font-semibold" : "font-medium"}`}>{p.player}</div>
-        <div className="min-w-0 text-sm">
-          {p.catalogueId ? (
-            <Link
-              href={`/rackets/${p.catalogueId}`}
-              data-testid="gb-top10-racket-link"
-              className="font-medium text-[var(--accent)] underline underline-offset-2"
-            >
-              {label.text}
-              {p.linkNote ? <span className="font-normal text-[var(--ink-muted)]"> ({p.linkNote})</span> : null}
-            </Link>
-          ) : (
-            <span className={label.kind === "model" ? "font-medium text-[var(--ink)]" : "text-[var(--ink-muted)]"}>
-              {label.text}
-            </span>
-          )}
-          {conf ? (
-            <span
-              data-testid="gb-top10-confidence"
-              className="ml-2 whitespace-nowrap rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-1.5 py-0.5 align-middle text-xs font-semibold uppercase tracking-wide text-[var(--ink-muted)]"
-            >
-              {conf}
-            </span>
-          ) : null}
-        </div>
-      </div>
-    </li>
+      <ArrowUpRight size={18} aria-hidden="true" className="shrink-0" />
+    </Link>
   );
 }
 
-export function GbTop10({ men, women, rankingDateLabel, rankingSourceUrl, basis }: Props) {
-  const [tab, setTab] = useState<Tab>("men");
-  const tabs: { key: Tab; label: string; list: GbDisplayPlayer[] }[] = [
-    { key: "men", label: "Men", list: shownPlayers(men) },
-    { key: "women", label: "Women", list: shownPlayers(women) },
-  ];
+function Ranking({ list, category, photos }: { list: GbDisplayPlayer[]; category: Tab; photos: Props["photos"] }) {
+  // Open on the first linked photo in rank order. Confidence belongs to the player claim.
+  const [rank, setRank] = useState(() => {
+    const illustrated = list.find((p) => p.catalogueId && photos[p.catalogueId]);
+    return (illustrated ?? list[0])?.rank;
+  });
+  const previewId = `gb-preview-${category}`;
+  const preview = useRef<HTMLDivElement>(null);
+  const nearby = useNearby(preview);
 
   return (
-    <div>
-      <div role="tablist" aria-label="GB top players by category" className="mb-4 inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] p-1">
-        {tabs.map((t) => (
-          <button
-            key={t.key}
-            type="button"
-            role="tab"
-            id={`gb-tab-${t.key}`}
-            aria-selected={tab === t.key}
-            aria-controls={`gb-panel-${t.key}`}
-            onClick={() => setTab(t.key)}
-            className={`rounded-full px-5 py-2 text-sm font-bold transition ${
-              tab === t.key
-                ? "bg-[var(--volt)] text-[var(--volt-ink)] shadow-sm"
-                : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-            }`}
-          >
-            {t.label}
-          </button>
-        ))}
+    <div className={styles.board}>
+      <div ref={preview} id={previewId} className={styles.previews} aria-live="polite" aria-atomic="true">
+        {list.map((p) => {
+          const photo = p.catalogueId ? photos[p.catalogueId] : null;
+          const label = racketLabel(p);
+          return (
+            <div key={p.rank} className={styles.profile} data-selected={rank === p.rank} data-illustrated={!!photo}>
+              {photo && nearby && rank === p.rank && (
+                <img
+                  alt=""
+                  src={photo.src400}
+                  loading="lazy"
+                  decoding="async"
+                  width="400"
+                  height="400"
+                  data-cutout={photo.cutout}
+                  className={styles.photo}
+                />
+              )}
+              <div className={styles.caption}>
+                <div className={styles.number}>{rankTag(category, p.rank)}</div>
+                <span className={styles.certainty}>{CONFIDENCE_LABEL[p.confidence]}</span>
+                <h3>{p.player}</h3>
+                {p.catalogueId ? (
+                  rank === p.rank ? <ModelLink player={p} /> : <noscript><ModelLink player={p} /></noscript>
+                ) : (
+                  <span>{label.text}</span>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <ol className={styles.list}>
+        {list.map((p) => {
+          const shortcut = p.catalogueId && rank !== p.rank;
+          return (
+            <li key={p.rank} data-testid="gb-top10-row" data-kind={racketLabel(p).kind}>
+              <button
+                type="button"
+                aria-pressed={rank === p.rank}
+                aria-controls={previewId}
+                onClick={() => {
+                  setRank(p.rank);
+                  // A lower rank can be tapped after the photo has scrolled out of view.
+                  preview.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+                }}
+              >
+                <span className={styles.rank} data-testid="gb-top10-rank">{rankTag(category, p.rank)}</span>
+                <span className={styles.player}>{p.player}</span>
+                <span className={styles.brand}>{p.racketBrand}</span>
+                <span className={styles.badge} data-testid="gb-top10-confidence">
+                  {CONFIDENCE_LABEL[p.confidence]}
+                </span>
+                {!shortcut && <ChevronRight aria-hidden="true" size={16} />}
+              </button>
+              {shortcut && <ModelLink player={p} compact />}
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  );
+}
+
+export function GbTop10({ men, women, photos, rankingDateLabel, rankingSourceUrl, basis }: Props) {
+  // Don't accept keyboard focus until the tab handlers are attached.
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => setInteractive(true), []);
+  const [tab, setTab] = useState<Tab>("men");
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const tabs: { key: Tab; label: string; list: GbDisplayPlayer[] }[] = [
+    { key: "men", label: "Men", list: men },
+    { key: "women", label: "Women", list: women },
+  ];
+
+  function onTabKey(event: React.KeyboardEvent<HTMLButtonElement>, index: number) {
+    let next: number;
+    switch (event.key) {
+      case "ArrowLeft": next = (index + tabs.length - 1) % tabs.length; break;
+      case "ArrowRight": next = (index + 1) % tabs.length; break;
+      case "Home": next = 0; break;
+      case "End": next = tabs.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    buttons.current[next]?.focus();
+  }
+
+  return (
+    <div className="rb-gb">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-1">
+        <a href={rankingSourceUrl} rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-[var(--ink-muted)] hover:underline">
+          <span className="hidden min-[360px]:inline">GB top 10 ·</span>
+          {rankingDateLabel} <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+        <div
+          role="tablist"
+          inert={!interactive}
+          aria-hidden={!interactive}
+          aria-label="GB top players by category"
+          className={styles.tabs}
+        >
+          {tabs.map((t, i) => (
+            <button
+              key={t.key}
+              ref={(button) => { buttons.current[i] = button; }}
+              type="button"
+              role="tab"
+              id={`gb-tab-${t.key}`}
+              aria-selected={tab === t.key}
+              aria-controls={`gb-panel-${t.key}`}
+              tabIndex={tab === t.key ? 0 : -1}
+              onKeyDown={(event) => onTabKey(event, i)}
+              onFocus={() => setTab(t.key)}
+              onClick={() => setTab(t.key)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {tabs.map((t) => (
@@ -101,46 +183,38 @@ export function GbTop10({ men, women, rankingDateLabel, rankingSourceUrl, basis 
           role="tabpanel"
           id={`gb-panel-${t.key}`}
           aria-labelledby={`gb-tab-${t.key}`}
+          tabIndex={0}
           hidden={tab !== t.key}
           data-testid={`gb-top10-${t.key}`}
-          className="rounded-3xl rb-card overflow-hidden"
+          className={styles.panel}
         >
-          <ol>
-            {t.list.map((p) => (
-              <Row key={p.rank} p={p} category={t.key} />
-            ))}
-          </ol>
+          <noscript><h3 className="px-4 pt-4 font-bold sm:px-6">{t.label}</h3></noscript>
+          <Ranking list={t.list} category={t.key} photos={photos} />
         </div>
       ))}
 
-      <p className="mt-4 text-xs font-medium text-[var(--ink-muted)]" data-testid="gb-top10-shown-note">
-        Showing players whose racket we&apos;ve confirmed; more as we confirm them. &quot;Likely&quot; and &quot;Unsure&quot; are less certain.
-      </p>
-
-      <p className="mt-1 text-xs text-[var(--ink-muted)]" data-testid="gb-top10-note">
-        Rankings: GB ranking (FIP), as of {rankingDateLabel}.{" "}
-        <a href={rankingSourceUrl} rel="noopener noreferrer" className="font-medium text-[var(--accent)] underline underline-offset-2">
-          Ranking source
-        </a>
-      </p>
-
-      <details className="rb-details mt-2 text-xs text-[var(--ink-muted)]" data-testid="gb-top10-sources">
-        <summary className="cursor-pointer font-semibold text-[var(--ink)]">Sources and how we confirm</summary>
+      <details className="rb-details mt-2 text-sm text-[var(--ink-muted)]" data-testid="gb-top10-sources">
+        <summary className="min-h-11 cursor-pointer font-semibold text-[var(--ink)]">Ranks and sources</summary>
+        <p data-testid="gb-top10-shown-note">
+          Showing players whose racket we&apos;ve confirmed; more as we confirm them. &quot;Likely&quot; and &quot;Unsure&quot; are less certain.
+        </p>
+        <p className="mt-2" data-testid="gb-top10-note">
+          Rankings: GB ranking (FIP), as of {rankingDateLabel}. {basis}.
+        </p>
         <p className="mt-2">
-          Numbers are GB ranks, so gaps are players we haven&apos;t confirmed yet. Racket links go to RacketBrief pages.
+          Gaps are players whose brand we haven&apos;t confirmed. Racket links show the catalogue version.
           Only rackets named by the brand or player are listed.
         </p>
-        <p className="mt-2">{basis}.</p>
-        <div className="mt-2 grid gap-x-8 gap-y-1 sm:grid-cols-2">
+        <div className="mt-3 grid gap-x-8 gap-y-2 sm:grid-cols-2">
           {tabs.map((t) => (
-            <ul key={t.key} className="space-y-1">
+            <ul key={t.key} className="space-y-2">
               {t.list.map((p) => (
                 <li key={p.rank}>
-                  <span className="font-mono-num">{rankTag(t.key, p.rank)}</span> {p.player}:{" "}
-                  {p.sourceLabel ? <>{p.sourceLabel}; model page: </> : null}
-                  <a href={p.sourceUrl} rel="noopener noreferrer" className="text-[var(--accent)] underline underline-offset-2">
-                    source
+                  <span className="font-mono-num">{rankTag(t.key, p.rank)}</span>{" "}
+                  <a href={p.sourceUrl} rel="noopener noreferrer" className="font-semibold text-[var(--accent)] underline underline-offset-2">
+                    {p.player}
                   </a>{" "}
+                  {p.sourceLabel && <span>· {p.sourceLabel} · model page </span>}
                   ({formatShort(p.sourceDate)}, checked {formatShort(p.checked)})
                 </li>
               ))}

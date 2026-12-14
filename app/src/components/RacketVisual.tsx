@@ -258,6 +258,14 @@ function holesForShape(shape: Shape, variant: 0 | 1 | 2): [number, number][] {
   return out;
 }
 
+export function racketGeometry(shape: Shape, holeVariant: 0 | 1 | 2 = 0) {
+  const paths = HEAD_PATHS[shape];
+  // Round caps turn zero-length strokes into dots. Two paths cover the whole
+  // matrix and its highlights without hydrating three nodes per hole.
+  const holes = holesForShape(shape, holeVariant).map(([x, y]) => `M${x} ${y}h0`).join("");
+  return { paths, holes };
+}
+
 export interface RacketVisualProps {
   id?: string;
   brand: string;
@@ -382,10 +390,7 @@ export function RacketVisual({
 
   const seedKey = id || `${brand}|${model}`;
   const { palette: pal, motifVariant, holeVariant } = paletteForRacket(brand, seedKey);
-  const paths = HEAD_PATHS[shape];
-  // Round caps turn zero-length strokes into dots. Two paths cover the whole
-  // matrix and its highlights without hydrating three nodes per hole.
-  const holes = holesForShape(shape, holeVariant).map(([x, y]) => `M${x} ${y}h0`).join("");
+  const { paths, holes } = racketGeometry(shape, holeVariant);
   const isCarbon = face === "carbon" || face === "aluminised_carbon";
   const isAlum = face === "aluminised_carbon";
   const monogram = brand

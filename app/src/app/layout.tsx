@@ -13,6 +13,8 @@ import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 const displayFont = localFont({
   src: "./fonts/bricolage-grotesque-latin.woff2",
   weight: "800",
+  // The wordmark needs this weight on the first paint, alongside the lead image.
+  preload: true,
   variable: "--font-bricolage",
   display: "optional",
 });

@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useId, useState } from "react";
-import { motion } from "motion/react";
 
 export function FitDots({
   fit,
@@ -17,7 +16,6 @@ export function FitDots({
   return (
     <div
       className="relative inline-flex items-center gap-2"
-      aria-label={`Fit: ${clamped} out of 5`}
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
     >
@@ -28,12 +26,10 @@ export function FitDots({
         {[1, 2, 3, 4, 5].map((n) => {
           const active = n <= clamped;
           return (
-            <motion.span
+            <span
               key={n}
-              initial={{ scale: 0.4, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ delay: n * 0.05, type: "spring", stiffness: 450, damping: 24 }}
-              className={`h-2.5 w-2.5 rounded-full ${
+              style={{ animationDelay: `${n * 50}ms` }}
+              className={`rb-fit-dot h-2.5 w-2.5 rounded-full ${
                 active
                   ? "bg-[var(--volt)] ring-1 ring-[var(--volt-ink)]/25 dark:ring-0"
                   : "bg-[var(--bg-subtle)] border border-[var(--border-strong)]"
@@ -47,6 +43,8 @@ export function FitDots({
         onClick={() => setOpen((v) => !v)}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
+        onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}
+        aria-label={`Fit: ${clamped}/5`}
         aria-describedby={open ? tipId : undefined}
         className="font-mono-num text-xs font-semibold text-[var(--ink)] cursor-pointer"
         title="Absolute fit against your quiz target (1–5)"

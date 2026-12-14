@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import type { RacketPhotoData } from "@/lib/photo";
+import type { RacketPhotoSources } from "@/lib/photo";
 
 export type RacketPhotoVariant = "xs" | "sm" | "compare" | "card" | "md" | "lg" | "detail" | "hero";
 
@@ -9,9 +9,11 @@ export interface RacketPhotoProps {
   brand: string;
   model: string;
   year?: number | null;
-  photo: RacketPhotoData | null;
+  photo: RacketPhotoSources | null;
   variant?: RacketPhotoVariant;
   priority?: boolean;
+  /** Let the parent supply a sized stage, without the stock frame or floor. */
+  bare?: boolean;
   hoverLift?: boolean;
   className?: string;
 }
@@ -127,6 +129,7 @@ export function RacketPhoto({
   photo,
   variant = "md",
   priority = false,
+  bare = false,
   hoverLift = true,
   className = "",
 }: RacketPhotoProps) {
@@ -140,8 +143,9 @@ export function RacketPhoto({
     return (
       <div
         data-photo-state="placeholder"
+        role="img"
         aria-label={`${alt} — photo not available`}
-        className={`relative flex flex-col items-center justify-center overflow-hidden border border-dashed border-[var(--border-strong)] bg-[var(--bg-subtle)]/55 text-center select-none px-2.5 py-2 ${meta.boxClass} ${className}`}
+        className={`relative flex flex-col items-center justify-center overflow-hidden border border-dashed border-[var(--border-strong)] text-center select-none px-2.5 py-2 ${bare ? "size-full bg-[var(--bg-subtle)]" : `bg-[var(--bg-subtle)]/55 ${meta.boxClass}`} ${className}`}
       >
         <div
           aria-hidden="true"
@@ -167,6 +171,34 @@ export function RacketPhoto({
   const useHighRes = variant === "lg" || variant === "detail" || variant === "hero";
   const imgSrc = useHighRes ? photo.src800 : photo.src400;
   const srcSet = `${photo.src400} 400w, ${photo.src800} 800w`;
+
+  if (bare) {
+    const image = (
+      <img
+        data-photo-state="photo"
+        data-cutout={photo.cutout}
+        src={imgSrc}
+        srcSet={srcSet}
+        sizes={meta.sizes}
+        width={meta.width}
+        height={meta.height}
+        alt={alt}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
+        onError={() => setFailed(true)}
+        className={`size-full object-contain ${className}`}
+      />
+    );
+    // The enlarged viewer requests the 800px original on demand.
+    if (variant !== "detail") return image;
+    return (
+      <picture className="contents">
+        <source media="(max-width: 28rem)" srcSet={photo.src400} />
+        {image}
+      </picture>
+    );
+  }
 
   // Cutout transparent WebP: designed stage with radial spotlight + subtle reflective floor shadow
   if (photo.cutout) {

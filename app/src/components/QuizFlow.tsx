@@ -15,7 +15,7 @@ import {
 import type { Axis, Path, Profile } from "@engine/engine";
 import { encodeProfile } from "@engine/engine";
 import { FEEL_WORDS, type FeelWord } from "@engine/feel";
-import { countMatchingSlim, fuzzySearchSlim, type SlimRacket } from "@/lib/slim";
+import { countMatchingSlim, fuzzySearchSlim, type QuizCatalogue } from "@/lib/slim";
 import { formatPriceGbp, SHAPE_LABEL } from "@/lib/format";
 import { RacketPhoto } from "./RacketPhoto";
 import { FeelWordTooltip } from "./FeelWordTooltip";
@@ -153,11 +153,7 @@ export function QuizFlow({
   path,
   slimItems,
   initialProfile,
-}: {
-  path: Path;
-  slimItems: SlimRacket[];
-  initialProfile: Profile;
-}) {
+}: QuizCatalogue & { initialProfile: Profile }) {
   const router = useRouter();
   const steps = STEPS_BY_PATH[path];
   const [stepIdx, setStepIdx] = useState(0);
@@ -179,14 +175,15 @@ export function QuizFlow({
   const currentStep = steps[stepIdx];
   const progressPct = Math.round(((stepIdx + 1) / steps.length) * 100);
 
+  const searchItems = path === "like" ? slimItems : null;
   const likedRacket = useMemo(
-    () => (profile.likedId ? slimItems.find((x) => x.id === profile.likedId) : undefined),
-    [profile.likedId, slimItems]
+    () => (profile.likedId ? searchItems?.find((x) => x.id === profile.likedId) : undefined),
+    [profile.likedId, searchItems]
   );
 
   const searchResults = useMemo(
-    () => fuzzySearchSlim(slimItems, searchQuery, 12),
-    [slimItems, searchQuery]
+    () => (searchItems ? fuzzySearchSlim(searchItems, searchQuery, 12) : []),
+    [searchItems, searchQuery]
   );
 
   const matchCount = useMemo(

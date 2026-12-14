@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { decodeProfile, type Path } from "@engine/engine";
 import { getSlimCatalogue } from "@/lib/catalogue";
+import { quizCatalogue } from "@/lib/slim";
 import { QuizFlow } from "@/components/QuizFlow";
 
 const VALID_PATHS: Path[] = ["first", "upgrade", "like"];
@@ -62,7 +63,7 @@ export default async function FindPathPage({
 
   return (
     <div className="court-mesh min-h-[calc(100dvh-4rem)]">
-      <QuizFlow path={path as Path} slimItems={slim.items} initialProfile={initialProfile} />
+      <QuizFlow {...quizCatalogue(initialProfile.path, slim.items)} initialProfile={initialProfile} />
     </div>
   );
 }

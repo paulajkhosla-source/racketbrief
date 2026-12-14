@@ -42,7 +42,7 @@ import {
   SHAPE_LABEL,
   SURFACE_LABEL,
 } from "@/lib/format";
-import type { RacketPhotoData } from "@/lib/photo";
+import type { RacketPhotoSources } from "@/lib/photo";
 import { RacketPhoto } from "./RacketPhoto";
 import { FitDots } from "./FitDots";
 import { FeelBars } from "./FeelBars";
@@ -59,7 +59,7 @@ interface ResultsViewProps {
   result: Result;
   rankedCount: number;
   likedRacket: Racket | null;
-  photosById: Record<string, RacketPhotoData | null>;
+  photosById: Record<string, RacketPhotoSources | null>;
   generatedAt: string;
 }
 
@@ -607,7 +607,7 @@ function PickCard({
   togglePrices: () => void;
   index: number;
   target: Result["target"];
-  photo: RacketPhotoData | null;
+  photo: RacketPhotoSources | null;
 }) {
   const [expandedMobile, setExpandedMobile] = useState(false);
   const { racket, feel, role, fit, reasons, tradeoffs, bestPrice } = pick;

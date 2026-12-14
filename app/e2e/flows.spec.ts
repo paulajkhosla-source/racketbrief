@@ -229,6 +229,34 @@ test.describe("RacketBrief core UK padel flows", () => {
     await expect(page.getByText(/Published specifications & provenance/i)).toBeVisible();
   });
 
+  test("the compare tray restores v1 entries, keeps the URL order and drops unused data", async ({ page }) => {
+    await page.goto("/rackets", { waitUntil: "networkidle" });
+    const cards = page.locator("article");
+    const pictured = cards.filter({ has: page.locator("img") }).first();
+    const src = await pictured.locator("img").first().getAttribute("src");
+    await pictured.getByRole("button", { name: /^Compare / }).click();
+    await cards.getByRole("button", { name: /^Compare / }).first().click();
+    const tray = page.getByRole("link", { name: "Compare (2)" });
+    await expect(tray).toBeVisible();
+    const entries = await page.evaluate(() => {
+      const items = JSON.parse(sessionStorage.getItem("rb-compare-v1")!);
+      const legacy = structuredClone(items);
+      Object.assign(legacy[0].photo, { credit: "Old credit", page: "/source" });
+      delete legacy[1].photo;
+      sessionStorage.setItem("rb-compare-v1", JSON.stringify(legacy));
+      return items;
+    });
+    expect(entries).toHaveLength(2);
+    expect(Object.keys(entries[0]).sort()).toEqual(["brand", "id", "model", "photo", "year"]);
+    expect(entries[0].photo).toEqual({ src400: src, src800: expect.any(String), cutout: expect.any(Boolean) });
+    await page.goto("/about");
+    await expect(tray).toHaveAttribute("href", `/compare?ids=${entries[0].id}%2C${entries[1].id}`);
+    await expect(page.locator(`img[src="${src}"]`)).toBeVisible();
+    expect(await page.evaluate(() => JSON.parse(sessionStorage.getItem("rb-compare-v1")!))).toEqual([
+      entries[0], { ...entries[1], photo: null },
+    ]);
+  });
+
   test("compare icon buttons add rackets and render non-overlapping comparison table", async ({
     page,
   }) => {

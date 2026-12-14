@@ -8,7 +8,7 @@ import type { FeelScores, Racket, Sourced } from "@engine/types";
 import { FEEL_WORDS, type FeelWord } from "@engine/feel";
 import { bestPrice } from "@engine/engine";
 import { sortPricesForDisplay } from "@/lib/affiliate";
-import { fuzzySearchSlim, type SlimRacket } from "@/lib/slim";
+import { fuzzySearchSlim, type PickerRacket } from "@/lib/slim";
 import {
   AUDIENCE_LABEL,
   CONFIDENCE_LABEL,
@@ -57,7 +57,7 @@ export function CompareView({
   slimItems,
 }: {
   bundles: CompareRacketBundle[];
-  slimItems: SlimRacket[];
+  slimItems: PickerRacket[];
 }) {
   const router = useRouter();
   const [pickerOpen, setPickerOpen] = useState(bundles.length === 0);
@@ -69,10 +69,10 @@ export function CompareView({
     sortPricesForDisplay(racket.prices.filter((p) => p.priceGbp != null)),
   );
 
-  const candidates = useMemo(() => {
-    const filtered = slimItems.filter((item) => !currentIds.includes(item.id));
-    return fuzzySearchSlim(filtered, query, 12);
-  }, [currentIds, query, slimItems]);
+  const candidates = useMemo(
+    () => (pickerOpen ? fuzzySearchSlim(slimItems, query, 12) : []),
+    [pickerOpen, query, slimItems]
+  );
 
   const updateIds = (nextIds: string[]) => {
     const unique = [...new Set(nextIds)].slice(0, 4);

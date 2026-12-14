@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import type { GbTop10Data } from "../src/lib/gbTop10";
 
-type P = { rank: number; player: string; racketBrand: string | null; racketModel: string | null; catalogueId: string | null };
-const gb = JSON.parse(readFileSync(path.resolve(__dirname, "../../data/gb-top10.json"), "utf8")) as { men: P[]; women: P[] };
+const gb = JSON.parse(readFileSync(path.resolve(__dirname, "../../data/gb-top10.json"), "utf8")) as GbTop10Data;
 const shownMen = gb.men.filter((p) => p.racketBrand);
 const shownWomen = gb.women.filter((p) => p.racketBrand);
 const hiddenAll = [...gb.men, ...gb.women].filter((p) => !p.racketBrand);
@@ -48,6 +48,35 @@ test.describe("Homepage: What GB's top players use", () => {
     await expect(page.getByTestId("gb-top10-sources")).not.toContainText(hiddenAll[0].player);
     await page.getByRole("tab", { name: "Men", exact: true }).click();
     await expect(page.getByTestId("gb-top10-men")).toBeVisible();
+  });
+
+  test("one tab stop follows focus with Left, Right, Home, End and wrapping", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const tabs = page.getByRole("tablist", { name: "GB top players by category" });
+    const men = tabs.getByRole("tab", { name: "Men", exact: true });
+    const women = tabs.getByRole("tab", { name: "Women", exact: true });
+    await men.focus();
+    await expect(men).toHaveAttribute("tabindex", "0");
+    await expect(women).toHaveAttribute("tabindex", "-1");
+    for (const [key, name] of [
+      ["ArrowLeft", "Women"], ["ArrowRight", "Men"],
+      ["ArrowRight", "Women"], ["ArrowLeft", "Men"],
+      ["End", "Women"], ["Home", "Men"], ["End", "Women"],
+    ]) {
+      await page.keyboard.press(key);
+      const active = tabs.getByRole("tab", { name, exact: true, selected: true });
+      await expect(active).toBeFocused();
+      await expect(active).toHaveAttribute("tabindex", "0");
+      await expect(tabs.getByRole("tab", { selected: false })).toHaveAttribute("tabindex", "-1");
+      const panel = page.getByRole("tabpanel", { name, exact: true });
+      await expect(panel).toBeVisible();
+      await expect(active).toHaveAttribute("aria-controls", (await panel.getAttribute("id"))!);
+    }
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("tabpanel", { name: "Women" })).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(women).toBeFocused();
   });
 
   test("brand-only rows are styled more lightly than model rows", async ({ page }) => {
@@ -132,5 +161,44 @@ test.describe("Homepage: What GB's top players use", () => {
     expect(html).not.toContain("samjonespadel.com");
     expect(html).not.toContain("BZpqefnApxw");
     for (const p of [...shownMen, ...shownWomen]) expect(html, p.player).toContain(p.player);
+  });
+
+  test("private GB data stays out of HTML, React payloads and client bundles", async ({ page, request }) => {
+    const scripts: Promise<string>[] = [];
+    page.on("response", (response) => {
+      if (response.request().resourceType() === "script" && response.url().includes("/_next/static/")) {
+        scripts.push(response.text());
+      }
+    });
+    const document = await page.goto("/");
+    const react = await request.get("/", { headers: { RSC: "1" } });
+    expect(react.headers()["content-type"]).toContain("text/x-component");
+    const payload = await react.text();
+    expect(payload).toContain(shownWomen[0].player);
+    const bundles = (await Promise.all(scripts)).join("\n");
+    expect(bundles).toContain("gb-top10-rank");
+    const privateValues = [
+      gb.ranking.note, "extraEvidence",
+      ...hiddenAll.flatMap((p) => [p.player, p.sourceUrl]),
+      ...[...gb.men, ...gb.women].flatMap((p) => [
+        p.note, ...(p.extraEvidence ?? []).flatMap((entry) => [entry.claim, entry.url]),
+      ]),
+    ];
+    for (const [kind, contents] of Object.entries({ html: await document!.text(), payload, bundles })) {
+      expect(privateValues.filter((value) => contents.includes(value)), kind).toEqual([]);
+    }
+  });
+});
+
+test.describe("GB rankings without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("both public lists have headings and links without interactive tabs", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("tablist")).toHaveCount(0);
+    for (const name of ["Men", "Women"]) {
+      const panel = page.getByTestId(`gb-top10-${name.toLowerCase()}`);
+      await expect(panel.getByRole("heading", { name, exact: true })).toBeVisible();
+      await expect(panel.getByRole("link").first()).toBeVisible();
+    }
   });
 });

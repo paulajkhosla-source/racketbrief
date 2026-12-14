@@ -12,7 +12,7 @@ import {
   Search,
   X,
 } from "lucide-react";
-import type { BalanceBand, FaceMaterial, FeelScores, PriceSnapshot, Shape, Surface } from "@engine/types";
+import type { BalanceBand, FeelScores, PriceSnapshot, Shape } from "@engine/types";
 import { encodeProfile, type Pick, type Profile } from "@engine/engine";
 import {
   BALANCE_SHORT,
@@ -21,7 +21,7 @@ import {
   formatWeight,
   SHAPE_LABEL,
 } from "@/lib/format";
-import type { RacketPhotoData } from "@/lib/photo";
+import type { RacketPhotoSources } from "@/lib/photo";
 import { RacketPhoto } from "./RacketPhoto";
 import { FitDots } from "./FitDots";
 import { ConfidenceBadge, RoleBadge } from "./Badges";
@@ -39,11 +39,9 @@ export interface RankedRow {
   balance: BalanceBand | null;
   weightMin: number | null;
   weightMax: number | null;
-  surface: Surface | null;
-  face: FaceMaterial | null;
   touch: FeelScores["touch"];
   confidence: FeelScores["confidence"];
-  photo: RacketPhotoData | null;
+  photo: RacketPhotoSources | null;
   score: number;
   fit: number;
   shortlistRole: Pick["role"] | null;

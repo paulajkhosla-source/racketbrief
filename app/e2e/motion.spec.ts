@@ -85,10 +85,21 @@ for (const saveData of [true, false]) {
 }
 
 test("a finder anchor skips the film until it comes into view, then leaving pauses it", async ({ page }) => {
-  const { videos, pause, video } = film(page);
+  const { videos, pause, play, video } = film(page);
   await page.goto("/#find-options", { waitUntil: "networkidle" });
   await expect(page.locator("#ways-in-heading")).toBeInViewport();
   expect(videos.size).toBe(0);
+  const show = (fraction: number) => video.evaluate((el, fraction) => {
+    const box = el.getBoundingClientRect();
+    window.scrollBy({ top: box.bottom - box.height * fraction, behavior: "instant" });
+  }, fraction);
+  await show(0.48);
+  await expect(video).toBeInViewport({ ratio: 0.47 });
+  await expect(video).not.toBeInViewport({ ratio: 0.5 });
+  await expect(play).toBeHidden();
+  expect(videos.size).toBe(0);
+  await show(0.52);
+  await expect(pause).toBeVisible();
   await scroll(page, true);
   await expect(pause).toBeVisible();
   await scroll(page, false);
@@ -102,14 +113,120 @@ test("a refused autoplay keeps the poster and allows a retry", async ({ page }) 
     const play = HTMLMediaElement.prototype.play;
     HTMLMediaElement.prototype.play = function () {
       HTMLMediaElement.prototype.play = play;
-      performance.mark("autoplay-refused");
+      performance.mark("autoplay-refused", { detail: this.src });
       return Promise.reject(new DOMException("Autoplay blocked", "NotAllowedError"));
     };
   });
-  const { poster, play, pause } = film(page);
+  const { poster, play, pause, video } = film(page);
   await page.goto("/");
   await page.waitForFunction(() => performance.getEntriesByName("autoplay-refused").length);
   await expect(poster).toBeVisible();
   await play.click();
   await expect(pause).toBeVisible();
+  const original = await page.evaluate(() => (performance.getEntriesByName("autoplay-refused")[0] as PerformanceMark).detail);
+  await expect(video).toHaveJSProperty("src", original);
+});
+
+test("the supported MP4 waits for poster paint, load and idle when VP9 is unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    const supports = HTMLVideoElement.prototype.canPlayType;
+    HTMLVideoElement.prototype.canPlayType = function (type) {
+      return type.includes("webm") ? "" : supports.call(this, type);
+    };
+    const idle = window.requestIdleCallback.bind(window);
+    window.requestIdleCallback = (callback, options) => idle((deadline) => {
+      performance.mark("idle-slot");
+      callback(deadline);
+    }, options);
+    const play = HTMLVideoElement.prototype.play;
+    HTMLVideoElement.prototype.play = function () {
+      performance.mark("film-play");
+      return play.call(this);
+    };
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries() as LargestContentfulPaint[]) {
+        if (entry.element?.matches('[data-testid="film-hero"] picture img')) {
+          performance.mark("poster-painted", { startTime: entry.startTime });
+        }
+      }
+    }).observe({ type: "largest-contentful-paint", buffered: true });
+  });
+  const { videos, pause } = film(page);
+  await page.goto("/");
+  await expect(pause).toBeVisible();
+  expect([...videos]).toEqual([expect.stringMatching(/\.mp4$/)]);
+  await page.waitForFunction(() => performance.getEntriesByName("poster-painted").length);
+  const ordered = await page.evaluate(() => {
+    const paint = performance.getEntriesByName("poster-painted")[0].startTime;
+    const load = (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming).loadEventEnd;
+    const play = performance.getEntriesByName("film-play")[0].startTime;
+    return performance.getEntriesByName("idle-slot").some(({ startTime }) =>
+      startTime >= Math.max(paint, load) && startTime <= play);
+  });
+  expect(ordered).toBe(true);
+});
+
+test("hidden tabs defer and pause playback without moving the finder or cancelling a manual pause", async ({ page }) => {
+  await page.addInitScript(() => Object.defineProperty(document, "hidden", { configurable: true, value: true }));
+  const hidden = (value: boolean) => page.evaluate((value) => {
+    Object.defineProperty(document, "hidden", { configurable: true, value });
+    document.dispatchEvent(new Event("visibilitychange"));
+  }, value);
+  const { videos, pause, play, video } = film(page);
+  await page.goto("/");
+  await expect(play).toBeVisible();
+  expect(videos.size).toBe(0);
+  const links = page.locator('[href="/#find-options"], #find-options a');
+  const positions = () => links.evaluateAll((items: HTMLElement[]) => items.map((el) => {
+    let y = 0;
+    for (let node: HTMLElement | null = el; node; node = node.offsetParent as HTMLElement | null) y += node.offsetTop;
+    return y;
+  }));
+  await page.evaluate(() => document.fonts.ready);
+  const before = await positions();
+  expect(before).toHaveLength(5);
+  await hidden(false);
+  await expect(pause).toBeVisible();
+  expect(await positions()).toEqual(before);
+  await hidden(true);
+  await expect(video).toHaveJSProperty("paused", true);
+  await hidden(false);
+  await expect(pause).toBeVisible();
+  await pause.press("Enter");
+  await expect(play).toBeVisible();
+  await hidden(true);
+  await hidden(false);
+  await expect(video).toHaveJSProperty("paused", true);
+});
+
+test("a broken WebM leaves the poster until an explicit retry uses the supported alternative", async ({ page }) => {
+  await page.route("**/films/*.webm", (route) => route.fulfill({ contentType: "video/webm", body: "invalid" }));
+  const { poster, videos, video, play, pause } = film(page);
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(play).toBeVisible();
+  await expect(poster).toBeVisible();
+  await expect(video).not.toHaveAttribute("src");
+  expect([...videos]).toEqual([expect.stringMatching(/\.webm$/)]);
+  await play.press("Enter");
+  await expect(pause).toBeVisible();
+  await expect(video).toHaveAttribute("src", /\.mp4$/);
+  expect(videos.size).toBe(2);
+});
+
+test("client navigation detaches the film and direct decision pages request no film assets", async ({ page }) => {
+  const { hero, video, pause } = film(page);
+  await page.goto("/");
+  await expect(pause).toBeVisible();
+  const previous = await video.elementHandle();
+  await hero.getByRole("link", { name: /Browse/ }).click();
+  await expect(page).toHaveURL(/\/rackets$/);
+  await expect.poll(() => previous!.evaluate((el) => (el as HTMLVideoElement).paused && !el.hasAttribute("src"))).toBe(true);
+
+  const { videos, posters } = film(page);
+  for (const path of ["/find/first", "/rackets/oxdog-ultimate-pro-light-2027"]) {
+    await page.goto(path, { waitUntil: "networkidle" });
+    await expect(video).toHaveCount(0);
+    expect(videos.size).toBe(0);
+    expect(posters).toHaveLength(0);
+  }
 });

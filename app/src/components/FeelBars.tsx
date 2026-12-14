@@ -1,7 +1,4 @@
-"use client";
-
 import React from "react";
-import { motion } from "motion/react";
 import type { Axis } from "@engine/engine";
 import { AXES } from "@engine/engine";
 import { AXIS_LABEL } from "@/lib/format";
@@ -23,7 +20,7 @@ const AXIS_TONE: Record<Axis, string> = {
 export function FeelBars({ scores, target, compact = false }: FeelBarsProps) {
   return (
     <div className={compact ? "space-y-2" : "space-y-2.5"}>
-      {AXES.map((axis, i) => {
+      {AXES.map((axis) => {
         const val = scores[axis];
         const pct = Math.max(8, Math.min(100, (val / 5) * 100));
         const targetPct = target ? Math.max(4, Math.min(98, (target[axis] / 5) * 100)) : null;
@@ -38,17 +35,9 @@ export function FeelBars({ scores, target, compact = false }: FeelBarsProps) {
               </span>
             </div>
             <div className="relative h-2 w-full overflow-visible rounded-full bg-[var(--bg-subtle)]">
-              <motion.div
-                initial={{ width: 0 }}
-                whileInView={{ width: `${pct}%` }}
-                viewport={{ once: true, amount: "some" }}
-                transition={{
-                  type: "spring",
-                  stiffness: 180,
-                  damping: 24,
-                  delay: i * 0.04,
-                }}
-                className={`h-full rounded-full ${AXIS_TONE[axis]}`}
+              <div
+                style={{ width: `${pct}%` }}
+                className={`rb-feel-fill h-full rounded-full ${AXIS_TONE[axis]}`}
               />
               {targetPct != null && (
                 <span

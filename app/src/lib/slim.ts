@@ -8,14 +8,10 @@ import type {
   Shape,
   Surface,
 } from "@engine/types";
-import type { Profile } from "@engine/engine";
-import type { RacketPhotoData } from "./photo";
+import type { Path, Profile } from "@engine/engine";
+import type { CompareEntry } from "./compareEntry";
 
-export interface SlimRacket {
-  id: string;
-  brand: string;
-  model: string;
-  year: number | null;
+export interface SlimRacket extends CompareEntry {
   audience: Audience;
   shape: Shape | null;
   balance: BalanceBand | null;
@@ -23,7 +19,6 @@ export interface SlimRacket {
   weightMax: number | null;
   weightMid: number | null;
   face: FaceMaterial | null;
-  carbonK: number | null;
   core: CoreType | null;
   surface: Surface | null;
   level: Level | null;
@@ -34,18 +29,40 @@ export interface SlimRacket {
   bestPriceGbp: number | null;
   anyGbp: boolean;
   ukInStock: boolean;
-  shipsFrom: "UK" | "ES" | "unknown" | null;
-  retailer: string | null;
-  priceChecked: string | null;
-  imageUrl: string | null;
-  photo: RacketPhotoData | null;
   feel: {
     power: number;
     control: number;
-    manoeuvrability: number;
     comfort: number;
-    grip: number;
   };
+}
+
+export type PickerRacket = CompareEntry & Pick<SlimRacket, "bestPriceGbp" | "ukInStock">;
+export type CatalogueRacket = Omit<SlimRacket, "confidence" | "anyGbp">;
+type CountRacket = Pick<SlimRacket,
+  "id" | "audience" | "shape" | "balance" | "level" | "touch" | "bestPriceGbp" | "anyGbp"
+>;
+export type QuizCatalogue =
+  | { path: "like"; slimItems: (CountRacket & PickerRacket)[] }
+  | { path: Exclude<Path, "like">; slimItems: CountRacket[] };
+
+// Project actual objects at the boundary. Narrower types alone still serialise every field.
+export function toPickerRacket({ id, brand, model, year, photo, bestPriceGbp, ukInStock }: SlimRacket): PickerRacket {
+  return { id, brand, model, year, photo, bestPriceGbp, ukInStock };
+}
+
+export function toCatalogueRacket({ confidence, anyGbp, ...item }: SlimRacket): CatalogueRacket {
+  return item;
+}
+
+function toCountRacket({ id, audience, shape, balance, level, touch, bestPriceGbp, anyGbp }: SlimRacket): CountRacket {
+  return { id, audience, shape, balance, level, touch, bestPriceGbp, anyGbp };
+}
+
+export function quizCatalogue(path: Path, items: SlimRacket[]): QuizCatalogue {
+  if (path === "like") {
+    return { path, slimItems: items.map((r) => ({ ...toCountRacket(r), ...toPickerRacket(r) })) };
+  }
+  return { path, slimItems: items.map(toCountRacket) };
 }
 
 function levelOf(p: Profile): "beginner" | "intermediate" | "advanced" {
@@ -55,10 +72,10 @@ function levelOf(p: Profile): "beginner" | "intermediate" | "advanced" {
 }
 
 /**
- * Mirrors engine/engine.ts exclusion() exactly on SlimRacket[] so the quiz
+ * Mirrors engine/engine.ts exclusion() exactly on CountRacket[] so the quiz
  * live counter is 100% consistent with recommend() without shipping full JSON.
  */
-export function isExcludedSlim(r: SlimRacket, p: Profile): string | null {
+export function isExcludedSlim(r: CountRacket, p: Profile): string | null {
   if (p.likedId && r.id === p.likedId) return "selected racket";
   const hasPrice = r.bestPriceGbp != null;
   const ukOnly = p.ukStockOnly ?? true;
@@ -84,7 +101,7 @@ export function isExcludedSlim(r: SlimRacket, p: Profile): string | null {
   return null;
 }
 
-export function countMatchingSlim(items: SlimRacket[], profile: Profile): number {
+export function countMatchingSlim(items: CountRacket[], profile: Profile): number {
   let count = 0;
   for (const r of items) {
     if (!isExcludedSlim(r, profile)) count++;
@@ -101,7 +118,7 @@ function normalise(str: string): string {
     .trim();
 }
 
-export function fuzzySearchSlim(items: SlimRacket[], rawQuery: string, limit = 16): SlimRacket[] {
+export function fuzzySearchSlim<T extends PickerRacket>(items: T[], rawQuery: string, limit = 16): T[] {
   const q = normalise(rawQuery);
   if (!q) {
     return [...items]
@@ -109,7 +126,7 @@ export function fuzzySearchSlim(items: SlimRacket[], rawQuery: string, limit = 1
       .slice(0, limit);
   }
   const tokens = q.split(" ").filter(Boolean);
-  const scored: { item: SlimRacket; score: number }[] = [];
+  const scored: { item: T; score: number }[] = [];
 
   for (const item of items) {
     const full = normalise(`${item.brand} ${item.model} ${item.year ?? ""}`);

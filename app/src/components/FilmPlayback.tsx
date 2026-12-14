@@ -18,9 +18,10 @@ export function FilmPlayback({ wideQuery, mobileAutoplay }: Props) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const wide = matchMedia(wideQuery);
     const connection = (navigator as Navigator & { connection?: Connection }).connection;
-    const format = video.canPlayType('video/webm; codecs="vp9"') ? "webm" :
-      video.canPlayType('video/mp4; codecs="avc1.64001f"') ? "mp4" : null;
-    if (!format) return;
+    const mp4 = 'video/mp4; codecs="avc1.64001f"';
+    let format = video.canPlayType('video/webm; codecs="vp9"') ? "webm" :
+      video.canPlayType(mp4) ? "mp4" : null;
+    if (!format || !window.IntersectionObserver) return;
 
     let visibleRatio = 0;
     let ready = false;
@@ -46,16 +47,23 @@ export function FilmPlayback({ wideQuery, mobileAutoplay }: Props) {
       detach();
     }
 
+    function mediaFailed() {
+      if (!video.hasAttribute("src")) return;
+      // Only a media failure changes encode. The next request still requires Play.
+      format = format === "webm" && video.canPlayType(mp4) ? "mp4" : null;
+      refused();
+      if (!format) setEnabled(false);
+    }
+
     function sync() {
-      const allowed = !reduced.matches && ready;
-      setEnabled(allowed);
+      const allowed = !reduced.matches && ready && !!format;
+      const visible = visibleRatio >= 0.5;
+      setEnabled(allowed && visible);
       const save = connection?.saveData || ["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "");
       if (!allowed || (intent === "auto" && (save || (!mobileAutoplay && !wide.matches)))) {
         detach();
         return;
       }
-      // The whole film may be taller than a landscape phone's viewport.
-      const visible = intent === "play" ? visibleRatio > 0 : visibleRatio >= 0.5;
       if (!visible || document.hidden || intent === "pause") {
         generation++;
         video.pause();
@@ -68,7 +76,9 @@ export function FilmPlayback({ wideQuery, mobileAutoplay }: Props) {
       }
       const attempt = ++generation;
       video.play().catch(() => {
-        if (attempt === generation && !disposed) refused();
+        if (attempt !== generation || disposed) return;
+        if (video.error) mediaFailed();
+        else refused();
       });
     }
 
@@ -117,7 +127,7 @@ export function FilmPlayback({ wideQuery, mobileAutoplay }: Props) {
     document.addEventListener("visibilitychange", update);
     if (document.readyState === "complete") prepare();
     else window.addEventListener("load", prepare, { once: true });
-    video.addEventListener("error", refused);
+    video.addEventListener("error", mediaFailed);
 
     return () => {
       disposed = true;
@@ -129,7 +139,7 @@ export function FilmPlayback({ wideQuery, mobileAutoplay }: Props) {
       wide.removeEventListener("change", resize);
       connection?.removeEventListener("change", update);
       document.removeEventListener("visibilitychange", update);
-      video.removeEventListener("error", refused);
+      video.removeEventListener("error", mediaFailed);
       detach();
     };
   }, [mobileAutoplay, wideQuery]);

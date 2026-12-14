@@ -16,3 +16,10 @@ The silent loop and its posters use RacketBrief’s own teardrop diagram cropped
 from the shapes screen recording, with original court, ball and lighting
 graphics. No external footage, stock assets, music or product photos are used
 in the film. See the [render notes](../tools/film/README.md).
+
+## Accessibility tests
+
+[axe-core 4.14.1](https://github.com/dequelabs/axe-core/tree/v4.14.1)
+is a development dependency for Playwright only. Copyright 2015–2026
+Deque Systems, Inc. The unmodified package includes the Mozilla Public
+License 2.0 (`LICENSE`) and its third-party notices (`LICENSE-3RD-PARTY.txt`).

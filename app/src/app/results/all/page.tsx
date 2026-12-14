@@ -15,6 +15,7 @@ import {
 import { feel } from "@engine/feel";
 import { getCatalogue } from "@/lib/catalogue";
 import { getImageManifest } from "@/lib/images";
+import { photoSources } from "@/lib/photo";
 import { getRacketConflictEntries } from "@/lib/format";
 import { RankedListView, type RankedRow } from "@/components/RankedListView";
 
@@ -88,11 +89,9 @@ export default async function FullRankedResultsPage({
       balance: racket.specs.balance.value,
       weightMin: racket.specs.weightMin.value,
       weightMax: racket.specs.weightMax.value,
-      surface: racket.specs.surface.value,
-      face: racket.specs.face.value,
       touch: f.touch,
       confidence: f.confidence,
-      photo: imageManifest.byId.get(racket.id) ?? null,
+      photo: photoSources(imageManifest.byId.get(racket.id)),
       score,
       fit,
       shortlistRole: shortlistRoleById.get(racket.id) ?? null,

@@ -2,6 +2,7 @@ import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { getSlimCatalogue } from "@/lib/catalogue";
+import { toCatalogueRacket } from "@/lib/slim";
 import { CatalogueBrowser } from "@/components/CatalogueBrowser";
 
 export const metadata: Metadata = pageMetadata({
@@ -24,7 +25,7 @@ export default function RacketsPage() {
         }
       >
         <CatalogueBrowser
-          items={slim.items}
+          items={slim.items.map(toCatalogueRacket)}
           brands={slim.brands}
           years={slim.years}
           generatedAt={slim.generatedAt}

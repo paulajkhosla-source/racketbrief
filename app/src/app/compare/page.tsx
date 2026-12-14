@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { feel, feelWord, type FeelWord } from "@engine/feel";
 import { getCatalogue, getSlimCatalogue } from "@/lib/catalogue";
+import { toPickerRacket } from "@/lib/slim";
 import { getImageManifest } from "@/lib/images";
 import { CompareView, type CompareRacketBundle } from "@/components/CompareView";
 
@@ -29,7 +30,6 @@ export default async function ComparePage({
     .slice(0, 4);
 
   const catalogue = getCatalogue();
-  const slim = getSlimCatalogue();
   const imageManifest = getImageManifest();
 
   const bundles: CompareRacketBundle[] = [];
@@ -47,9 +47,14 @@ export default async function ComparePage({
     });
   }
 
+  // Removing a racket navigates back here, so a full comparison needs no picker data.
+  const candidates = bundles.length < 4
+    ? getSlimCatalogue().items.filter((r) => !ids.includes(r.id)).map(toPickerRacket)
+    : [];
+
   return (
     <div className="court-mesh min-h-[calc(100dvh-4rem)]">
-      <CompareView bundles={bundles} slimItems={slim.items} />
+      <CompareView bundles={bundles} slimItems={candidates} />
     </div>
   );
 }

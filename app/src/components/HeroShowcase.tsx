@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useNearby } from "./useNearby";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { SlimRacket } from "@/lib/slim";
@@ -9,155 +10,54 @@ import { RacketPhoto } from "./RacketPhoto";
 
 type DailyRacket = Pick<SlimRacket, "id" | "brand" | "model" | "year" | "shape" | "bestPriceGbp" | "photo">;
 
-export function HeroShowcase({
-  showcase,
-  checkedDate,
-}: {
-  showcase: DailyRacket[];
-  checkedDate: string;
-}) {
+export function HeroShowcase({ showcase }: { showcase: DailyRacket[] }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
-  const [nearby, setNearby] = useState(false);
-
-  // Native lazy loading can fetch the entire deck during the first paint.
-  useEffect(() => {
-    if (!window.IntersectionObserver) {
-      setNearby(true);
-      return;
-    }
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setNearby(true);
-        observer.disconnect();
-      }
-    }, { rootMargin: "240px" });
-    observer.observe(stageRef.current!);
-    return () => observer.disconnect();
-  }, []);
-
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    event.currentTarget.style.setProperty("--tilt",
-      `perspective(1000px) translate(${16 * x}px, ${12 * y}px) rotateX(${-16 * y}deg) rotateY(${20 * x}deg)`);
-  };
-
+  const nearby = useNearby(stageRef, 200);
   const active = showcase[activeIdx] ?? showcase[0];
   if (!active) return null;
 
-  // Keep the links and exact photo boxes in the HTML, even without JavaScript.
+  const caption = [active.brand, active.year].filter(Boolean).join(" ") +
+    (active.shape ? ` · ${SHAPE_LABEL[active.shape]}` : "");
+
   function photo(r: DailyRacket, large = false) {
-    const image = (
-      <RacketPhoto
-        brand={r.brand}
-        model={r.model}
-        year={r.year}
-        photo={r.photo}
-        variant={large ? "hero" : "sm"}
-        hoverLift={large}
-        className={large ? "shadow-[var(--shadow-float)]" : "h-12! w-12! sm:h-14! sm:w-14!"}
-      />
-    );
+    const image = <RacketPhoto {...r} bare variant={large ? "hero" : "sm"} />;
     return nearby ? image : <noscript>{image}</noscript>;
   }
 
   return (
-    <div
-      ref={stageRef}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={(event) => event.currentTarget.style.removeProperty("--tilt")}
-      className="relative flex flex-col items-center"
-    >
-      <div className="relative flex w-full flex-col items-center justify-center rounded-3xl rb-glass px-5 pb-5 pt-4 sm:px-6 sm:pb-6 sm:pt-5 shadow-[var(--shadow-float)]">
-        {/* Ambient volt + court-blue aura glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(196,248,42,0.28)_0%,rgba(56,189,248,0.14)_45%,transparent_72%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(204,255,51,0.24)_0%,rgba(56,189,248,0.16)_45%,transparent_72%)] sm:h-72 sm:w-72"
-        />
-
-        <div className="relative z-10 flex w-full items-center gap-1.5 text-[11px] font-semibold text-[var(--ink)]">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-[var(--volt)]" aria-hidden="true" />
-          <span>
-            UK prices, updated <span className="font-mono-num">{checkedDate}</span>
-          </span>
-        </div>
-
-        {/* Active daily pick */}
-        <div className="relative z-10 my-3 flex h-[220px] sm:h-[300px] w-full items-center justify-center">
-          <div className="motion-safe:transform-(--tilt) transition-transform duration-300 ease-out">
-            <Link
-              key={active.id}
-              href={`/rackets/${active.id}`}
-              aria-label={`View ${active.brand} ${active.model}`}
-              className="rb-daily-photo block h-56 w-48 sm:h-72 sm:w-64"
-            >
-              {photo(active, true)}
-            </Link>
+    <div ref={stageRef} className="grid items-stretch gap-3 md:grid-cols-2 md:gap-6">
+      <Link
+        key={active.id}
+        href={`/rackets/${active.id}`}
+        prefetch={false}
+        aria-label={`View ${caption}, ${active.model}`}
+        className="relative isolate grid min-h-64 place-items-center overflow-hidden rounded-3xl bg-[#e5f1ff] text-[#0a1628] sm:min-h-80"
+      >
+        <span aria-hidden="true" className="absolute -z-10 aspect-square w-4/5 -rotate-[27deg] border-2 border-white" />
+        <span aria-hidden="true" className="absolute top-1/2 left-0 -z-10 w-full -rotate-[27deg] border-b-2 border-white" />
+        <div className="rb-daily-photo absolute inset-0 grid place-items-center">
+          <div className={`absolute size-full ${active.photo?.cutout ? "translate-x-[6%] rotate-[22deg] drop-shadow-[8px_16px_12px_#13326040]" : "p-5"}`}>
+            {photo(active, true)}
           </div>
         </div>
-
-        {/* Active racket caption strip */}
-        <div className="relative z-10 flex w-full items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--bg-elevated)]/88 px-3.5 py-2.5">
-          <div className="min-w-0">
-            <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--ink-faint)]">
-              {active.brand} {active.year ?? ""} ·{" "}
-              {active.shape ? SHAPE_LABEL[active.shape] : "Shape not published"}
-            </div>
-            <Link
-              href={`/rackets/${active.id}`}
-              className="block truncate font-display text-sm font-extrabold text-[var(--ink)] hover:text-[var(--accent)] sm:text-base"
-            >
-              {active.model}
-            </Link>
-          </div>
-          <Link
-            href={`/rackets/${active.id}`}
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[var(--bg-subtle)] px-2.5 py-1.5 font-mono-num text-xs font-bold text-[var(--emerald)] hover:bg-[var(--volt)] hover:text-[var(--volt-ink)] transition"
-          >
-            {formatPriceGbp(active.bestPriceGbp)}
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-
-        {/* Fanned 3-card interactive stack below */}
-        <div
-          role="group"
-          aria-label="Featured UK rackets"
-          className="relative z-10 mt-4 flex w-full items-center justify-center gap-2 sm:gap-3 pt-1"
-        >
-          {showcase.map((r, i) => {
-            const isActive = i === activeIdx;
-            return (
-              <button
-                key={r.id}
-                type="button"
-                aria-pressed={isActive}
-                onMouseEnter={() => setActiveIdx(i)}
-                onFocus={() => setActiveIdx(i)}
-                onClick={() => setActiveIdx(i)}
-                className={`rb-daily-pick relative flex min-w-0 flex-1 flex-col items-center rounded-2xl border p-2 sm:p-2.5 text-center cursor-pointer ${
-                  isActive
-                    ? "z-20 border-[var(--volt)] bg-[var(--bg-elevated)] shadow-[0_8px_24px_-8px_rgba(196,248,42,0.35)]"
-                    : "z-10 border-[var(--border-strong)] bg-[var(--bg-elevated)] hover:border-[var(--ink-muted)]"
-                }`}
-              >
-                <div className="h-12 w-12 sm:h-14 sm:w-14">{photo(r)}</div>
-                <span className="mt-1.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[var(--ink-faint)] truncate max-w-full">
-                  {r.brand}
-                </span>
-                <span className="line-clamp-1 max-w-full text-[11px] font-semibold text-[var(--ink)]">
-                  {r.model}
-                </span>
-                <span className="font-mono-num text-[10px] font-bold text-[var(--emerald)]">
-                  {formatPriceGbp(r.bestPriceGbp)}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        <span className="absolute top-4 left-4 rounded-full bg-white px-3 py-1.5 text-xs font-bold">
+          {caption}
+        </span>
+        <span className="absolute right-4 bottom-4 grid size-11 place-items-center rounded-full bg-[#0a1628] text-white">
+          <ArrowUpRight aria-hidden="true" size={21} />
+        </span>
+      </Link>
+      <div role="group" aria-label="Featured UK rackets" className="grid gap-2">
+        {showcase.map((r, i) => (
+          <button key={r.id} aria-pressed={i === activeIdx}
+            onClick={() => setActiveIdx(i)}
+            className="flex w-full cursor-pointer items-center gap-3 rounded-2xl border border-[var(--border-strong)] px-3 py-2 text-left hover:border-current aria-pressed:border-transparent aria-pressed:bg-[var(--volt)] aria-pressed:text-[var(--volt-ink)] lg:px-5">
+            <span className="size-14 shrink-0 lg:size-20">{photo(r)}</span>
+            <span className="min-w-0 flex-1 font-display text-base leading-tight font-extrabold text-balance sm:text-xl">{r.model}</span>
+            <span className="text-sm font-bold tabular-nums lg:text-base">{formatPriceGbp(r.bestPriceGbp)}</span>
+          </button>
+        ))}
       </div>
     </div>
   );

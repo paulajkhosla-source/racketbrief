@@ -23,7 +23,7 @@ import type {
   Shape,
   Surface,
 } from "@engine/types";
-import type { SlimRacket } from "@/lib/slim";
+import type { CatalogueRacket } from "@/lib/slim";
 import {
   AUDIENCE_LABEL,
   BALANCE_LABEL,
@@ -71,8 +71,8 @@ const SORT_OPTIONS: { value: SortKey; label: string }[] = [
  * rackets by documentedSpecs desc -> UK in-stock -> name, and interleaves brands round-robin
  * so the first screen immediately showcases diverse brands.
  */
-function sortFeatured(items: SlimRacket[]): SlimRacket[] {
-  const byYear = new Map<number, SlimRacket[]>();
+function sortFeatured(items: CatalogueRacket[]): CatalogueRacket[] {
+  const byYear = new Map<number, CatalogueRacket[]>();
   for (const r of items) {
     const y = r.year ?? 0;
     const bucket = byYear.get(y) ?? [];
@@ -81,11 +81,11 @@ function sortFeatured(items: SlimRacket[]): SlimRacket[] {
   }
 
   const yearsDesc = [...byYear.keys()].sort((a, b) => b - a);
-  const out: SlimRacket[] = [];
+  const out: CatalogueRacket[] = [];
 
   for (const y of yearsDesc) {
     const yearItems = byYear.get(y)!;
-    const byBrand = new Map<string, SlimRacket[]>();
+    const byBrand = new Map<string, CatalogueRacket[]>();
     for (const r of yearItems) {
       const bList = byBrand.get(r.brand) ?? [];
       bList.push(r);
@@ -140,7 +140,7 @@ export function CatalogueBrowser({
   generatedAt,
   isSample,
 }: {
-  items: SlimRacket[];
+  items: CatalogueRacket[];
   brands: string[];
   years: number[];
   generatedAt: string;

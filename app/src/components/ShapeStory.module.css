@@ -1,0 +1,103 @@
+.sequence {
+  display: grid;
+  grid-template-columns: minmax(5rem, 28%) minmax(0, 1fr);
+  column-gap: clamp(0.875rem, 4vw, 3.5rem);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.step { display: contents; }
+
+.chapter {
+  grid-column: 2;
+  padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
+  border-top: 1px solid var(--border-strong);
+}
+
+.index {
+  padding: 0.25rem 0.45rem;
+  border-radius: 0.25rem;
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+  font: 700 0.8125rem/1.2 var(--font-mono-stack);
+}
+
+.diagram {
+  position: relative;
+  grid-column: 1;
+  align-self: center;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: min(100%, 9rem);
+  padding: 0.875rem 4%;
+  border-radius: 0.75rem;
+  background: radial-gradient(ellipse at 50% 40%, #213c60, #091729 76%);
+  color: white;
+}
+
+.diagram svg { width: 100%; }
+.caption, .rule { display: none; }
+
+.step:is([data-current], :focus-within) .index {
+  background: var(--volt);
+  color: var(--volt-ink);
+}
+
+.step:is([data-current], :focus-within) .diagram { color: var(--volt); }
+
+@media (min-width: 56rem) {
+  .sequence { grid-template-columns: 45% 1fr; }
+}
+
+/* A single shared grid area keeps all four contours on the same axes.
+   Without enhancement the diagrams stay alongside their rows at every width. */
+@media screen and (min-width: 56rem) and (min-height: 32rem) and (prefers-reduced-motion: no-preference) {
+  .sequence:has([data-current]) .diagram {
+    position: sticky;
+    top: max(5rem, 55vh - 16rem);
+    align-self: start;
+    grid-row: 1 / 5;
+    width: 100%;
+    height: min(32rem, 72vh);
+    padding: 3.5rem 2rem;
+    border-radius: 1.5rem;
+    opacity: 0;
+    transition: opacity 260ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .sequence .step[data-current] .diagram { opacity: 1; }
+
+  .sequence:has([data-current]) .diagram svg {
+    position: absolute;
+    height: 78%;
+  }
+
+  .sequence:has([data-current]) :is(.caption, .rule) {
+    position: absolute;
+    inset-inline: 1.75rem;
+  }
+
+  .sequence:has([data-current]) .caption {
+    display: flex;
+    top: 1.5rem;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .sequence:has([data-current]) .rule {
+    display: block;
+    bottom: 1.5rem;
+    height: 3px;
+    background: #40516c;
+  }
+
+  .rule span {
+    display: block;
+    height: 100%;
+    transform-origin: left;
+    background: var(--volt);
+  }
+}
