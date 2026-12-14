@@ -12,8 +12,17 @@ import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const displayFont = localFont({
   src: "./fonts/bricolage-grotesque-latin.woff2",
-  weight: "200 800",
+  weight: "800",
   variable: "--font-bricolage",
+  display: "optional",
+});
+
+// Only routes using bold headings need the second weight.
+const boldFont = localFont({
+  src: "./fonts/bricolage-grotesque-latin-bold.woff2",
+  weight: "700",
+  variable: "--font-bricolage-bold",
+  preload: false,
   display: "swap",
 });
 
@@ -72,7 +81,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en-GB"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
-      className={displayFont.variable}
+      className={`${displayFont.variable} ${boldFont.variable}`}
     >
       <head>
         {/* Impact looks for value=, which is not in React's MetaHTMLAttributes, so the prop is asserted. */}

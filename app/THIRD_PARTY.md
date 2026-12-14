@@ -4,7 +4,15 @@
 
 Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
 
-The [Latin variable WOFF2](src/app/fonts/bricolage-grotesque-latin.woff2)
-is the unmodified [Google Fonts](https://fonts.google.com/specimen/Bricolage+Grotesque)
-file served by the previous Next.js build. It is bundled under the
-[SIL Open Font License 1.1](src/app/fonts/OFL.txt).
+The local Latin WOFF2 files for [ExtraBold](src/app/fonts/bricolage-grotesque-latin.woff2)
+and [Bold](src/app/fonts/bricolage-grotesque-latin-bold.woff2) are static
+instances of the [Google Fonts](https://fonts.google.com/specimen/Bricolage+Grotesque)
+variable file previously bundled here. Both retain the original character set
+and are distributed under the [SIL Open Font License 1.1](src/app/fonts/OFL.txt).
+
+## Homepage film
+
+The silent loop and its posters use RacketBrief’s own teardrop diagram cropped
+from the shapes screen recording, with original court, ball and lighting
+graphics. No external footage, stock assets, music or product photos are used
+in the film. See the [render notes](../tools/film/README.md).

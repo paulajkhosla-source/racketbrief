@@ -101,6 +101,10 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.font-display.font-bold {
+  font-family: var(--font-bricolage-bold), system-ui, sans-serif;
+}
+
 /* Tactile card surface */
 .rb-card {
   background-color: var(--bg-elevated);
@@ -321,4 +325,27 @@ main :focus-visible {
   a[href]::after {
     content: none !important;
   }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rb-daily-pick {
+    transition: transform 280ms cubic-bezier(.2,.9,.3,1.2), rotate 280ms, border-color 150ms;
+    transform: translateY(2px) scale(.96);
+  }
+  .rb-daily-pick:first-child { rotate: -6deg; }
+  .rb-daily-pick:last-child { rotate: 6deg; }
+  .rb-daily-pick:is(:hover, [aria-pressed="true"]) {
+    rotate: 0deg;
+    transform: translateY(-6px) scale(1.04);
+  }
+  .rb-daily-pick:active { transform: scale(.97); }
+  .rb-daily-photo { animation: rb-pick 250ms ease-out; }
+}
+
+@keyframes rb-pick {
+  from { opacity: 0; transform: scale(.94) rotate(-4deg); }
+}
+
+.rb-film :focus-visible {
+  outline-color: white;
 }

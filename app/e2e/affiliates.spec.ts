@@ -210,6 +210,30 @@ flagOn.describe("Isolated approved retailer", () => {
     await expect(affiliate).toHaveAccessibleName(/Partner Shop.*Affiliate link/);
   });
 
+  flagOn("BallBrowser keeps affiliates enabled through hydration and filtering", async ({ page, shop, isMobile }) => {
+    if (isMobile) await page.setViewportSize({ width: 320, height: 844 });
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => {
+      if (message.type() === "error" && /hydrat/i.test(message.text())) errors.push(message.text());
+    });
+
+    const response = await page.goto(`${shop}/balls`);
+    const html = (await response!.text()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    expect(html).toContain('data-testid="affiliate-disclosure-line"');
+    expect(html).toContain('rel="sponsored nofollow noopener"');
+
+    // Remove and remount the approved offer so stale server markup cannot pass.
+    const search = page.getByRole("searchbox");
+    await search.fill("Dunlop");
+    await expect(page.getByTestId("affiliate-disclosure-line")).toHaveCount(0);
+    await expect(page.locator('a[rel~="sponsored"]')).toHaveCount(0);
+    await search.fill("FIP Next Pro");
+    await checkDisclosure(page);
+    await checkLinks(page.getByRole("main"));
+    expect(errors).toEqual([]);
+  });
+
   for (const path of ["/balls", "/balls/best/cheapest-padel-balls", `/balls/compare?ids=${ballId}`]) {
     flagOn(`${path} pairs each per-ball price with the right shop and pack`, async ({ page, shop, isMobile }) => {
       if (isMobile) await page.setViewportSize({ width: 320, height: 844 });
@@ -219,14 +243,6 @@ flagOn.describe("Isolated approved retailer", () => {
       const { plain, affiliate } = await checkLinks(page.getByRole("main"));
       await expect(plain).toHaveAccessibleName(/£1\.00 per ball.*Direct Shop.*4 cans, 12 balls/);
       await expect(affiliate).toHaveAccessibleName(/£2\.00 per ball.*Partner Shop.*1 can, 3 balls.*Affiliate link/);
-      if (path === "/balls") {
-        const search = page.getByRole("searchbox");
-        await search.fill("Dunlop");
-        await expect(page.getByTestId("affiliate-disclosure-line")).toHaveCount(0);
-        await search.fill("FIP Next Pro");
-        await checkDisclosure(page);
-        await checkLinks(page.getByRole("main"));
-      }
     });
   }
 });

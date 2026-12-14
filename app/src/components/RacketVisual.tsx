@@ -383,7 +383,9 @@ export function RacketVisual({
   const seedKey = id || `${brand}|${model}`;
   const { palette: pal, motifVariant, holeVariant } = paletteForRacket(brand, seedKey);
   const paths = HEAD_PATHS[shape];
-  const holes = holesForShape(shape, holeVariant);
+  // Round caps turn zero-length strokes into dots. Two paths cover the whole
+  // matrix and its highlights without hydrating three nodes per hole.
+  const holes = holesForShape(shape, holeVariant).map(([x, y]) => `M${x} ${y}h0`).join("");
   const isCarbon = face === "carbon" || face === "aluminised_carbon";
   const isAlum = face === "aluminised_carbon";
   const monogram = brand
@@ -617,14 +619,9 @@ export function RacketVisual({
         </text>
       </g>
 
-      {/* Drilled hole matrix */}
-      <g>
-        {holes.map(([cx, cy], idx) => (
-          <g key={idx}>
-            <circle cx={cx} cy={cy + 0.6} r="2.7" fill="#FFFFFF" fillOpacity="0.13" />
-            <circle cx={cx} cy={cy} r="2.6" fill="#050914" />
-          </g>
-        ))}
+      <g fill="none" strokeLinecap="round">
+        <path d={holes} transform="translate(0 .6)" stroke="#FFFFFF" strokeOpacity="0.13" strokeWidth="5.4" />
+        <path d={holes} stroke="#050914" strokeWidth="5.2" />
       </g>
     </svg>
   );

@@ -15,7 +15,7 @@ test.describe("RacketBrief core UK padel flows", () => {
     expect(errors, `Unexpected browser errors:\n${errors.join("\n")}`).toEqual([]);
   });
 
-  test("home hero showpiece shows headline, CTA, racket visual in first viewport and live footer stats", async ({
+  test("home leads with the film, finder CTA, daily picks below the facts and live footer stats", async ({
     page,
   }) => {
     await page.goto("/");
@@ -25,20 +25,24 @@ test.describe("RacketBrief core UK padel flows", () => {
     await expect(page.getByRole("link", { name: /Ready to upgrade/i }).first()).toBeVisible();
     await expect(page.getByRole("link", { name: /Like my racket/i }).first()).toBeVisible();
 
-    // Fanned snapshot stack buttons have aria-pressed and switch active hero racket
+    const hero = page.getByTestId("film-hero");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(hero.locator("picture img")).toBeInViewport();
+    await expect(hero.locator("picture img")).toHaveAttribute("fetchpriority", "high");
+    await expect(hero.getByRole("link", { name: "Find my racket" })).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('[data-testid="film-hero"] + #find-options + [aria-label="Catalogue facts"] + section #daily-heading')).toBeVisible();
+
+    const active = page.getByRole("link", { name: /^View / }).first();
+    const original = await active.getAttribute("href");
+    // The relocated buttons still update the active detail link and photo.
     const stackButtons = page.getByRole("group", { name: /Featured UK rackets/i }).locator("button");
     await expect(stackButtons).toHaveCount(3);
     await expect(stackButtons.nth(0)).toHaveAttribute("aria-pressed", "true");
     await stackButtons.nth(1).click();
     await expect(stackButtons.nth(1)).toHaveAttribute("aria-pressed", "true");
 
-    // Hero racket photo (or placeholder) is visible in first viewport even on 390x844 mobile
-    const heroRacketBox = await page
-      .locator('a[aria-label^="View "] [data-photo-state]')
-      .first()
-      .boundingBox();
-    expect(heroRacketBox).not.toBeNull();
-    expect(heroRacketBox!.y).toBeLessThan(680);
+    await expect(active).not.toHaveAttribute("href", original!);
+    await expect(active.locator("[data-photo-state]")).toBeVisible();
 
     await expect(page.getByText(/No brand pays to be listed/i)).toBeVisible();
     await expect(page.getByText(/Last pipeline run:/i)).toBeVisible();

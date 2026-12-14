@@ -2,72 +2,75 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useSpring,
-  useTransform,
-} from "motion/react";
 import { ArrowUpRight } from "lucide-react";
 import type { SlimRacket } from "@/lib/slim";
 import { formatPriceGbp, SHAPE_LABEL } from "@/lib/format";
 import { RacketPhoto } from "./RacketPhoto";
 
+type DailyRacket = Pick<SlimRacket, "id" | "brand" | "model" | "year" | "shape" | "bestPriceGbp" | "photo">;
+
 export function HeroShowcase({
   showcase,
   checkedDate,
 }: {
-  showcase: SlimRacket[];
+  showcase: DailyRacket[];
   checkedDate: string;
 }) {
   const [activeIdx, setActiveIdx] = useState(0);
   const stageRef = useRef<HTMLDivElement>(null);
-  // Render the same still controls on the server and during hydration.
-  const [prefersReduced, setPrefersReduced] = useState(true);
+  const [nearby, setNearby] = useState(false);
+
+  // Native lazy loading can fetch the entire deck during the first paint.
   useEffect(() => {
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setPrefersReduced(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
+    if (!window.IntersectionObserver) {
+      setNearby(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setNearby(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "240px" });
+    observer.observe(stageRef.current!);
+    return () => observer.disconnect();
   }, []);
 
-  const px = useMotionValue(0);
-  const py = useMotionValue(0);
-  const smoothX = useSpring(px, { stiffness: 90, damping: 20 });
-  const smoothY = useSpring(py, { stiffness: 90, damping: 20 });
-
-  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
-  const rotateX = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
-  const shiftX = useTransform(smoothX, [-0.5, 0.5], [-8, 8]);
-  const shiftY = useTransform(smoothY, [-0.5, 0.5], [-6, 6]);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (prefersReduced || e.pointerType !== "mouse" || !stageRef.current) return;
-    const rect = stageRef.current.getBoundingClientRect();
-    px.set((e.clientX - rect.left) / rect.width - 0.5);
-    py.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const handlePointerLeave = () => {
-    px.set(0);
-    py.set(0);
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    event.currentTarget.style.setProperty("--tilt",
+      `perspective(1000px) translate(${16 * x}px, ${12 * y}px) rotateX(${-16 * y}deg) rotateY(${20 * x}deg)`);
   };
 
   const active = showcase[activeIdx] ?? showcase[0];
   if (!active) return null;
 
-  const fanRotations = [-6, 0, 6];
+  // Keep the links and exact photo boxes in the HTML, even without JavaScript.
+  function photo(r: DailyRacket, large = false) {
+    const image = (
+      <RacketPhoto
+        brand={r.brand}
+        model={r.model}
+        year={r.year}
+        photo={r.photo}
+        variant={large ? "hero" : "sm"}
+        hoverLift={large}
+        className={large ? "shadow-[var(--shadow-float)]" : "h-12! w-12! sm:h-14! sm:w-14!"}
+      />
+    );
+    return nearby ? image : <noscript>{image}</noscript>;
+  }
 
   return (
     <div
       ref={stageRef}
       onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
+      onPointerLeave={(event) => event.currentTarget.style.removeProperty("--tilt")}
       className="relative flex flex-col items-center"
     >
-      {/* Large hero racket stage with soft volt glow & slow parallax/tilt */}
       <div className="relative flex w-full flex-col items-center justify-center rounded-3xl rb-glass px-5 pb-5 pt-4 sm:px-6 sm:pb-6 sm:pt-5 shadow-[var(--shadow-float)]">
         {/* Ambient volt + court-blue aura glow */}
         <div
@@ -82,48 +85,18 @@ export function HeroShowcase({
           </span>
         </div>
 
-        {/* Floating large hero product photo */}
+        {/* Active daily pick */}
         <div className="relative z-10 my-3 flex h-[220px] sm:h-[300px] w-full items-center justify-center">
-          <motion.div
-            className="motion-reduce:transform-none!"
-            style={
-              prefersReduced
-                ? undefined
-                : {
-                    rotateX,
-                    rotateY,
-                    x: shiftX,
-                    y: shiftY,
-                    transformPerspective: 1000,
-                  }
-            }
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={active.id}
-                initial={prefersReduced ? false : { opacity: 0, scale: 0.94, rotate: -4 }}
-                animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                exit={prefersReduced ? undefined : { opacity: 0, scale: 0.94, rotate: 4 }}
-                transition={{ type: "spring", stiffness: 260, damping: 24 }}
-              >
-                <Link
-                  href={`/rackets/${active.id}`}
-                  aria-label={`View ${active.brand} ${active.model}`}
-                  className="block"
-                >
-                  <RacketPhoto
-                    brand={active.brand}
-                    model={active.model}
-                    year={active.year}
-                    photo={active.photo}
-                    variant="hero"
-                    priority
-                    className="shadow-[0_18px_40px_-16px_rgba(10,22,40,0.25)] dark:shadow-[0_22px_48px_-14px_rgba(0,0,0,0.75)]"
-                  />
-                </Link>
-              </motion.div>
-            </AnimatePresence>
-          </motion.div>
+          <div className="motion-safe:transform-(--tilt) transition-transform duration-300 ease-out">
+            <Link
+              key={active.id}
+              href={`/rackets/${active.id}`}
+              aria-label={`View ${active.brand} ${active.model}`}
+              className="rb-daily-photo block h-56 w-48 sm:h-72 sm:w-64"
+            >
+              {photo(active, true)}
+            </Link>
+          </div>
         </div>
 
         {/* Active racket caption strip */}
@@ -157,42 +130,21 @@ export function HeroShowcase({
         >
           {showcase.map((r, i) => {
             const isActive = i === activeIdx;
-            const fanDeg = fanRotations[i] ?? 0;
             return (
-              <motion.button
+              <button
                 key={r.id}
                 type="button"
                 aria-pressed={isActive}
                 onMouseEnter={() => setActiveIdx(i)}
                 onFocus={() => setActiveIdx(i)}
                 onClick={() => setActiveIdx(i)}
-                animate={
-                  prefersReduced
-                    ? undefined
-                    : {
-                        rotate: isActive ? 0 : fanDeg,
-                        y: isActive ? -6 : 2,
-                        scale: isActive ? 1.04 : 0.96,
-                      }
-                }
-                whileHover={prefersReduced ? undefined : { y: -8, rotate: 0, scale: 1.05 }}
-                whileTap={prefersReduced ? undefined : { scale: 0.97 }}
-                transition={{ type: "spring", stiffness: 320, damping: 24 }}
-                className={`relative flex min-w-0 flex-1 flex-col items-center rounded-2xl border p-2 sm:p-2.5 text-center transition-colors cursor-pointer motion-reduce:transform-none! ${
+                className={`rb-daily-pick relative flex min-w-0 flex-1 flex-col items-center rounded-2xl border p-2 sm:p-2.5 text-center cursor-pointer ${
                   isActive
                     ? "z-20 border-[var(--volt)] bg-[var(--bg-elevated)] shadow-[0_8px_24px_-8px_rgba(196,248,42,0.35)]"
                     : "z-10 border-[var(--border-strong)] bg-[var(--bg-elevated)] hover:border-[var(--ink-muted)]"
                 }`}
               >
-                <RacketPhoto
-                  brand={r.brand}
-                  model={r.model}
-                  year={r.year}
-                  photo={r.photo}
-                  variant="sm"
-                  hoverLift={false}
-                  className="h-12 w-12 sm:h-14 sm:w-14"
-                />
+                <div className="h-12 w-12 sm:h-14 sm:w-14">{photo(r)}</div>
                 <span className="mt-1.5 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[var(--ink-faint)] truncate max-w-full">
                   {r.brand}
                 </span>
@@ -202,7 +154,7 @@ export function HeroShowcase({
                 <span className="font-mono-num text-[10px] font-bold text-[var(--emerald)]">
                   {formatPriceGbp(r.bestPriceGbp)}
                 </span>
-              </motion.button>
+              </button>
             );
           })}
         </div>

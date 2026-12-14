@@ -36,14 +36,15 @@ export function HomeEntryCards() {
           <div key={card.href} className={`rb-reveal rb-reveal-${idx + 1} h-full`}>
             <Link
               href={card.href}
-              className="group relative flex h-full min-h-[13rem] flex-col justify-between overflow-hidden rounded-3xl rb-card rb-card-glow p-6 hover:-translate-y-1 active:scale-[0.99] sm:min-h-[15rem] sm:p-8"
+              prefetch={false}
+              className="group relative flex h-full min-h-[9rem] flex-col justify-between overflow-hidden rounded-3xl rb-card rb-card-glow p-4 hover:-translate-y-1 active:scale-[0.99] sm:min-h-[13rem] sm:p-5 lg:p-7"
             >
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-10 -top-10 h-36 w-36 rounded-full bg-[var(--volt)]/0 blur-2xl transition-colors duration-300 group-hover:bg-[var(--volt)]/25"
               />
               <div className="relative flex items-center justify-between gap-3">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink)] transition-colors duration-200 group-hover:bg-[var(--volt)] group-hover:text-[var(--volt-ink)]">
+                <span className="inline-flex size-9 sm:size-11 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[var(--ink)] transition-colors duration-200 group-hover:bg-[var(--volt)] group-hover:text-[var(--volt-ink)]">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--ink-faint)]">
@@ -51,11 +52,11 @@ export function HomeEntryCards() {
                 </span>
               </div>
 
-              <div className="relative mt-8">
-                <h3 className="font-display text-2xl font-extrabold leading-tight tracking-[-0.03em] text-[var(--ink)] sm:text-[1.75rem]">
+              <div className="relative mt-3 sm:mt-7">
+                <h3 className="font-display text-xl font-extrabold leading-tight tracking-[-0.03em] text-[var(--ink)] sm:text-2xl lg:text-[1.75rem]">
                   {card.title}
                 </h3>
-                <div className="mt-2 flex items-end justify-between gap-4">
+                <div className="mt-1 flex items-center justify-between gap-4">
                   <p className="text-sm leading-relaxed text-[var(--ink-muted)]">{card.subhead}</p>
                   <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border-strong)] text-[var(--ink)] transition duration-200 group-hover:translate-x-0.5 group-hover:border-transparent group-hover:bg-[var(--ink)] group-hover:text-[var(--bg)]">
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
