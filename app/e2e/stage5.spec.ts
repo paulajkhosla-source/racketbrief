@@ -19,7 +19,7 @@ test("quiz prefills, focus, double clicks, shortcuts and back preserve the right
 
 test("four-racket table scrolls by keyboard with the row labels in view", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/compare?ids=adidas-arrow-hit-control-2026,siux-electra-pro-shadow-2026,oxdog-ultimate-pro-light-2026,oxdog-ultimate-pro-light-2027");
+  await page.goto("/compare?ids=adidas-arrow-hit-control-2026,siux-electra-pro-shadow-2026,oxdog-ultimate-pro-2027,oxdog-ultimate-pro-light-2027");
   const table = page.getByRole("region", { name: "Side-by-side racket comparison" });
   await expect(table.getByRole("columnheader")).toHaveCount(5);
   const rowLabel = table.getByRole("rowheader", { name: "Frame" });

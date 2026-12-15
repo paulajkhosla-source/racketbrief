@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-07",
+ "generatedAt": "2026-12-14",
  "balls": 37,
  "brands": 15,
  "byBrand": {
@@ -19,7 +19,7 @@
   "Stiga": 1,
   "The Padel Ball Co": 1
  },
- "sourceListings": 146,
+ "sourceListings": 142,
  "ukListings": 127,
  "ukPriceOptions": 179,
  "knownPct": {
@@ -33,7 +33,7 @@
   "altitude": 16.2,
   "ballsPerCan": 89.2,
   "ukInStockPrice": 89.2,
-  "ukInStockPerBall": 83.8
+  "ukInStockPerBall": 81.1
  },
  "withUkInStockPrice": 33,
  "droppedOptions": [

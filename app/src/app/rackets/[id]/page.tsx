@@ -424,7 +424,7 @@ export default async function RacketDetailPage({
                 });
                 return (
                   <article key={pick.racket.id} className="grid min-w-0 grid-cols-[34%_1fr] items-center gap-4 sm:flex sm:flex-col sm:items-stretch">
-                    <Link href={`/rackets/${pick.racket.id}`} prefetch={false} aria-label={`View ${pick.racket.brand} ${pick.racket.model}`}
+                    <Link href={`/rackets/${pick.racket.id}`} prefetch={false} aria-label={similarEntry.photo ? `View ${pick.racket.brand} ${pick.racket.model}` : undefined}
                       className="grid place-items-center overflow-hidden rounded-2xl bg-[#e5f1ff]">
                       <SimilarRacketPhoto entry={similarEntry} />
                     </Link>

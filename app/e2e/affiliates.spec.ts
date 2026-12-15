@@ -63,7 +63,6 @@ test.describe("Affiliate links stay off by default", () => {
     const racketShops = await racketTable.locator("tbody tr td:first-child").allTextContents();
     expect(racketShops.map((s) => s.trim())).toEqual([
       "Everything Padel",
-      "PDHSports",
       "Padel Market",
       "Corta Padel",
       "Siux",

@@ -206,13 +206,13 @@
       "player": "Aimee Gibson",
       "racketBrand": "Dunlop",
       "racketModel": "Galactica Pro LS",
-      "catalogueId": null,
+      "catalogueId": "dunlop-galactica-pro-ls",
       "linkNote": null,
       "confidence": "high",
       "sourceUrl": "https://www.youtube.com/watch?v=Oi5HBXQvFsE",
       "sourceDate": null,
       "checked": "2026-12-03",
-      "note": "In a PDHSports interview she says she chose the Galactica Pro LS (365 g) over the Pro. The video is from the 2025 launch (undated); StudyPadel also lists a Dunlop Galactica. Dunlop publishes her results (5 October 2026). As of the 7 Dec 2026 refresh the Galactica Pro LS listing had left the UK feeds, so the catalogue link was dropped; the model name is unchanged."
+      "note": "In a PDHSports interview she says she chose the Galactica Pro LS (365 g) over the Pro. The video is from the 2025 launch (undated); StudyPadel also lists a Dunlop Galactica. Dunlop publishes her results (5 October 2026). The Galactica Pro LS listing left the UK feeds in the 7 Dec 2026 refresh and returned in the 14 Dec 2026 refresh, so the catalogue link is restored."
     },
     {
       "rank": 3,
@@ -253,13 +253,13 @@
       "player": "Laura Jackson",
       "racketBrand": "Oxdog",
       "racketModel": "Ultimate Pro Light",
-      "catalogueId": "oxdog-ultimate-pro-light-2026",
-      "linkNote": "2026 version",
+      "catalogueId": null,
+      "linkNote": null,
       "confidence": "medium",
       "sourceUrl": "https://www.oxdogpadel.uk/news/laura-jasmine-win-wales-epc24",
       "sourceDate": "2025-06-09",
       "checked": "2026-12-03",
-      "note": "Oxdog UK says she plays the Ultimate Pro Light, in its announcement (20 January 2025) and again in its 9 June 2025 tour vlog. The 2025 model; she remains on Oxdog UK's players page. The link goes to the 2026 version."
+      "note": "Oxdog UK says she plays the Ultimate Pro Light, in its announcement (20 January 2025) and again in its 9 June 2025 tour vlog. The 2025 model; she remains on Oxdog UK's players page. The link goes to the 2026 version. As of the 14 Dec 2026 refresh the Ultimate Pro Light 2026 listing had left the UK feeds (Everything Padel now lists a 2027 version), so the catalogue link was dropped; the model name is unchanged."
     },
     {
       "rank": 6,
