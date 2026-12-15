@@ -1,7 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
-import { MotionConfig } from "motion/react";
+import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useHydrated } from "./useHydrated";
 
 export type ThemeChoice = "system" | "light" | "dark";
 
@@ -19,51 +19,47 @@ const ThemeContext = createContext<ThemeContextValue>({
   toggle: () => {},
 });
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeChoice>("system");
-  const [resolved, setResolved] = useState<"light" | "dark">("light");
+function subscribe(callback: () => void) {
+  const media = matchMedia("(prefers-color-scheme: dark)");
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+function readPreference(): ThemeChoice {
+  try {
+    const saved = localStorage.getItem("rb-theme");
+    if (saved === "light" || saved === "dark") return saved;
+  } catch {
+    // Storage can be disabled.
+  }
+  return "system";
+}
+
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const hydrated = useHydrated();
+  const [choice, setChoice] = useState<ThemeChoice>();
+  const systemDark = useSyncExternalStore(subscribe,
+    () => matchMedia("(prefers-color-scheme: dark)").matches, () => false);
+  const theme = choice ?? (hydrated ? readPreference() : "system");
+  const resolved = theme === "system" ? (systemDark ? "dark" : "light") : theme;
 
   useEffect(() => {
-    setResolved(document.documentElement.classList.contains("dark") ? "dark" : "light");
-    try {
-      const stored = window.localStorage.getItem("rb-theme");
-      if (stored === "dark" || stored === "light") setThemeState(stored);
-    } catch {
-      // The initial script used the system preference.
-    }
-  }, []);
-
-  useEffect(() => {
-    if (theme !== "system") return;
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
-    const onMediaChange = () => {
-      document.documentElement.classList.toggle("dark", media.matches);
-      setResolved(media.matches ? "dark" : "light");
-    };
-    media.addEventListener("change", onMediaChange);
-    return () => media.removeEventListener("change", onMediaChange);
-  }, [theme]);
+    if (hydrated) document.documentElement.classList.toggle("dark", resolved === "dark");
+  }, [hydrated, resolved]);
 
   const setTheme = (next: ThemeChoice) => {
-    setThemeState(next);
+    setChoice(next);
     try {
-      window.localStorage.setItem("rb-theme", next);
+      localStorage.setItem("rb-theme", next);
     } catch {
-      // Ignore storage failures in restricted contexts
+      // In private contexts the choice still works for this tab.
     }
-    const mediaDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const isDark = next === "dark" || (next === "system" && mediaDark);
-    document.documentElement.classList.toggle("dark", isDark);
-    setResolved(isDark ? "dark" : "light");
   };
 
-  const toggle = () => {
-    setTheme(resolved === "dark" ? "light" : "dark");
-  };
-
+  const toggle = () => setTheme(resolved === "dark" ? "light" : "dark");
   return (
     <ThemeContext.Provider value={{ theme, resolved, setTheme, toggle }}>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      {children}
     </ThemeContext.Provider>
   );
 }

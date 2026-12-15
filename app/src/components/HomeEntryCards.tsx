@@ -9,7 +9,7 @@ const paths = [
 ];
 
 // These illustrations are wayfinding signs. No particular brand or model is depicted.
-function CourtKit() {
+export function CourtKit() {
   return (
     <svg width="0" height="0" aria-hidden="true" className="absolute">
       <defs>
@@ -43,7 +43,7 @@ function CourtKit() {
   );
 }
 
-function Illustration({ index }: { index: number }) {
+export function Illustration({ index }: { index: number }) {
   return (
     <svg viewBox="0 0 200 128" fill="none" aria-hidden="true"
       className="mx-auto w-[95%] max-w-48 motion-safe:transition-transform motion-safe:group-hover:scale-105">

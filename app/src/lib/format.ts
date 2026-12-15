@@ -167,6 +167,12 @@ export function formatDateUk(iso: string | null | undefined): string {
   return `${day} ${MONTHS_GB[monthIdx]} ${year}`;
 }
 
+export function weightLabel(min: number | null | undefined, max: number | null | undefined): string {
+  if (min == null && max != null) return "Max weight";
+  if (max == null && min != null) return "Min weight";
+  return "Weight";
+}
+
 export function formatWeight(min: number | null | undefined, max: number | null | undefined): string {
   if (min == null && max == null) return "Not published";
   if (min != null && max != null) {

@@ -16,6 +16,16 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: workspaceRoot,
   },
+  // Combine small shared bundles so a first visit needs fewer script requests
+  // alongside the main product image. Keep the framework chunks reusable.
+  experimental: {
+    turbopackChunking: {
+      firstPageLoadPriority: 1,
+      requestCost: 180_000,
+      minChunkSize: 75_000,
+      maxMergeChunkSize: 120_000,
+    },
+  },
   images: {
     unoptimized: true,
   },

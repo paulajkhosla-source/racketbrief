@@ -16,10 +16,12 @@ export function Lineup({ sources }: { sources: string[] }) {
   const stage = useRef<HTMLDivElement>(null);
   const ready = useNearby(stage);
   const sides = sources.slice(1).map((src) => (
+    // eslint-disable-next-line @next/next/no-img-element -- reuse the pre-sized local 400px WebP from the grid
     <img key={src} src={src} width={400} height={400} alt="" fetchPriority="low" />
   ));
   return (
     <div ref={stage} aria-hidden="true" className={styles.lineup}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- prioritise the existing local 400px WebP */}
       <img src={sources[0]} width={400} height={400} alt="" fetchPriority="high" />
       {ready ? sides : <noscript>{sides}</noscript>}
     </div>

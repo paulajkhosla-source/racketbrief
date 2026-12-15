@@ -105,6 +105,15 @@ body {
   font-family: var(--font-bricolage-bold), system-ui, sans-serif;
 }
 
+/* Let phone browsers paint the headings immediately, alongside the photos.
+   The local display faces are only downloaded when the wider layout uses them. */
+@media (max-width: 47.99rem) {
+  html:root {
+    --font-display-stack: var(--font-sans-stack);
+    --font-bricolage-bold: var(--font-sans-stack);
+  }
+}
+
 /* Tactile card surface */
 .rb-card {
   background-color: var(--bg-elevated);
@@ -304,7 +313,12 @@ main :focus-visible {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .rb-compare-dock { animation: rb-dock 220ms ease-out; }
   .rb-daily-photo { animation: rb-pick 250ms ease-out; }
+}
+
+@keyframes rb-dock {
+  from { opacity: 0; transform: translateY(2rem); }
 }
 
 @keyframes rb-pick {

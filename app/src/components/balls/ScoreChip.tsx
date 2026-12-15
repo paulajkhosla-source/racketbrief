@@ -1,21 +1,41 @@
-import React from "react";
+import { ExternalLink } from "lucide-react";
 import type { BallScore } from "@engine/balls";
 import { SCORE_CONFIDENCE_LABEL } from "@/lib/ballView";
+import styles from "./balls.module.css";
 
-/** A score with its confidence; "Not enough data" is shown as such, never as a number. */
-export function ScoreChip({ name, score, testId }: { name: string; score: BallScore; testId?: string }) {
-  const tone =
-    score.value == null
-      ? "bg-[var(--bg-subtle)] text-[var(--ink-muted)]"
-      : score.confidence === "independent"
-        ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-        : score.confidence === "brand"
-          ? "bg-[var(--accent-soft)] text-[var(--accent)]"
-          : "bg-[var(--amber-soft)] text-[var(--amber)]";
+/** Three discrete speed tiers and a continuous grade out of ten. Never draw a missing score. */
+export function ScoreChip({ name, score, testId, compact = false }: {
+  name: "Speed" | "Longevity";
+  score: BallScore;
+  testId?: string;
+  compact?: boolean;
+}) {
   return (
-    <span data-testid={testId} title={score.basis} className={`inline-block max-w-full rounded-2xl px-2.5 py-0.5 text-xs font-semibold ${tone}`}>
-      <span className="font-medium opacity-80">{name}:</span> {score.label}
-      {score.confidence && <span className="font-normal opacity-75"> · {SCORE_CONFIDENCE_LABEL[score.confidence]}</span>}
-    </span>
+    <div data-testid={testId} className={styles.score}>
+      <div className={styles.scoreHead}>
+        {!compact && <span>{name}</span>}
+        <strong>{score.label}</strong>
+      </div>
+      {score.value != null && (
+        <div aria-hidden="true" className={styles.track} data-speed={name === "Speed"}>
+          <div style={{ width: `${100 * score.value / (name === "Speed" ? 3 : 10)}%` }} />
+        </div>
+      )}
+      <details className="rb-details">
+        <summary>
+          {score.confidence ? SCORE_CONFIDENCE_LABEL[score.confidence] : "Why?"}
+          <span className="sr-only"> · {name} evidence</span>
+        </summary>
+        <p>
+          {score.basis}
+          {score.url && (
+            <>{" "}<a href={score.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-1 font-semibold text-[var(--accent)] underline">
+              Source <ExternalLink size={12} aria-hidden="true" />
+            </a></>
+          )}
+        </p>
+      </details>
+      {score.note && <p className="text-[var(--amber)]">{score.note}</p>}
+    </div>
   );
 }

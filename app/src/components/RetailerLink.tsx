@@ -44,7 +44,7 @@ export function PriceDisclosure({
 export function RacketPriceLinks({ offers, showDate }: { offers: PriceSnapshot[]; showDate?: boolean }) {
   return (
     <>
-      <div className="font-mono-num text-base font-extrabold text-[var(--ink)]">
+      <div data-testid="best-price" className="font-mono-num text-base font-extrabold text-[var(--ink)]">
         {formatPriceGbp(offers[0]?.priceGbp)}
       </div>
       {offers.map((offer, i) => (

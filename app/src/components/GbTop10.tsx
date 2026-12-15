@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import { useHydrated } from "./useHydrated";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { formatDateUk } from "@/lib/format";
@@ -61,6 +62,7 @@ function Ranking({ list, category, photos }: { list: GbDisplayPlayer[]; category
           return (
             <div key={p.rank} className={styles.profile} data-selected={rank === p.rank} data-illustrated={!!photo}>
               {photo && nearby && rank === p.rank && (
+                // eslint-disable-next-line @next/next/no-img-element -- Display the credited 400px file verbatim.
                 <img
                   alt=""
                   src={photo.src400}
@@ -121,8 +123,7 @@ function Ranking({ list, category, photos }: { list: GbDisplayPlayer[]; category
 
 export function GbTop10({ men, women, photos, rankingDateLabel, rankingSourceUrl, basis }: Props) {
   // Don't accept keyboard focus until the tab handlers are attached.
-  const [interactive, setInteractive] = useState(false);
-  useEffect(() => setInteractive(true), []);
+  const interactive = useHydrated();
   const [tab, setTab] = useState<Tab>("men");
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const tabs: { key: Tab; label: string; list: GbDisplayPlayer[] }[] = [

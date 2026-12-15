@@ -16,54 +16,36 @@ export function SpecStrip({ specs: s }: { specs: Racket["specs"] }) {
     <dl aria-label="Key specifications" className={styles.strip}>
       {shape && (
         <div>
-          <dt>
+          <dt title="Shape">
             <svg aria-hidden="true" viewBox="0 0 180 190">
               <path d={racketGeometry(shape).paths.outer} fill="none" stroke="currentColor" strokeWidth="13" />
               <path d="M69 64h.1M111 64h.1M69 105h.1M111 105h.1" stroke="currentColor" strokeLinecap="round" strokeWidth="18" />
             </svg>
-            Shape
+            <span className="sr-only">Shape</span>
           </dt>
           <dd>{SHAPE_LABEL[shape]}</dd>
         </div>
       )}
       {s.balance.value && (
         <div>
-          <dt><Scale aria-hidden />Balance</dt>
+          <dt title="Balance"><Scale aria-hidden /><span className="sr-only">Balance</span></dt>
           <dd>{balance[s.balance.value]}</dd>
         </div>
       )}
       {(lo != null || hi != null) && (
         <div>
-          <dt><Weight aria-hidden />{lo == null ? "Max weight" : hi == null ? "Min weight" : "Weight"}</dt>
+          <dt title="Weight"><Weight aria-hidden />{lo == null ? "Max weight" : hi == null ? "Min weight" : <span className="sr-only">Weight</span>}</dt>
           <dd>{formatWeight(lo, hi)}</dd>
         </div>
       )}
       {core && (
         <div>
-          <dt><Layers3 aria-hidden />Core</dt>
+          <dt title="Core"><Layers3 aria-hidden /><span className="sr-only">Core</span></dt>
           <dd>{core === "eva" ? "EVA" : core === "foam" ? "Foam" : CORE_LABEL[core]}</dd>
         </div>
       )}
     </dl>
   );
-}
-
-// A neutral starting point in the ranking engine isn't evidence for a bar.
-// Require the relevant geometry, surface or material before drawing it.
-export function supportedAxes(axes: AxisBreakdown[], s: Racket["specs"]) {
-  return axes.filter(({ axis }) => {
-    switch (axis) {
-      case "power":
-      case "control":
-        return s.shape.value != null;
-      case "manoeuvrability":
-        return s.balance.value != null || s.weightMin.value != null || s.weightMax.value != null;
-      case "comfort":
-        return s.face.value != null || s.core.value != null || s.statedFeel.value != null;
-      case "grip":
-        return s.surface.value != null;
-    }
-  });
 }
 
 export function FeelProfile({ axes }: { axes: AxisBreakdown[] }) {

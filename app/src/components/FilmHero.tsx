@@ -51,6 +51,7 @@ export function FilmHero({ count }: { count: number }) {
             <span className="text-[var(--volt)]">padel racket.</span>
           </h1>
           <div className={styles.actions}>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- Native same-page anchor works before hydration. */}
             <a href="/#find-options" className={styles.primary}>
               Find my racket <ArrowDown size={18} aria-hidden="true" />
             </a>

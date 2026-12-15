@@ -1,0 +1,83 @@
+.band {
+  --ink: white;
+  --ink-muted: #e5f1ff;
+  --ink-faint: #ceddff;
+  --accent: white;
+  isolation: isolate;
+  overflow: clip;
+  background: radial-gradient(ellipse at 88% 38%, #2869e8 0%, #1344cc 50%, #0c329b 100%);
+  color: white;
+}
+
+.wrap {
+  width: min(75rem, 100% - 2.5rem);
+  margin-inline: auto;
+  padding: 1rem 0 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30%;
+  align-items: center;
+  gap: 1.125rem .5rem;
+}
+
+.trail {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  justify-content: space-between;
+}
+
+.band h1 {
+  font: 800 clamp(1.75rem, 8vw, 4.75rem)/1.01 var(--font-display-stack);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.band h1 strong { color: var(--volt); font-weight: inherit; }
+
+.facts {
+  grid-column: 1 / -1;
+  font-size: .875rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}
+
+.art {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 13rem);
+  aspect-ratio: 1.18;
+  color: var(--volt);
+}
+
+.art::before {
+  content: "";
+  position: absolute;
+  inset: -50% -120%;
+  border: 3px solid white;
+  background:
+    linear-gradient(to right, transparent 49.7%, white 49.7% 50.3%, transparent 50.3%),
+    linear-gradient(transparent 49.4%, white 49.4% 50.6%, transparent 50.6%) center / 70% 100% no-repeat,
+    linear-gradient(to right, transparent 15%, white 15% 15.5%, transparent 15.5% 84.5%, white 84.5% 85%, transparent 85%);
+  mask-image: radial-gradient(ellipse, black 10%, transparent 58%);
+  transform: rotate(-20deg) skew(20deg);
+  z-index: -1;
+  opacity: .38;
+}
+
+.art > svg { position: absolute; inset: 0; height: 100%; width: 100%; }
+@media (max-width: 47.99rem) {
+  .trail nav li:last-child, .trail nav li:nth-last-child(2) svg { display: none; }
+}
+@media (min-width: 48rem) {
+  .wrap { padding: 1.5rem 0 2.5rem; gap: 1.5rem; }
+  .trail { grid-column: 1; justify-content: start; }
+  .art { grid-column: 2; grid-row: 1 / 4; }
+  .facts { grid-column: 1; font-size: 1rem; }
+  .band h1 { font-size: clamp(3rem, 5vw, 4.75rem); }
+}

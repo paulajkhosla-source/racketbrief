@@ -2,17 +2,15 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { Info } from "lucide-react";
 import { absUrl, pageMetadata } from "@/lib/site";
 import { getBalls, getBallPhotos } from "@/lib/balls";
-import { toBallRow, type BallRow } from "@/lib/ballView";
+import { toBallRow } from "@/lib/ballView";
 import { buildItemListJsonLd } from "@/lib/jsonld";
 import { formatDateUk } from "@/lib/format";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { BallTrail, GuideBand } from "@/components/GuideBand";
+import { BallCard } from "@/components/balls/BallCard";
+import styles from "@/components/balls/balls.module.css";
 import { JsonLd } from "@/components/JsonLd";
-import { BallPhoto } from "@/components/balls/BallPhoto";
-import { ScoreChip } from "@/components/balls/ScoreChip";
-import { BallPriceLinks } from "@/components/balls/BallPriceLinks";
 import { PriceDisclosure } from "@/components/RetailerLink";
 
 export const dynamicParams = false;
@@ -28,23 +26,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return pageMetadata({ title: g.title, description: g.description, path: g.path });
 }
 
-function Row({ rank, r }: { rank: number | null; r: BallRow }) {
-  return (
-    <li data-testid="ball-guide-row" className="flex flex-wrap items-center gap-3.5 rounded-2xl rb-card p-4">
-      {rank != null && <span className="w-8 shrink-0 text-center font-mono-num text-sm font-extrabold text-[var(--ink)]">#{rank}</span>}
-      <Link href={`/balls/${r.id}`} className="shrink-0" aria-label={`${r.name} details`}><BallPhoto src={r.photo} alt={r.name} cutout={r.photoCutout} className="h-16 w-16" /></Link>
-      <div className="min-w-0 flex-1 space-y-1">
-        <Link href={`/balls/${r.id}`} className="block truncate font-display text-lg font-extrabold text-[var(--ink)] hover:text-[var(--accent)]">{r.name}</Link>
-        <div className="flex flex-wrap gap-1.5"><ScoreChip name="Speed" score={r.speed} /><ScoreChip name="Longevity" score={r.longevity} /></div>
-        <p className="text-[11px] text-[var(--ink-muted)]">{r.speed.basis}</p>
-      </div>
-      <div className="w-full sm:w-auto sm:max-w-[220px]">
-        <BallPriceLinks offers={r.offers} />
-      </div>
-    </li>
-  );
-}
-
 export default async function BallGuidePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const { guides, generatedAt } = getBalls();
@@ -54,26 +35,34 @@ export default async function BallGuidePage({ params }: { params: Promise<{ slug
   const ranked = g.ranked.map((b) => toBallRow(b, photos.get(b.id) ?? null));
   const also = g.alsoListed.map((b) => toBallRow(b, photos.get(b.id) ?? null));
   return (
-    <div className="court-mesh min-h-[calc(100dvh-4rem)]">
-      <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
-        <Breadcrumbs crumbs={[{ name: "Home", path: "/" }, { name: "Padel balls", path: "/balls" }, { name: g.h1.replace(/ \(UK\)$/, ""), path: g.path }]} />
-        <header className="max-w-3xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">UK ball guide · prices checked {formatDateUk(generatedAt)}</p>
-          <h1 className="font-display text-3xl font-extrabold text-[var(--ink)] sm:text-4xl">{g.h1}</h1>
-          <p className="text-base leading-relaxed text-[var(--ink-muted)]">{g.intro}</p>
-          <p className="flex items-start gap-2 rounded-xl bg-[var(--bg-subtle)] p-3 text-xs leading-relaxed text-[var(--ink-muted)]">
-            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span>{g.basis}</span>
-          </p>
-        </header>
-        <PriceDisclosure prices={[...ranked, ...also].flatMap((r) => r.offers)} />
-        <ol className="space-y-3" aria-label={g.h1}>{ranked.map((r, i) => <Row key={r.id} rank={i + 1} r={r} />)}</ol>
+    <div className="bg-[var(--bg-elevated)] pb-12">
+      <GuideBand
+        title={g.h1.replace(/ \(UK\)$/, "")}
+        crumbs={[{ name: "Home", path: "/" }, { name: "Padel balls", path: "/balls" }, { name: g.h1.replace(/ \(UK\)$/, ""), path: g.path }]}
+        checked={formatDateUk(generatedAt)}
+        art={<BallTrail />}
+      >
+        <span>{ranked.length} ranked</span>
+        <Link href="/balls" className="rb-link py-2">All balls</Link>
+      </GuideBand>
+      <div className={styles.wrap}>
+        <details className="rb-details mb-3 max-w-2xl space-y-2 text-sm text-[var(--ink-muted)]">
+          <summary className="cursor-pointer py-3 font-semibold">How we rank</summary>
+          <p>{g.intro}</p>
+          <p>{g.basis}</p>
+        </details>
+        <PriceDisclosure prices={[...ranked, ...also].flatMap((r) => r.offers)} className="mb-4 text-sm" />
+        <ol className={styles.grid} aria-label={g.h1}>
+          {ranked.map((r, i) => <BallCard key={r.id} rank={i + 1} row={r} priority={i === 0} />)}
+        </ol>
         {also.length > 0 && (
-          <section className="space-y-3" aria-labelledby="also-h">
-            <h2 id="also-h" className="font-display text-lg font-bold text-[var(--ink)]">Brand durability ratings only (not independently tested, not ranked)</h2>
-            <ul className="space-y-3">{also.map((r) => <Row key={r.id} rank={null} r={r} />)}</ul>
+          <section className="mt-8 space-y-4" aria-labelledby="also-h">
+            <h2 id="also-h" className="font-display text-2xl font-extrabold">Unranked brand ratings</h2>
+            <p className="text-sm text-[var(--ink-muted)]">No independent lab test for these models.</p>
+            <ul className={styles.grid}>{also.map((r) => <BallCard key={r.id} row={r} priority={false} />)}</ul>
           </section>
         )}
-        <div className="flex flex-wrap gap-2">
+        <div className="mt-8 flex flex-wrap gap-2">
           <Link href="/balls" className="inline-flex rounded-xl bg-[var(--volt)] px-5 py-2.5 text-sm font-bold text-[var(--volt-ink)] hover:bg-[var(--volt-hover)]">Filter and sort all balls</Link>
           {guides.filter((x) => x.slug !== g.slug).map((x) => (
             <Link key={x.slug} href={x.path} className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2.5 text-sm font-semibold text-[var(--ink)]">{x.h1.replace(/ \(UK\)$/, "")}</Link>

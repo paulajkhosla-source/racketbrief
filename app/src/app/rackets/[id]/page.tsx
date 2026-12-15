@@ -8,7 +8,8 @@ import { buildBreadcrumbJsonLd, buildProductJsonLd, racketName } from "@/lib/jso
 import { brandPageFor, comparePairsFor, upgradePairsFrom, upgradePairsTo } from "@/lib/seo";
 import { ArrowDown, ArrowUpRight, ExternalLink } from "lucide-react";
 import { ProductStage } from "./ProductStage";
-import { FeelProfile, SpecStrip, supportedAxes } from "./RacketProfile";
+import { supportedAxes } from "@/lib/supportedAxes";
+import { FeelProfile, SpecStrip } from "./RacketProfile";
 import styles from "./detail.module.css";
 import type { PriceSnapshot, Racket, Sourced } from "@engine/types";
 import { FEEL_WORDS, feel, feelWord, type FeelWord } from "@engine/feel";
@@ -239,7 +240,7 @@ export default async function RacketDetailPage({
           <div className={styles.profile}>
             <div>
               <h2 id="feel-breakdown-heading">Feel profile</h2>
-              <p className="mt-2 text-sm text-slate-200">Estimated from specs · <Link className="font-semibold text-[var(--volt)] underline" href="/how-we-rank">How we score</Link></p>
+              <p className="mt-2 text-sm text-slate-200">Estimated from specs · <Link className="font-semibold text-[var(--volt)] underline" prefetch={false} href="/how-we-rank">How we score</Link></p>
               {f.touch && <p className="mt-4 inline-block rounded-full bg-white/15 px-3 py-1 text-sm font-semibold">{formatTouch(f.touch)}</p>}
             </div>
             <FeelProfile axes={axes} />
@@ -259,49 +260,20 @@ export default async function RacketDetailPage({
                   ))}
                 </ul>
               )}
-              <div className="space-y-3">
-                {axes.map((item) => (
-                  <div
-                    key={item.axis}
-                    className="rounded-2xl border border-[var(--border)] bg-[var(--bg)] p-4"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-display text-base font-extrabold text-[var(--ink)]">
-                        {AXIS_LABEL[item.axis]}
-                      </span>
-                      <div className="flex items-center gap-2 font-mono-num text-xs">
-                        <span className="text-[var(--ink-faint)]">raw {item.rawTotal}</span>
-                        <span className="rounded-lg bg-[var(--bg-subtle)] px-2 py-0.5 font-bold text-[var(--ink)]">
-                          {item.finalScore}/5
-                        </span>
-                      </div>
-                    </div>
-                    <div className="mt-2.5 flex flex-wrap gap-1.5">
-                      {item.contributions.map((c, idx) => (
-                        <span
-                          key={idx}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--bg-elevated)] px-2.5 py-1 text-xs text-[var(--ink-muted)]"
-                        >
-                          <span>{c.label}</span>
-                          <span
-                            className={`font-mono-num font-bold ${
-                              c.delta > 0
-                                ? "text-[var(--emerald)]"
-                                : c.delta < 0
-                                  ? "text-[var(--rose)]"
-                                  : "text-[var(--ink-faint)]"
-                            }`}
-                          >
-                            {idx === 0 && c.delta > 0
-                              ? c.delta
-                              : c.delta > 0
-                                ? `+${c.delta}`
-                                : c.delta}
-                          </span>
-                        </span>
+              <div className={styles.ruleGrid}>
+                {axes.map(({ axis, rawTotal, finalScore, contributions }) => (
+                  <section key={axis}>
+                    <h3>{AXIS_LABEL[axis]} <strong>{finalScore}/5</strong></h3>
+                    <dl>
+                      {contributions.map(({ label, delta }, index) => (
+                        <div key={label}>
+                          <dt>{label}</dt>
+                          <dd>{index > 0 && delta > 0 ? "+" : ""}{delta}</dd>
+                        </div>
                       ))}
-                    </div>
-                  </div>
+                      <div><dt>Before rounding and limits</dt><dd>{rawTotal}</dd></div>
+                    </dl>
+                  </section>
                 ))}
               </div>
               {/* Feel words */}
@@ -363,53 +335,24 @@ export default async function RacketDetailPage({
                     const conflictEntry = getSpecConflictEntry(key, s[key]);
                     const hasConflict = Boolean(conflictEntry);
                     return (
-                      <tr
-                        key={key}
-                        className={hasConflict ? "bg-[var(--amber-soft)]/45" : undefined}
-                      >
-                        <th scope="row" className="px-6 py-3.5 font-semibold text-[var(--ink)]">
-                          {SPEC_LABELS[key]}
-                        </th>
-                        <td className="px-6 py-3.5">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span
-                              className={
-                                spec.value == null
-                                  ? "italic text-[var(--ink-faint)]"
-                                  : "font-medium text-[var(--ink)]"
-                              }
-                            >
-                              {formatSpecValue(key, spec.value)}
-                            </span>
-                            {conflictEntry && (
-                              <ConflictPopover openOnHover={false} entries={[conflictEntry]} compact />
-                            )}
-                          </div>
-                          {spec.raw && (
-                            <span className="mt-0.5 block text-[11px] text-[var(--ink-faint)]">
-                              &ldquo;{spec.raw}&rdquo;
-                            </span>
-                          )}
+                      <tr key={key} className={hasConflict ? "bg-[var(--amber-soft)]/45" : undefined}>
+                        <th scope="row">{SPEC_LABELS[key]}</th>
+                        <td>
+                          <span className={spec.value == null ? "italic" : "font-medium text-[var(--ink)]"}>
+                            {formatSpecValue(key, spec.value)}
+                          </span>
+                          {conflictEntry && <ConflictPopover openOnHover={false} entries={[conflictEntry]} compact />}
+                          {spec.raw && <small className="block">&ldquo;{spec.raw}&rdquo;</small>}
                         </td>
-                        <td className="px-6 py-3.5 text-xs">
+                        <td>
                           {spec.url ? (
-                            <a
-                              href={spec.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 font-medium text-[var(--accent)] hover:underline"
-                            >
-                              {spec.source ?? "View source"}
-                              <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                            <a href={spec.url} target="_blank" rel="noopener noreferrer" className="rb-link text-[var(--accent)]">
+                              {spec.source ?? "View source"} ↗
                             </a>
-                          ) : (
-                            <span className="text-[var(--ink-faint)]">{spec.source ?? "—"}</span>
-                          )}
+                          ) : (spec.source ?? "—")}
                         </td>
-                        <td className="px-6 py-3.5 font-mono-num text-xs text-[var(--ink-muted)]">
-                          {spec.checked ? formatDateUk(spec.checked) : "—"}
-                        </td>
-                        <td className="px-6 py-3.5 text-xs text-[var(--ink-muted)]">
+                        <td>{spec.checked ? formatDateUk(spec.checked) : "—"}</td>
+                        <td>
                           <span className="md:hidden">Confidence </span>
                           {spec.confidence ? CONFIDENCE_LABEL[spec.confidence] : "—"}
                         </td>
@@ -439,94 +382,29 @@ export default async function RacketDetailPage({
               No retailer prices are currently recorded for this model.
             </div>
           ) : (
-            <>
-            <ul
-              data-testid="retailer-prices-list"
-              className="divide-y divide-[var(--border)] sm:hidden"
-            >
-              {listedPrices.map((p, idx) => (
-                <li key={`${p.retailerId}-${idx}`} className="flex flex-col gap-2 p-4">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="font-semibold text-[var(--ink)]">{p.retailer}</p>
-                      <p className="mt-1">
-                        <OfferPrice p={p} />
-                      </p>
-                    </div>
-                    <RetailerLink
-                      offer={p}
-                      className="inline-flex min-h-10 max-w-[45%] shrink-0 flex-wrap items-center justify-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
-                    >
-                      Open<span className="sr-only"> {p.retailer}</span>
-                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                    </RetailerLink>
-                  </div>
-                  <dl className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
-                    <div>
-                      <dt className="sr-only">Stock</dt>
-                      <dd className="mt-0.5">
-                        <StockLabel inStock={p.inStock} />
-                      </dd>
-                    </div>
-                    <div className="min-w-0">
-                      <dt className="sr-only">Ships from</dt>
-                      <dd className="mt-0.5">
-                        <ShipsFromBadge shipsFrom={p.shipsFrom} />
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="sr-only">Checked</dt>
-                      <dd className="mt-0.5 font-mono-num text-[var(--ink-muted)]">
-                        {formatDateUk(p.checked)}
-                      </dd>
-                    </div>
-                  </dl>
-                </li>
-              ))}
-            </ul>
-            <div className="hidden overflow-x-auto sm:block">
-              <table className="w-full border-collapse text-left text-sm">
-                <thead>
-                  <tr className="border-b border-[var(--border)] bg-[var(--bg-subtle)]/55 text-xs uppercase tracking-[0.1em] text-[var(--ink-faint)]">
-                    <th className="px-6 py-3 font-semibold">Retailer</th>
-                    <th className="px-6 py-3 font-semibold">Price</th>
-                    <th className="px-6 py-3 font-semibold">Stock</th>
-                    <th className="px-6 py-3 font-semibold">Ships from</th>
-                    <th className="px-6 py-3 font-semibold">Checked</th>
-                    <th className="px-6 py-3 font-semibold text-right">Link</th>
+            <table data-testid="retailer-prices-list" className={styles.prices}>
+              <thead>
+                <tr>
+                  <th>Retailer</th><th>Price</th><th>Stock</th><th>Ships from</th><th>Checked</th><th>Link</th>
+                </tr>
+              </thead>
+              <tbody>
+                {listedPrices.map((p, idx) => (
+                  <tr key={`${p.retailerId}-${idx}`}>
+                    <td>{p.retailer}</td>
+                    <td><OfferPrice p={p} /></td>
+                    <td><StockLabel inStock={p.inStock} /></td>
+                    <td><ShipsFromBadge shipsFrom={p.shipsFrom} /></td>
+                    <td>{formatDateUk(p.checked)}</td>
+                    <td>
+                      <RetailerLink offer={p}>
+                        Open<span className="sr-only"> {p.retailer}</span><ExternalLink size={14} aria-hidden />
+                      </RetailerLink>
+                    </td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--border)]">
-                  {listedPrices.map((p, idx) => (
-                    <tr key={`${p.retailerId}-${idx}`}>
-                      <td className="px-6 py-3.5 font-semibold text-[var(--ink)]">{p.retailer}</td>
-                      <td className="px-6 py-3.5">
-                        <OfferPrice p={p} />
-                      </td>
-                      <td className="px-6 py-3.5 text-xs">
-                        <StockLabel inStock={p.inStock} />
-                      </td>
-                      <td className="px-6 py-3.5">
-                        <ShipsFromBadge shipsFrom={p.shipsFrom} />
-                      </td>
-                      <td className="px-6 py-3.5 font-mono-num text-xs text-[var(--ink-muted)]">
-                        {formatDateUk(p.checked)}
-                      </td>
-                      <td className="px-6 py-3.5 text-right">
-                        <RetailerLink
-                          offer={p}
-                          className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
-                        >
-                          Open<span className="sr-only"> {p.retailer}</span>
-                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                        </RetailerLink>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            </>
+                ))}
+              </tbody>
+            </table>
           )}
         </section>
 

@@ -5,9 +5,9 @@ import type { Metadata } from "next";
 import { Scale } from "lucide-react";
 import type { Racket } from "@engine/types";
 import { feel } from "@engine/feel";
-import { bestPrice } from "@engine/engine";
+import { AXES, bestPrice } from "@engine/engine";
 import { getCatalogue } from "@/lib/catalogue";
-import { getImageManifest } from "@/lib/images";
+import { supportsAxis } from "@/lib/supportedAxes";
 import { getComparePairs } from "@/lib/seo";
 import { compareFacts } from "@/lib/compareFacts";
 import { buildItemListJsonLd, racketName } from "@/lib/jsonld";
@@ -16,13 +16,12 @@ import {
   AXIS_LABEL,
   formatDateUk,
   formatPriceGbp,
-  formatSpecValue,
+  SPEC_LABELS,
   formatTouch,
-  formatWeight,
 } from "@/lib/format";
-import { AXES } from "@engine/engine";
-import { RacketPhoto } from "@/components/RacketPhoto";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PairStage } from "@/components/PairStage";
+import { PublishedValue, ScaleValue } from "@/components/ComparisonCells";
+import styles from "@/components/Comparison.module.css";
 import { JsonLd } from "@/components/JsonLd";
 
 export const dynamicParams = false;
@@ -55,110 +54,83 @@ export default async function ComparePairPage({ params }: { params: Promise<{ pa
   const p = find(pair);
   if (!p) notFound();
   const { a, b } = p;
-  const manifest = getImageManifest();
-  const fa = feel(a), fb = feel(b);
-  const facts = compareFacts(a, b);
-  const bpa = bestPrice(a), bpb = bestPrice(b);
-
-  const rows: { label: string; va: string; vb: string }[] = [
-    { label: "Shape", va: formatSpecValue("shape", a.specs.shape.value), vb: formatSpecValue("shape", b.specs.shape.value) },
-    { label: "Balance", va: formatSpecValue("balance", a.specs.balance.value), vb: formatSpecValue("balance", b.specs.balance.value) },
-    { label: "Weight", va: formatWeight(a.specs.weightMin.value, a.specs.weightMax.value), vb: formatWeight(b.specs.weightMin.value, b.specs.weightMax.value) },
-    { label: "Face material", va: formatSpecValue("face", a.specs.face.value), vb: formatSpecValue("face", b.specs.face.value) },
-    { label: "Carbon weave", va: formatSpecValue("carbonK", a.specs.carbonK.value), vb: formatSpecValue("carbonK", b.specs.carbonK.value) },
-    { label: "Core", va: formatSpecValue("core", a.specs.core.value), vb: formatSpecValue("core", b.specs.core.value) },
-    { label: "Surface finish", va: formatSpecValue("surface", a.specs.surface.value), vb: formatSpecValue("surface", b.specs.surface.value) },
-    { label: "Intended level", va: formatSpecValue("level", a.specs.level.value), vb: formatSpecValue("level", b.specs.level.value) },
-    { label: "Touch", va: formatTouch(fa.touch), vb: formatTouch(fb.touch) },
-    ...AXES.map((k) => ({ label: `${AXIS_LABEL[k]} (est. /5)`, va: String(fa[k]), vb: String(fb[k]) })),
-    { label: "Best UK in-stock price", va: formatPriceGbp(bpa?.priceGbp), vb: formatPriceGbp(bpb?.priceGbp) },
-  ];
-
   const cards = [a, b];
+  const facts = compareFacts(a, b);
+  const scores = cards.map(feel);
+  const specs = ["shape", "balance", "weightMin", "weightMax", "face", "carbonK", "core", "surface", "level"] as const;
+
   return (
-    <div className="court-mesh min-h-[calc(100dvh-4rem)] overflow-x-clip">
-      <div className="mx-auto max-w-5xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
-        <Breadcrumbs
-          crumbs={[
-            { name: "Home", path: "/" },
-            { name: "UK padel racket guides", path: "/best" },
-            { name: title(a, b), path: `/compare/${p.slug}` },
-          ]}
-        />
-        <header className="max-w-3xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
-            Head to head · prices checked {formatDateUk(getCatalogue().generatedAt)}
-          </p>
-          <h1 className="font-display text-3xl font-extrabold text-[var(--ink)] sm:text-4xl">{title(a, b)}</h1>
-          <p className="text-base leading-relaxed text-[var(--ink-muted)]">
-            Both are {a.year} {formatSpecValue("shape", a.specs.shape.value).toLowerCase()} rackets within about a quarter of each other on UK price.
-            Everything below is a published spec or a dated UK price. Anything not published is marked as such, never guessed.
-          </p>
-        </header>
+    <div className={styles.page}>
+      <PairStage pair={[a, b]} checked={formatDateUk(getCatalogue().generatedAt)} crumbs={[
+        { name: "Home", path: "/" },
+        { name: "Guides", path: "/best" },
+        { name: title(a, b), path: `/compare/${p.slug}` },
+      ]} />
+      <div className={styles.wrap}>
+        <div className="my-5 flex flex-wrap items-center justify-between gap-3">
+          {/* Reserve the summary height even when the heading arrives first. */}
+          <h2 className={`${styles.heading} flex min-h-10 items-center`}>Estimated feel</h2>
+          {facts.length > 0 && (
+            <details className="rb-details max-w-3xl text-sm text-[var(--ink-muted)] open:basis-full">
+              <summary className="min-h-10 cursor-pointer font-semibold">What differs</summary>
+              <ul className="list-disc space-y-2 pl-5">
+                {facts.map((f) => <li key={f}>{f}</li>)}
+              </ul>
+            </details>
+          )}
+        </div>
 
-        <section className="grid grid-cols-2 gap-4" aria-label="The two rackets">
-          {cards.map((r) => (
-            <Link key={r.id} href={`/rackets/${r.id}`} className="flex flex-col items-center gap-2 rounded-2xl rb-card p-4 text-center hover:-translate-y-0.5">
-              <RacketPhoto brand={r.brand} model={r.model} year={r.year} photo={manifest.byId.get(r.id) ?? null} variant="card" />
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-faint)]">{r.brand} · {r.year}</span>
-              <span className="font-display text-lg font-extrabold text-[var(--ink)]">{r.model}</span>
-              <span className="text-xs font-semibold text-[var(--accent)]">Full specs and prices</span>
-            </Link>
-          ))}
-        </section>
-
-        {facts.length > 0 && (
-          <section aria-labelledby="diff-heading" className="space-y-3 rounded-2xl rb-card p-5">
-            <h2 id="diff-heading" className="font-display text-lg font-bold text-[var(--ink)]">What differs</h2>
-            <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--ink-muted)]">
-              {facts.map((f) => (
-                <li key={f}>{f}</li>
+        <table className={styles.table}>
+          <caption className="sr-only">{title(a, b)} specification comparison</caption>
+          <thead>
+            <tr>
+              <th scope="col">Spec</th>
+              {cards.map((r) => (
+                <th key={r.id} scope="col">
+                  {a.brand === b.brand ? r.model : r.brand}
+                </th>
               ))}
-            </ul>
-          </section>
-        )}
-
-        <section aria-labelledby="specs-heading" className="space-y-3">
-          <h2 id="specs-heading" className="font-display text-lg font-bold text-[var(--ink)]">Specs side by side</h2>
-          <div className="overflow-x-auto rounded-2xl rb-card">
-            <table className="w-full min-w-[480px] text-sm">
-              <caption className="sr-only">{title(a, b)} specification comparison</caption>
-              <thead>
-                <tr className="border-b border-[var(--border)] text-left text-xs uppercase tracking-wider text-[var(--ink-faint)]">
-                  <th scope="col" className="px-4 py-3 font-semibold">Spec</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">{a.brand} {a.model}</th>
-                  <th scope="col" className="px-4 py-3 font-semibold">{b.brand} {b.model}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {AXES.map((axis) => {
+              const values = cards.map((r, i) => supportsAxis(axis, r.specs) ? scores[i][axis] : null);
+              return (
+                <tr key={axis} data-different={!values.includes(null) && values[0] !== values[1]}>
+                  <th scope="row" title={AXIS_LABEL[axis]}>{axis === "manoeuvrability" ? "Handling" : AXIS_LABEL[axis]}</th>
+                  {cards.map((r, i) => <td key={r.id}><ScaleValue score={values[i]} /></td>)}
                 </tr>
-              </thead>
-              <tbody>
-                {rows.map((r) => (
-                  <tr key={r.label} className="border-b border-[var(--border)] last:border-0">
-                    <th scope="row" className="px-4 py-2.5 text-left font-medium text-[var(--ink-muted)]">{r.label}</th>
-                    <td className="px-4 py-2.5 text-[var(--ink)]">{r.va}</td>
-                    <td className="px-4 py-2.5 text-[var(--ink)]">{r.vb}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="text-xs leading-relaxed text-[var(--ink-faint)]">
-            Feel scores are estimates worked out from published materials and geometry by{" "}
-            <Link href="/how-we-rank" className="font-semibold text-[var(--accent)] hover:underline">our open rules</Link>
-            , not measurements. Sources disagree on some specs; the full racket pages show each source.
-          </p>
-        </section>
-
-        <div className="flex flex-wrap gap-3">
-          <Link
-            href={`/compare?ids=${encodeURIComponent(`${a.id},${b.id}`)}`}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--volt)] px-5 py-2.5 text-sm font-bold text-[var(--volt-ink)] hover:bg-[var(--volt-hover)]"
-          >
-            <Scale className="h-4 w-4" aria-hidden="true" />
-            Open interactive compare
+              );
+            })}
+            <tr data-different={scores.every((f) => f.touch) && scores[0].touch !== scores[1].touch}>
+              <th scope="row">Touch</th>
+              {cards.map((r, i) => <td key={r.id}>{formatTouch(scores[i].touch)}</td>)}
+            </tr>
+          </tbody>
+          <tbody>
+            <tr>
+              <th colSpan={3} scope="rowgroup"><h2 className={styles.heading}>Published specs</h2></th>
+            </tr>
+            {specs.map((key) => {
+              const values = cards.map((r) => r.specs[key].value);
+              return (
+                <tr key={key} data-different={!values.includes(null) && values[0] !== values[1]}>
+                  <th scope="row">{SPEC_LABELS[key]}</th>
+                  {cards.map((r) => <td key={r.id}><PublishedValue spec={key} specs={r.specs} /></td>)}
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        <p className={styles.note}>
+          ≠ marks a difference. Open a spec for its sources. A dash means there’s no published evidence.
+          Feel scores use our <Link href="/how-we-rank" className="rb-link">open rules</Link>.
+        </p>
+        <div className={styles.actions}>
+          <Link href={`/compare?ids=${encodeURIComponent(`${a.id},${b.id}`)}`}>
+            <Scale size={17} aria-hidden /> Open interactive compare
           </Link>
-          <Link href="/best" className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-5 py-2.5 text-sm font-semibold text-[var(--ink)]">
-            All UK guides
-          </Link>
+          <Link href="/best">All UK guides</Link>
         </div>
 
         <JsonLd

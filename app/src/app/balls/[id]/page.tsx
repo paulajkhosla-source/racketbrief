@@ -4,18 +4,20 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ExternalLink, FlaskConical } from "lucide-react";
 import type { Sourced } from "@engine/types";
-import type { Ball, BallScore } from "@engine/balls";
+import type { Ball } from "@engine/balls";
 import { bestPerBall, bestPerCan, ballName, isTemplateShopSpeed, longevityScore, speedScore, TIER_LABEL } from "@engine/balls";
 import { absUrl, pageMetadata } from "@/lib/site";
 import { RetailerLink, PriceDisclosure } from "@/components/RetailerLink";
 import { hasAffiliateLink, sortPricesForDisplay } from "@/lib/affiliate";
 import { getBalls, getBallById, getBallPhotos } from "@/lib/balls";
-import { formatPerBall, packLabel, SCORE_CONFIDENCE_LABEL } from "@/lib/ballView";
+import { formatPerBall, packLabel } from "@/lib/ballView";
 import { buildBallProductJsonLd } from "@/lib/jsonld";
 import { CONFIDENCE_LABEL, formatDateUk, formatPriceGbp, formatRawPrice } from "@/lib/format";
 import { formatImageCredit } from "@/lib/photo";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { ScoreChip } from "@/components/balls/ScoreChip";
+import styles from "@/components/balls/balls.module.css";
 import { BallPhoto } from "@/components/balls/BallPhoto";
 
 export const dynamicParams = false;
@@ -54,28 +56,6 @@ function show(k: SpecKey, v: unknown): string {
   return String(v);
 }
 
-function ScoreCard({ title, score, testId }: { title: string; score: BallScore; testId: string }) {
-  return (
-    <div className="rounded-2xl rb-card p-4 space-y-1.5" data-testid={testId}>
-      <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-faint)]">{title}</div>
-      <div className="font-display text-2xl font-extrabold text-[var(--ink)]">{score.label}</div>
-      <div className="text-xs font-semibold text-[var(--accent)]">{score.confidence ? SCORE_CONFIDENCE_LABEL[score.confidence] : "No usable data"}</div>
-      <p className="text-xs leading-relaxed text-[var(--ink-muted)]">
-        {score.basis}
-        {score.url && (
-          <>
-            {" "}
-            <a href={score.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5 font-semibold text-[var(--accent)] hover:underline">
-              Source <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
-            </a>
-          </>
-        )}
-      </p>
-      {score.note && <p className="rounded-lg bg-[var(--amber-soft)] px-2 py-1 text-xs text-[var(--amber)]">{score.note}</p>}
-    </div>
-  );
-}
-
 export default async function BallPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { balls, generatedAt } = getBalls();
@@ -94,50 +74,55 @@ export default async function BallPage({ params }: { params: Promise<{ id: strin
   ];
 
   return (
-    <div className="court-mesh min-h-[calc(100dvh-4rem)] overflow-x-clip">
+    <div className="bg-[var(--bg-elevated)] pb-12">
       <JsonLd data={buildBallProductJsonLd(b, absUrl, photo?.src800 ?? null)} />
-      <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className={`${styles.wrap} space-y-6`}>
+        <div className={styles.trail}>
           <Breadcrumbs crumbs={crumbs} />
-          <span className="font-mono-num text-xs text-[var(--ink-faint)]">Snapshot {formatDateUk(generatedAt)}</span>
+          <span className="text-xs text-[var(--ink-muted)]">Snapshot {formatDateUk(generatedAt)}</span>
         </div>
 
-        <header className="flex flex-col gap-6 sm:flex-row sm:items-start">
-          <figure className="shrink-0">
-            <BallPhoto src={photo?.src800 ?? null} alt={`${name} padel balls`} cutout={photo?.cutout} className="h-48 w-48" />
+        <div className={styles.detail}>
+          <figure>
+            <div className={styles.feature}>
+              <BallPhoto src={photo?.src400 ?? null} largeSrc={photo?.src800} alt={`${name} padel balls`} cutout={photo?.cutout} priority />
+            </div>
             {photo && (
-              <figcaption className="mt-1.5 max-w-48 text-[10px] text-[var(--ink-faint)]">
-                {photo.page ? <a href={photo.page} target="_blank" rel="noopener noreferrer" className="hover:underline">{formatImageCredit(photo.credit)}</a> : formatImageCredit(photo.credit)}
-                {" · "}<Link href="/image-credits#balls" className="hover:underline">Credits</Link>
+              <figcaption className="mt-2 text-xs text-[var(--ink-muted)]">
+                {photo.page ? <a href={photo.page} target="_blank" rel="noopener noreferrer" className="underline">{formatImageCredit(photo.credit)}</a> : formatImageCredit(photo.credit)}
+                {" · "}<Link href="/image-credits#balls" className="underline">Credits</Link>
               </figcaption>
             )}
           </figure>
-          <div className="min-w-0 flex-1 space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-[var(--ink-faint)]">{b.brand}{b.year ? ` · ${b.year}` : ""}</p>
-            <h1 className="font-display text-3xl font-extrabold text-[var(--ink)] sm:text-4xl">{name} padel balls</h1>
+          <div className="min-w-0 space-y-4">
+            <h1>{name} <span className="sr-only">padel balls</span></h1>
+            {b.year && <p className="text-sm text-[var(--ink-muted)]">{b.year} model</p>}
             <PriceDisclosure prices={b.prices} />
-            <div className="flex flex-wrap items-baseline gap-3">
-              <span className="font-mono-num text-2xl font-extrabold text-[var(--ink)]" data-testid="detail-per-ball">{formatPerBall(pb?.perBallGbp ?? null)}</span>
-              {pb && <span className="text-sm text-[var(--ink-muted)]">per ball, lowest UK in-stock ({pb.retailer}, {packLabel(pb)}, {formatPriceGbp(pb.priceGbp)}{pb.shipsFrom !== "UK" ? `, ships from ${pb.shipsFrom}` : ""})</span>}
+            <div className="space-y-1 text-sm text-[var(--ink-muted)]">
+              <div className="flex flex-wrap items-baseline gap-2">
+                <span className="font-display text-3xl font-extrabold text-[var(--ink)]" data-testid="detail-per-ball">{formatPerBall(pb?.perBallGbp ?? null)}</span>
+                {pb && <span>per ball · lowest UK price in stock</span>}
+              </div>
+              {pb && <p>{pb.retailer} · {packLabel(pb)} · {formatPriceGbp(pb.priceGbp)}{pb.shipsFrom !== "UK" && ` · ships from ${pb.shipsFrom}`}</p>}
+              {pc && <p>Per can from <strong className="text-[var(--ink)]">£{pc.perCanGbp!.toFixed(2)}</strong> · {pc.retailer} · {packLabel(pc)}</p>}
             </div>
-            {pc && <p className="text-sm text-[var(--ink-muted)]">Per can from <strong className="text-[var(--ink)]">£{pc.perCanGbp!.toFixed(2)}</strong> ({pc.retailer}, {packLabel(pc)}).</p>}
-            <div className="flex flex-wrap gap-2">
-              <Link href={`/balls/compare?ids=${encodeURIComponent(b.id)}`} className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-4 py-2 text-sm font-semibold text-[var(--ink)]">Compare with…</Link>
-              <Link href="/balls" className="inline-flex items-center gap-1 rounded-xl px-3 py-2 text-sm font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]"><ArrowLeft className="h-4 w-4" aria-hidden="true" /> All balls</Link>
+            <div className="flex flex-wrap items-center gap-4 text-sm font-bold">
+              <a href="#prices-h" className="rounded-full bg-[var(--volt)] px-5 py-3 text-[var(--volt-ink)] hover:bg-[var(--volt-hover)]">UK prices</a>
+              <Link href={`/balls/compare?ids=${encodeURIComponent(b.id)}`} className="rb-link py-3">Compare</Link>
+              <Link href="/balls" className="inline-flex items-center gap-1 py-3 hover:underline"><ArrowLeft size={16} aria-hidden="true" /> All balls</Link>
             </div>
+            <section aria-labelledby="scores" className={styles.scores}>
+              <h2 id="scores" className="sr-only">Speed and longevity</h2>
+              <ScoreChip name="Speed" score={sp} testId="speed-score" />
+              <ScoreChip name="Longevity" score={lg} testId="longevity-score" />
+            </section>
           </div>
-        </header>
-
-        <section aria-labelledby="scores" className="grid gap-4 sm:grid-cols-2">
-          <h2 id="scores" className="sr-only">Speed and longevity</h2>
-          <ScoreCard title="Speed" score={sp} testId="speed-score" />
-          <ScoreCard title="Longevity" score={lg} testId="longevity-score" />
-        </section>
+        </div>
 
         <section aria-labelledby="specs-h" className="space-y-3">
-          <h2 id="specs-h" className="font-display text-xl font-bold text-[var(--ink)]">Specs, with sources</h2>
+          <h2 id="specs-h" className="scroll-mt-20 font-display text-3xl font-extrabold">Specs, with sources</h2>
           <div className="overflow-x-auto rounded-2xl rb-card">
-            <table className="w-full text-left text-sm" data-testid="ball-specs">
+            <table className={styles.specs} aria-labelledby="specs-h" data-testid="ball-specs">
               <tbody>
                 {ROWS.map(([k, label]) => {
                   const s = b.specs[k] as Sourced<unknown>;
@@ -146,13 +131,13 @@ export default async function BallPage({ params }: { params: Promise<{ id: strin
                       <th scope="row" className="w-44 px-4 py-2.5 text-xs font-semibold text-[var(--ink-muted)]">{label}</th>
                       <td className={`px-4 py-2.5 ${s.value == null ? "text-[var(--ink-faint)]" : "font-medium text-[var(--ink)]"}`}>
                         {show(k, s.value)}
-                        {s.raw && s.value != null && <div className="mt-0.5 text-[11px] italic text-[var(--ink-faint)]">&ldquo;{s.raw.slice(0, 140)}&rdquo;</div>}
+                        {s.raw && s.value != null && <details className="rb-details text-xs text-[var(--ink-muted)]"><summary className="cursor-pointer py-1">Wording</summary>&ldquo;{s.raw.slice(0, 140)}&rdquo;</details>}
                         {k === "speedCategory" && isTemplateShopSpeed(s) && (
                           <div className="mt-0.5 text-[11px] text-[var(--ink-muted)]">Shop label, low confidence — not used for the speed score.</div>
                         )}
                         {s.conflict?.length ? <div className="mt-0.5 text-[11px] text-[var(--amber)]">Other sources say: {s.conflict.map((c) => `${show(k, c.value)} (${c.source})`).join("; ")}</div> : null}
                       </td>
-                      <td className="px-4 py-2.5 text-[11px] text-[var(--ink-muted)]">
+                      <td className="px-4 py-2.5 text-xs text-[var(--ink-muted)]">
                         {s.url ? (
                           <a href={s.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
                             {s.source} · {s.confidence ? CONFIDENCE_LABEL[s.confidence] : ""} · {formatDateUk(s.checked)}
@@ -169,9 +154,10 @@ export default async function BallPage({ params }: { params: Promise<{ id: strin
 
         {b.lab.length > 0 && (
           <section aria-labelledby="lab-h" className="space-y-3">
-            <h2 id="lab-h" className="flex items-center gap-2 font-display text-xl font-bold text-[var(--ink)]"><FlaskConical className="h-5 w-5" aria-hidden="true" /> Independent lab test</h2>
+            <h2 id="lab-h" className="flex items-center gap-2 font-display text-2xl font-extrabold"><FlaskConical className="h-5 w-5" aria-hidden="true" /> Independent lab test</h2>
             {b.lab.map((l) => (
-              <div key={l.testId} className="rounded-2xl rb-card p-4 space-y-2 text-sm text-[var(--ink-muted)]" data-testid="lab-result">
+              <details key={l.testId} className="rb-details rb-details-block space-y-3 text-sm text-[var(--ink-muted)]" data-testid="lab-result">
+                <summary className="cursor-pointer py-3 font-semibold">{l.publisher} · {formatDateUk(l.published)}</summary>
                 <p>
                   <strong className="text-[var(--ink)]">{l.publisher}</strong>, tested by {l.lab}, published {formatDateUk(l.published)} (tested as &ldquo;{l.testedAs}&rdquo;).{" "}
                   <a href={l.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-[var(--accent)] hover:underline">Read the test</a>
@@ -189,13 +175,13 @@ export default async function BallPage({ params }: { params: Promise<{ id: strin
                   Test published {formatDateUk(l.published)}. Newer versions of the same ball may differ; the result applies to the version tested.
                 </p>
                 {l.caveat && !/newer versions may differ/i.test(l.caveat) && <p className="text-xs">{l.caveat}</p>}
-              </div>
+              </details>
             ))}
           </section>
         )}
 
-        <section aria-labelledby="claims-h" className="space-y-3">
-          <h2 id="claims-h" className="font-display text-xl font-bold text-[var(--ink)]">What the brand and shops claim about durability</h2>
+        <details className="rb-details rb-details-block space-y-3 border-y border-[var(--border)]">
+          <summary className="cursor-pointer py-4 font-semibold">Durability claims</summary>
           {b.durabilityClaims.length ? (
             <ul className="space-y-2 text-sm" data-testid="durability-claims">
               {b.durabilityClaims.slice(0, 6).map((c) => (
@@ -211,12 +197,12 @@ export default async function BallPage({ params }: { params: Promise<{ id: strin
             <p className="text-sm text-[var(--ink-muted)]">None found.</p>
           )}
           <p className="text-xs text-[var(--ink-faint)]">Claims are quoted, not scored. Only lab tests and brand ratings feed the longevity score.</p>
-        </section>
+        </details>
 
         <section aria-labelledby="prices-h" className="space-y-3">
-          <h2 id="prices-h" className="font-display text-xl font-bold text-[var(--ink)]">UK prices</h2>
+          <h2 id="prices-h" className="scroll-mt-20 font-display text-3xl font-extrabold">UK prices</h2>
           <div className="overflow-x-auto rounded-2xl rb-card">
-            <table className="w-full text-left text-sm" data-testid="ball-prices">
+            <table className={styles.prices} aria-labelledby="prices-h" data-testid="ball-prices">
               <thead className="text-[11px] uppercase tracking-wider text-[var(--ink-faint)]">
                 <tr><th className="px-4 py-2">Shop</th><th className="px-4 py-2">Pack</th><th className="px-4 py-2">Price</th><th className="px-4 py-2">Per can</th><th className="px-4 py-2">Per ball</th><th className="px-4 py-2">Stock</th></tr>
               </thead>
@@ -224,7 +210,7 @@ export default async function BallPage({ params }: { params: Promise<{ id: strin
                 {sortPricesForDisplay(b.prices).map((p, i) => (
                   <tr key={`${p.url}-${i}`} className="border-t border-[var(--border)]">
                     <td className="px-4 py-2"><RetailerLink offer={p} className="inline-flex items-center gap-1 font-medium text-[var(--accent)] hover:underline">{p.retailer}<ExternalLink className="h-2.5 w-2.5" aria-hidden="true" /></RetailerLink>
-                      <div className="text-[10px] text-[var(--ink-faint)]">Checked {formatDateUk(p.checked)}{p.priceGbp == null ? " · not a UK price" : p.shipsFrom !== "UK" ? ` · ships from ${p.shipsFrom}` : ""}</div></td>
+                      <div className="text-xs text-[var(--ink-muted)]">Checked {formatDateUk(p.checked)}{p.priceGbp == null ? " · not a UK price" : p.shipsFrom !== "UK" ? ` · ships from ${p.shipsFrom}` : ""}</div></td>
                     <td className="px-4 py-2 text-xs text-[var(--ink-muted)]">{p.packNote ? `Pack unclear (${p.packNote})` : packLabel(p)}</td>
                     <td className="px-4 py-2 font-mono-num">{formatRawPrice(p.priceRaw, p.currency)}</td>
                     <td className="px-4 py-2 font-mono-num">{p.perCanGbp != null ? `£${p.perCanGbp.toFixed(2)}` : "—"}</td>

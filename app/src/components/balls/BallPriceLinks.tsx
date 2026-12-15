@@ -12,9 +12,9 @@ export function BallPriceLinks({ offers }: { offers: BallPrice[] }) {
         <RetailerLink
           key={`${offer.url}-${i}`}
           offer={offer}
-          className="block text-[11px] font-medium text-[var(--accent)] hover:underline"
+          className="block text-xs font-medium text-[var(--accent)] hover:underline"
         >
-          <span className="font-mono-num text-base font-extrabold text-[var(--ink)]" data-testid={i === 0 ? "per-ball" : undefined}>
+          <span className="font-display text-xl font-extrabold text-[var(--ink)]" data-testid={i === 0 ? "per-ball" : undefined}>
             {formatPerBall(offer.perBallGbp)}
           </span>{" "}per ball
           <span className="block">

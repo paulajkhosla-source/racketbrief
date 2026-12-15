@@ -210,8 +210,9 @@ test.describe("RacketBrief core UK padel flows", () => {
 
     // Verify Featured interleaves multiple brands in first 4 cards
     const firstBrands = await page
-      .locator("article a > div > div:nth-child(2) > div")
+      .getByTestId("catalogue-brand")
       .evaluateAll((els) => els.slice(0, 4).map((el) => (el.textContent ?? "").split("·")[0].trim()));
+    expect(firstBrands).toHaveLength(4);
     expect(new Set(firstBrands).size).toBeGreaterThanOrEqual(2);
 
     await page.getByRole("button", { name: "List view" }).click();
@@ -409,7 +410,18 @@ test.describe("RacketBrief core UK padel flows", () => {
       .locator("section")
       .filter({ has: page.getByRole("heading", { name: /Retailer prices/i }) });
     await expect(section.getByTestId("retailer-prices-list")).toBeVisible();
-    await expect(section.locator("table")).toBeHidden();
+    // One semantic price table now lays out its rows as cards on phones.
+    await expect(section.locator("table")).toHaveCount(1);
+    const rows = section.locator("tbody tr");
+    await expect(rows.first()).toBeVisible();
+    for (const row of await rows.all()) {
+      await expect(row).toHaveCSS("display", "grid");
+      await expect(row.getByRole("link")).toBeVisible();
+      const cells = row.locator("td");
+      const shop = await cells.nth(0).boundingBox();
+      const price = await cells.nth(1).boundingBox();
+      expect(price!.y).toBeGreaterThanOrEqual(shop!.y + shop!.height - 1);
+    }
 
     const overflow = await section.evaluate((el) => el.scrollWidth - el.clientWidth);
     expect(overflow, `Retailer prices section scrolls sideways by ${overflow}px`).toBeLessThanOrEqual(0);

@@ -6,7 +6,13 @@ import { getBrandPages, getComparePairs, getGuidePages } from "@/lib/seo";
 import { buildItemListJsonLd } from "@/lib/jsonld";
 import { absUrl, pageMetadata } from "@/lib/site";
 import { formatDateUk, formatPriceGbp } from "@/lib/format";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ArrowUpRight } from "lucide-react";
+import { getImageManifest } from "@/lib/images";
+import { toCompareEntry } from "@/lib/compareEntry";
+import { SimilarRacketPhoto } from "@/components/SimilarRacketPhoto";
+import { GuideBand } from "@/components/GuideBand";
+import { GuideIllustration } from "@/components/GuideIllustration";
+import styles from "./guides.module.css";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({
@@ -23,31 +29,40 @@ export default function GuidesHubPage() {
   const { generatedAt } = getCatalogue();
   const groups = [...new Set(guides.map((g) => g.group))];
 
-  return (
-    <div className="court-mesh min-h-[calc(100dvh-4rem)]">
-      <div className="mx-auto max-w-6xl space-y-10 px-4 py-8 sm:px-6 sm:py-12">
-        <Breadcrumbs crumbs={[{ name: "Home", path: "/" }, { name: "UK padel racket guides", path: "/best" }]} />
-        <header className="max-w-3xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
-            Prices checked {formatDateUk(generatedAt)}
-          </p>
-          <h1 className="font-display text-3xl font-extrabold text-[var(--ink)] sm:text-4xl">UK padel racket buying guides</h1>
-          <p className="text-base leading-relaxed text-[var(--ink-muted)]">
-            Every list is ranked by the same open rules as the finder, built from published specs and dated UK prices. Nobody pays
-            to be listed, and anything a brand or shop doesn&apos;t publish is marked, not guessed.
-          </p>
-        </header>
+  const manifest = getImageManifest();
+  const leaders = pairs.slice(0, 4);
+  const rest = pairs.slice(leaders.length);
 
+  return (
+    <div className="bg-[var(--bg-elevated)] pb-12">
+      <GuideBand
+        title={<>UK padel racket <strong>buying guides</strong></>}
+        crumbs={[{ name: "Home", path: "/" }, { name: "UK padel racket guides", path: "/best" }]}
+        checked={formatDateUk(generatedAt)}
+        art={<GuideIllustration />}
+      >
+        <Link href="/brands" className="rb-link py-2">Brands</Link>
+        <a href="#comparisons" className="rb-link py-2">Head to head</a>
+        <Link href="/how-we-rank" className="rb-link py-2">How we rank</Link>
+      </GuideBand>
+      <div className={styles.wrap}>
         {groups.map((g) => (
-          <section key={g} aria-labelledby={`g-${g.replace(/\W+/g, "-")}`} className="space-y-3">
-            <h2 id={`g-${g.replace(/\W+/g, "-")}`} className="font-display text-xl font-bold text-[var(--ink)]">{g}</h2>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {guides.filter((x) => x.group === g).map((x) => (
-                <li key={x.slug}>
-                  <Link href={x.path} className="flex h-full flex-col gap-1 rounded-2xl rb-card p-4 hover:-translate-y-0.5">
-                    <span className="font-display text-base font-bold text-[var(--ink)]">{x.h1.replace(/ \(UK\)$/, "")}</span>
-                    <span className="font-mono-num text-xs text-[var(--ink-muted)]">
-                      {x.total} in stock · from {formatPriceGbp(x.priceFrom)}
+          <section key={g} aria-labelledby={`g-${g.replace(/\W+/g, "-")}`}>
+            <h2 id={`g-${g.replace(/\W+/g, "-")}`}>{g}</h2>
+            <ul className={styles.grid}>
+              {guides.filter((guide) => guide.group === g).map((guide) => (
+                <li key={guide.slug}>
+                  <Link href={guide.path} prefetch={false} className={styles.guide}>
+                    <span className={styles.art}><GuideIllustration page={guide} /></span>
+                    <span className={styles.name}>
+                      <span>
+                        {guide.kind === "level" && <span className="sr-only">Best padel rackets for </span>}
+                        {guide.navLabel}
+                      </span>
+                      <ArrowUpRight aria-hidden="true" />
+                    </span>
+                    <span className={styles.stats}>
+                      {guide.total} in stock · from {formatPriceGbp(guide.priceFrom)}
                     </span>
                   </Link>
                 </li>
@@ -55,34 +70,49 @@ export default function GuidesHubPage() {
             </ul>
           </section>
         ))}
-
-        <section aria-labelledby="brands-heading" className="space-y-3">
-          <h2 id="brands-heading" className="font-display text-xl font-bold text-[var(--ink)]">By brand</h2>
+        <section aria-labelledby="brands-heading">
+          <h2 id="brands-heading">By brand</h2>
           <ul className="flex flex-wrap gap-2">
             {brands.map((b) => (
               <li key={b.slug}>
-                <Link href={b.path} className="inline-block rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40">
-                  {b.navLabel} <span className="font-mono-num text-[var(--ink-faint)]">{b.total}</span>
+                <Link href={b.path} prefetch={false} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--border-strong)] px-4 text-sm font-semibold hover:border-[var(--ink)]">
+                  {b.navLabel} <span className="text-[var(--ink-muted)]">{b.total}</span>
                 </Link>
               </li>
             ))}
           </ul>
         </section>
-
-        <section id="comparisons" aria-labelledby="cmp-heading" className="space-y-3">
-          <h2 id="cmp-heading" className="font-display text-xl font-bold text-[var(--ink)]">Popular head-to-head comparisons</h2>
-          <p className="max-w-3xl text-sm text-[var(--ink-muted)]">
-            Same model year, same shape, from different brands, within about a quarter of each other on UK price.
-          </p>
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {pairs.map((p) => (
-              <li key={p.slug}>
-                <Link href={`/compare/${p.slug}`} className="block rounded-xl rb-card px-3.5 py-2.5 text-sm text-[var(--ink)] hover:border-[var(--ink)]/30">
-                  {p.a.brand} {p.a.model} <span className="text-[var(--ink-faint)]">vs</span> {p.b.brand} {p.b.model}
+        <section id="comparisons" aria-labelledby="cmp-heading" className="scroll-mt-20">
+          <h2 id="cmp-heading">Popular head-to-head comparisons</h2>
+          <p className="mb-5 text-sm text-[var(--ink-muted)]">Same shape and year, similar UK prices.</p>
+          <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {leaders.map(({ a, b, slug }) => (
+              <li key={slug}>
+                <Link href={`/compare/${slug}`} prefetch={false} className={styles.pair}>
+                  <div className={styles.duo} aria-hidden="true">
+                    {[a, b].map((r) => (
+                      <SimilarRacketPhoto key={r.id} entry={toCompareEntry({ ...r, photo: manifest.byId.get(r.id) ?? null })} className="h-full w-1/2" />
+                    ))}
+                  </div>
+                  <span>{a.brand} {a.model} <span className="text-[var(--ink-muted)]">vs</span> {b.brand} {b.model}</span>
                 </Link>
               </li>
             ))}
           </ul>
+          {rest.length > 0 && (
+            <details className="rb-details rb-details-block mt-6 border-y border-[var(--border-strong)]">
+              <summary className="cursor-pointer py-4 font-semibold">{rest.length} more comparisons</summary>
+              <ul className="grid gap-x-8 text-sm sm:grid-cols-2">
+                {rest.map(({ a, b, slug }) => (
+                  <li key={slug}>
+                    <Link href={`/compare/${slug}`} prefetch={false} className="block py-3 hover:underline">
+                      {a.brand} {a.model} <span className="text-[var(--ink-muted)]">vs</span> {b.brand} {b.model}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
         </section>
 
         <JsonLd

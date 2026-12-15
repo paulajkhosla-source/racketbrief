@@ -23,3 +23,10 @@ in the film. See the [render notes](../tools/film/README.md).
 is a development dependency for Playwright only. Copyright 2015–2026
 Deque Systems, Inc. The unmodified package includes the Mozilla Public
 License 2.0 (`LICENSE`) and its third-party notices (`LICENSE-3RD-PARTY.txt`).
+
+## Linting
+
+[ESLint](https://github.com/eslint/eslint) and
+[eslint-config-next](https://github.com/vercel/next.js/tree/canary/packages/eslint-config-next)
+are development tools only. Both are MIT licensed. The installed packages
+retain the upstream notices.

@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { AnimatePresence, motion } from "motion/react";
+import { usePathname, useSearchParams } from "next/navigation";
+import styles from "./CatalogueBrowser.module.css";
 import {
   ChevronLeft,
+  ArrowUpRight,
   ChevronRight,
   LayoutGrid,
   List,
@@ -34,6 +35,7 @@ import {
   formatPriceGbp,
   formatTouch,
   formatWeight,
+  weightLabel,
   LEVEL_LABEL,
   SHAPE_LABEL,
   SURFACE_LABEL,
@@ -41,6 +43,9 @@ import {
 import { RacketPhoto } from "./RacketPhoto";
 import { CompareButton } from "./CompareButton";
 import { ConflictBadge } from "./Badges";
+import { SimilarRacketPhoto } from "./SimilarRacketPhoto";
+import { ScaleValue } from "./ComparisonCells";
+import { supportsAxis } from "@/lib/supportedAxes";
 
 const PAGE_SIZE = 24;
 
@@ -133,6 +138,33 @@ function sortFeatured(items: CatalogueRacket[]): CatalogueRacket[] {
   return out;
 }
 
+function supportsEstimate(r: CatalogueRacket, axis: keyof CatalogueRacket["feel"]) {
+  return supportsAxis(axis, {
+    shape: { value: r.shape },
+    face: { value: r.face },
+    core: { value: r.core },
+    statedFeel: { value: r.touch },
+  });
+}
+
+// Native history updates do not fire popstate. Notify controlled inputs
+// synchronously so rapid typing never waits on an App Router transition.
+const FILTER_CHANGE = "rb-catalogue-filter";
+function subscribeToFilters(notify: () => void) {
+  window.addEventListener("popstate", notify);
+  window.addEventListener(FILTER_CHANGE, notify);
+  return () => {
+    window.removeEventListener("popstate", notify);
+    window.removeEventListener(FILTER_CHANGE, notify);
+  };
+}
+
+function replaceFilters(pathname: string, params?: URLSearchParams) {
+  const query = params?.toString();
+  window.history.replaceState(null, "", query ? `${pathname}?${query}` : pathname);
+  window.dispatchEvent(new Event(FILTER_CHANGE));
+}
+
 export function CatalogueBrowser({
   items,
   brands,
@@ -146,9 +178,14 @@ export function CatalogueBrowser({
   generatedAt: string;
   isSample: boolean;
 }) {
-  const router = useRouter();
   const pathname = usePathname();
-  const sp = useSearchParams();
+  const url = useSearchParams();
+  const query = useSyncExternalStore(
+    subscribeToFilters,
+    () => window.location.search.slice(1),
+    () => url.toString()
+  );
+  const sp = new URLSearchParams(query);
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [viewMode, setViewMode] = useState<ViewMode>("grid");
 
@@ -170,24 +207,26 @@ export function CatalogueBrowser({
   const ukStock = sp.get("ukStock") === "1";
   const touch = (sp.get("touch") ?? "") as "soft" | "medium" | "firm" | "";
   const sort = ((sp.get("sort") as SortKey) || "featured") as SortKey;
-  const page = Math.max(1, Number(sp.get("page") ?? "1") || 1);
+  const page = Math.max(1, Math.floor(Number(sp.get("page")) || 1));
 
   const setParams = useCallback(
     (updates: Record<string, string | null>, resetPage = true) => {
-      const next = new URLSearchParams(sp.toString());
+      const next = new URLSearchParams(window.location.search);
       for (const [k, v] of Object.entries(updates)) {
         if (v == null || v === "") next.delete(k);
         else next.set(k, v);
       }
       if (resetPage) next.delete("page");
-      const qs = next.toString();
-      router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+      replaceFilters(pathname, next);
     },
-    [pathname, router, sp]
+    [pathname]
   );
 
-  const clearAll = () => {
-    router.replace(pathname, { scroll: false });
+  const clearAll = () => replaceFilters(pathname);
+
+  const changePage = (next: number) => {
+    setParams({ page: String(next) }, false);
+    document.getElementById("catalogue-count")?.focus();
   };
 
   const filtered = useMemo(() => {
@@ -252,11 +291,13 @@ export function CatalogueBrowser({
         case "price_desc":
           return (b.bestPriceGbp ?? -1) - (a.bestPriceGbp ?? -1) || a.brand.localeCompare(b.brand);
         case "power":
-          return b.feel.power - a.feel.power || b.documentedSpecs - a.documentedSpecs;
         case "control":
-          return b.feel.control - a.feel.control || b.documentedSpecs - a.documentedSpecs;
-        case "comfort":
-          return b.feel.comfort - a.feel.comfort || b.documentedSpecs - a.documentedSpecs;
+        case "comfort": {
+          // Don't sort a hidden, neutral engine fallback above a supported score.
+          const left = supportsEstimate(a, sort) ? a.feel[sort] : -1;
+          const right = supportsEstimate(b, sort) ? b.feel[sort] : -1;
+          return right - left || b.documentedSpecs - a.documentedSpecs;
+        }
         case "newest":
         default:
           return (
@@ -527,33 +568,15 @@ export function CatalogueBrowser({
   );
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
-      {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
-            UK Catalogue · Checked {formatDateUk(generatedAt)}
-            {isSample ? " (sample preview)" : ""}
-          </p>
-          <h1 className="mt-1 font-display text-2xl font-extrabold text-[var(--ink)] sm:text-4xl">
-            Browse all padel rackets
-          </h1>
-          <p className="mt-1 text-xs text-[var(--ink-muted)] sm:text-sm">
-            Filter by published geometry, materials, touch and UK price. Every filter updates your
-            URL.
-          </p>
-        </div>
-
-        <Link
-          href="/find/upgrade"
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--volt)] px-4 py-2 text-xs font-bold text-[var(--volt-ink)] hover:bg-[var(--volt-hover)]"
-        >
-          Not sure? Take the quiz →
-        </Link>
+    <div className={styles.wrap}>
+      <div className={styles.heading}>
+        <h1>Browse all padel rackets</h1>
+        <span>UK stock · {formatDateUk(generatedAt)}{isSample && " (sample preview)"}</span>
+        <Link href="/find/upgrade">Take the quiz <ArrowUpRight size={16} aria-hidden /></Link>
       </div>
 
       {/* Top Search, Sort & View Toggle Toolbar */}
-      <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:items-center">
+      <div className={styles.toolbar}>
         <div className="relative flex-1">
           <Search
             className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-faint)]"
@@ -563,7 +586,7 @@ export function CatalogueBrowser({
             type="search"
             value={q}
             onChange={(e) => setParams({ q: e.target.value || null })}
-            placeholder="Search brand, model or year..."
+            placeholder="Brand, model or year"
             aria-label="Search padel rackets"
             className="w-full rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] py-2.5 pl-10 pr-10 text-sm text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--accent)] focus:outline-none"
           />
@@ -579,7 +602,7 @@ export function CatalogueBrowser({
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           <button
             type="button"
             onClick={() => setMobileFiltersOpen((o) => !o)}
@@ -590,15 +613,15 @@ export function CatalogueBrowser({
             Filters{activeChips.length > 0 ? ` (${activeChips.length})` : ""}
           </button>
 
-          <label className="flex flex-1 sm:flex-initial items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-2 text-xs">
-            <span className="font-semibold text-[var(--ink-muted)] shrink-0">Sort:</span>
+          <label className="flex min-w-0 flex-1 items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3 py-2 text-xs">
+            <span className="hidden shrink-0 font-semibold text-[var(--ink-muted)] sm:inline">Sort</span>
             <select
               value={sort}
               onChange={(e) =>
                 setParams({ sort: e.target.value === "featured" ? null : e.target.value })
               }
               aria-label="Sort rackets"
-              className="w-full bg-transparent font-semibold text-[var(--ink)] focus:outline-none cursor-pointer"
+              className="min-w-0 w-full bg-transparent font-semibold text-[var(--ink)] focus:outline-none cursor-pointer"
             >
               {SORT_OPTIONS.map((opt) => (
                 <option
@@ -651,38 +674,34 @@ export function CatalogueBrowser({
       </div>
 
       {/* Mobile collapsible filters */}
-      <AnimatePresence>
-        {mobileFiltersOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="mt-4 overflow-hidden lg:hidden"
-          >
-            <div className="rounded-3xl rb-card p-5">{filterForm}</div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {mobileFiltersOpen && (
+        <div className={`${styles.filters} mt-4 lg:hidden`}>
+          {filterForm}
+          <button type="button" onClick={() => {
+            setMobileFiltersOpen(false);
+            document.getElementById("catalogue-count")?.focus();
+          }} className="mt-4 w-full rounded-full bg-[var(--volt)] py-3 text-sm font-bold text-[var(--volt-ink)]">
+            Show {filtered.length} {filtered.length === 1 ? "racket" : "rackets"}
+          </button>
+        </div>
+      )}
 
       {/* Main Content Grid */}
       <div className="mt-5 grid gap-6 lg:grid-cols-12">
         {/* Desktop Sidebar Filters */}
         <aside className="hidden lg:block lg:col-span-3">
-          <div className="sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl rb-card p-5">
+          <div className={`${styles.filters} sticky top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto`}>
             {filterForm}
           </div>
         </aside>
 
         {/* Results Grid / List */}
-        <div className="lg:col-span-9 space-y-4">
+        <div className="min-w-0 lg:col-span-9 space-y-4">
           {/* Result count & Active chips */}
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs sm:text-sm font-medium text-[var(--ink-muted)]" aria-live="polite">
-              Showing{" "}
-              <span className="font-mono-num font-bold text-[var(--ink)]">{filtered.length}</span>{" "}
-              of{" "}
-              <span className="font-mono-num font-semibold text-[var(--ink)]">{items.length}</span>{" "}
-              {items.length === 1 ? "racket" : "rackets"}
+            <p id="catalogue-count" tabIndex={-1} className="scroll-mt-20 text-sm font-medium" aria-live="polite">
+              <strong>{filtered.length}</strong>
+              {filtered.length !== items.length && ` of ${items.length}`} {items.length === 1 ? "racket" : "rackets"}
             </p>
             {totalPages > 1 && (
               <span className="font-mono-num text-xs text-[var(--ink-faint)]">
@@ -724,196 +743,11 @@ export function CatalogueBrowser({
                 Reset filters
               </button>
             </div>
-          ) : viewMode === "list" ? (
-            <div className="space-y-2.5">
-              {pageItems.map((r) => {
-                const topChips = [
-                  r.shape ? SHAPE_LABEL[r.shape] : "Shape: not published",
-                  r.weightMin != null || r.weightMax != null
-                    ? formatWeight(r.weightMin, r.weightMax)
-                    : r.balance
-                      ? BALANCE_SHORT[r.balance]
-                      : null,
-                  r.touch ? formatTouch(r.touch) : null,
-                ].filter(Boolean) as string[];
-
-                return (
-                  <article
-                    key={r.id}
-                    className="relative flex items-center justify-between gap-3 rounded-2xl rb-card rb-card-glow p-3 sm:p-4"
-                  >
-                    <Link
-                      href={`/rackets/${r.id}`}
-                      className="flex items-center gap-3 min-w-0 flex-1"
-                    >
-                      <RacketPhoto
-                        brand={r.brand}
-                        model={r.model}
-                        year={r.year}
-                        photo={r.photo}
-                        variant="sm"
-                        className="h-16 w-16 shrink-0"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--ink-faint)]">
-                          {r.brand} {r.year ? `· ${r.year}` : ""}
-                        </div>
-                        <div className="line-clamp-2 font-display text-sm sm:text-base font-extrabold leading-snug text-[var(--ink)]">
-                          {r.model}
-                        </div>
-                        <div className="mt-1 flex flex-wrap gap-1">
-                          {topChips.slice(0, 3).map((chip) => (
-                            <span
-                              key={chip}
-                              className="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-[var(--ink-muted)]"
-                            >
-                              {chip}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </Link>
-
-                    <div className="flex items-center gap-2.5 shrink-0">
-                      <div className="text-right">
-                        <div className="font-mono-num text-sm sm:text-base font-extrabold text-[var(--ink)]">
-                          {r.bestPriceGbp != null ? formatPriceGbp(r.bestPriceGbp) : "—"}
-                        </div>
-                        <div className="text-[10px] text-[var(--ink-faint)]">
-                          {r.ukInStock ? "UK in stock" : "No UK stock"}
-                        </div>
-                      </div>
-                      <CompareButton
-                        iconOnly
-                        entry={{
-                          id: r.id,
-                          brand: r.brand,
-                          model: r.model,
-                          year: r.year,
-                          photo: r.photo,
-                        }}
-                      />
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
           ) : (
-            /* Default 2-column compact grid on mobile (whole card taps to /rackets/[id], Compare is crisp icon button) */
-            <div className="grid grid-cols-2 gap-2.5 sm:gap-4 xl:grid-cols-3">
-              {pageItems.map((r) => {
-                const topThreeChips = [
-                  r.shape ? SHAPE_LABEL[r.shape] : "Shape: not published",
-                  r.weightMin != null || r.weightMax != null
-                    ? formatWeight(r.weightMin, r.weightMax)
-                    : r.balance
-                      ? BALANCE_SHORT[r.balance]
-                      : null,
-                  r.touch ? formatTouch(r.touch) : null,
-                ].filter(Boolean) as string[];
-
-                return (
-                  <div key={r.id} className="h-full">
-                    <article className="group relative flex h-full flex-col justify-between rounded-2xl sm:rounded-3xl rb-card rb-card-glow p-3 sm:p-4 hover:-translate-y-1">
-                      {/* Compare icon button positioned cleanly top-right above card link */}
-                      <div className="absolute right-4 top-4 z-20 sm:right-5 sm:top-5">
-                        <CompareButton
-                          iconOnly
-                          entry={{
-                            id: r.id,
-                            brand: r.brand,
-                            model: r.model,
-                            year: r.year,
-                            photo: r.photo,
-                          }}
-                        />
-                      </div>
-
-                      {/* Whole card acts as the tap target to /rackets/[id] */}
-                      <Link
-                        href={`/rackets/${r.id}`}
-                        className="flex h-full flex-col justify-between focus-visible:rounded-2xl"
-                      >
-                        <div>
-                          <div className="mb-3 overflow-hidden rounded-xl sm:rounded-2xl [&_img]:transition-transform [&_img]:duration-300 group-hover:[&_img]:scale-[1.04]">
-                            <RacketPhoto
-                              brand={r.brand}
-                              model={r.model}
-                              year={r.year}
-                              photo={r.photo}
-                              variant="card"
-                            />
-                          </div>
-
-                          <div className="min-w-0">
-                            <div className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--ink-faint)] truncate">
-                              {r.brand} {r.year ? `· ${r.year}` : ""}
-                            </div>
-                            <h2 className="mt-0.5 line-clamp-2 font-display text-xs sm:text-base font-extrabold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
-                              {r.model}
-                            </h2>
-                          </div>
-
-                          <div className="mt-1.5 flex items-baseline justify-between gap-1">
-                            <span className="font-mono-num text-sm sm:text-base font-extrabold text-[var(--ink)]">
-                              {r.bestPriceGbp != null ? formatPriceGbp(r.bestPriceGbp) : "—"}
-                            </span>
-                            <span className="text-[10px] font-medium text-[var(--ink-faint)] truncate">
-                              {r.ukInStock ? "UK stock" : "Out"}
-                            </span>
-                          </div>
-
-                          {/* Up to 2 crisp chips */}
-                          <div className="mt-2 flex flex-wrap gap-1">
-                            {topThreeChips.slice(0, 2).map((chip) => (
-                              <span
-                                key={chip}
-                                className="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5 text-[10px] sm:text-[11px] font-medium text-[var(--ink-muted)]"
-                              >
-                                {chip}
-                              </span>
-                            ))}
-                          </div>
-
-                          {r.hasConflict && (
-                            <div className="mt-2 hidden sm:block">
-                              <ConflictBadge />
-                            </div>
-                          )}
-                        </div>
-
-                        {/* Compact 3-stat mini feel bar on desktop */}
-                        <div className="mt-3 hidden sm:grid grid-cols-3 gap-1.5 rounded-2xl bg-[var(--bg-subtle)]/45 p-2 text-center">
-                          <div>
-                            <div className="text-[10px] font-medium text-[var(--ink-faint)]">
-                              Power
-                            </div>
-                            <div className="font-mono-num text-xs font-bold text-[var(--ink)]">
-                              {r.feel.power}/5
-                            </div>
-                          </div>
-                          <div>
-                            <div className="text-[10px] font-medium text-[var(--ink-faint)]">
-                              Control
-                            </div>
-                            <div className="font-mono-num text-xs font-bold text-[var(--ink)]">
-                              {r.feel.control}/5
-                            </div>
-                          </div>
-                          <div>
-                            <div className="text-[10px] font-medium text-[var(--ink-faint)]">
-                              Comfort
-                            </div>
-                            <div className="font-mono-num text-xs font-bold text-[var(--ink)]">
-                              {r.feel.comfort}/5
-                            </div>
-                          </div>
-                        </div>
-                      </Link>
-                    </article>
-                  </div>
-                );
-              })}
+            <div className={styles.items} data-view={viewMode}>
+              {pageItems.map((r, i) => (
+                <CatalogueCard key={r.id} item={r} priority={i === 0} />
+              ))}
             </div>
           )}
 
@@ -921,24 +755,24 @@ export function CatalogueBrowser({
           {totalPages > 1 && (
             <nav
               aria-label="Catalogue pagination"
-              className="flex items-center justify-center gap-2 pt-4"
+              className="flex items-center justify-center gap-1 pt-4"
             >
               <button
                 type="button"
                 disabled={safePage <= 1}
-                onClick={() => setParams({ page: String(safePage - 1) }, false)}
+                onClick={() => changePage(safePage - 1)}
                 className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] disabled:opacity-40 cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
                 Previous
               </button>
-              <span className="px-3 font-mono-num text-xs font-semibold text-[var(--ink-muted)]">
+              <span className="px-1 font-mono-num text-xs font-semibold text-[var(--ink-muted)]">
                 {safePage} / {totalPages}
               </span>
               <button
                 type="button"
                 disabled={safePage >= totalPages}
-                onClick={() => setParams({ page: String(safePage + 1) }, false)}
+                onClick={() => changePage(safePage + 1)}
                 className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] disabled:opacity-40 cursor-pointer"
               >
                 Next
@@ -979,5 +813,48 @@ function FilterSelect({
         ))}
       </select>
     </label>
+  );
+}
+
+function CatalogueCard({ item: r, priority }: { item: CatalogueRacket; priority: boolean }) {
+  const singleBound = (r.weightMin == null) !== (r.weightMax == null);
+  const label = singleBound ? `${weightLabel(r.weightMin, r.weightMax)} ` : "";
+  const weight = r.weightMin == null && r.weightMax == null ? null : label + formatWeight(r.weightMin, r.weightMax);
+  const attributes = [
+    r.shape && SHAPE_LABEL[r.shape],
+    weight ?? (r.balance && BALANCE_SHORT[r.balance]),
+  ].filter(Boolean);
+  const axes = (["power", "control", "comfort"] as const).filter((key) => supportsEstimate(r, key));
+
+  return (
+    <article>
+      <Link href={`/rackets/${r.id}`} prefetch={false}>
+        <div className={styles.photo}>
+          {priority ? <RacketPhoto {...r} variant="compare" bare priority /> : (
+            <SimilarRacketPhoto entry={r} className="absolute inset-0" />
+          )}
+        </div>
+        <div className={styles.info}>
+          <div className={styles.brand} data-testid="catalogue-brand">{r.brand}{r.year && ` · ${r.year}`}</div>
+          <h2>{r.model}</h2>
+          {attributes.length > 0 && <p>{attributes.join(" · ")}</p>}
+        </div>
+        <strong>{r.bestPriceGbp == null ? "No UK stock" : formatPriceGbp(r.bestPriceGbp)}</strong>
+        {r.hasConflict && <div className={styles.conflict}><ConflictBadge /></div>}
+      </Link>
+      <CompareButton iconOnly entry={r} />
+      {(axes.length > 0 || r.touch) && (
+        <details className="rb-details">
+          <summary>Estimated feel</summary>
+          {r.touch && <p>{formatTouch(r.touch)}</p>}
+          {axes.map((key) => (
+            <div key={key}>
+              <span className="capitalize">{key}</span>
+              <ScaleValue score={r.feel[key]} />
+            </div>
+          ))}
+        </details>
+      )}
+    </article>
   );
 }

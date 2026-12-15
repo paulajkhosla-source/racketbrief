@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import { connection } from "next/server";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
 import { getSlimCatalogue } from "@/lib/catalogue";
@@ -12,26 +12,19 @@ export const metadata: Metadata = pageMetadata({
   path: "/rackets",
 });
 
-export default function RacketsPage() {
+export default async function RacketsPage() {
+  // Render the actual filtered grid in the first response, including shared URLs.
+  await connection();
   const slim = getSlimCatalogue();
-
   return (
-    <div className="court-mesh min-h-[calc(100dvh-4rem)]">
-      <Suspense
-        fallback={
-          <div className="mx-auto max-w-6xl px-4 py-12 text-sm text-[var(--ink-muted)]">
-            Loading catalogue…
-          </div>
-        }
-      >
-        <CatalogueBrowser
-          items={slim.items.map(toCatalogueRacket)}
-          brands={slim.brands}
-          years={slim.years}
-          generatedAt={slim.generatedAt}
-          isSample={slim.isSample}
-        />
-      </Suspense>
+    <div className="min-h-[calc(100dvh-4rem)] bg-[var(--bg-elevated)]">
+      <CatalogueBrowser
+        items={slim.items.map(toCatalogueRacket)}
+        brands={slim.brands}
+        years={slim.years}
+        generatedAt={slim.generatedAt}
+        isSample={slim.isSample}
+      />
     </div>
   );
 }

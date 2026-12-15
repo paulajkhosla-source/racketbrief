@@ -1,8 +1,9 @@
-import React from "react";
-import Link from "next/link";
+import type { Shape } from "@engine/types";
+import { Information, More, NextLinks } from "@/components/Information";
+import { ShapeOutline } from "@/components/ShapeOutline";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { AlertCircle, BookOpen, Cpu, Scale, ShieldCheck, Sliders } from "lucide-react";
+import { ShieldCheck, SlidersHorizontal } from "lucide-react";
 import { FEEL_MODEL_VERSION, FEEL_WORDS, RULES, type FeelWord } from "@engine/feel";
 import { ENGINE_VERSION, WEIGHTS } from "@engine/engine";
 import {
@@ -90,37 +91,45 @@ export default function HowWeRankPage() {
 
   const feelWordKeys: FeelWord[] = ["connection", "bite", "plush", "easy_power"];
 
+  const shapes: Shape[] = ["round", "teardrop", "hybrid", "diamond"];
+
   return (
-    <div className="court-mesh min-h-[calc(100dvh-4rem)]">
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14 space-y-10">
-        {/* Hero */}
-        <header className="space-y-4">
-          <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-1.5 font-mono-num text-xs font-medium text-[var(--ink-muted)]">
-            <Cpu className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-            <span>Feel model: {FEEL_MODEL_VERSION}</span>
-            <span>·</span>
-            <span>Engine: {ENGINE_VERSION}</span>
-          </div>
-
-          <h1 className="font-display text-4xl font-extrabold text-[var(--ink)] sm:text-5xl">
-            How we rank padel rackets
-          </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-[var(--ink-muted)]">
-            RacketBrief is completely deterministic: same answers, same shortlist. No brand can pay
-            to move up a slot, and no black-box AI reorders your picks. Every table below is read
-            live from the exact engine code that scores your quiz.
-          </p>
-        </header>
-
-        {/* Crucial Caveat Callout */}
-        <section className="rounded-3xl border border-[var(--amber)]/40 bg-[var(--amber-soft)]/70 p-6 flex items-start gap-4">
-          <span className="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[var(--bg-elevated)] text-[var(--amber)]">
-            <AlertCircle className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <div className="space-y-1.5">
-            <h2 className="font-display text-lg font-bold text-[var(--ink)]">
-              Spec-based approximation, not lab-tested
-            </h2>
+    <Information title={<>How we <strong>rank</strong></>} name="How we rank" path="/how-we-rank"
+      icon={SlidersHorizontal} lead={<span>{FEEL_MODEL_VERSION} · {ENGINE_VERSION}</span>}>
+      <section aria-labelledby="shape-start">
+        <h2 id="shape-start">Starting scores by shape</h2>
+        <p className="mt-2 text-sm text-[var(--ink-muted)]">Spec-based approximation, not lab-tested.</p>
+        <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
+          {shapes.map((shape) => (
+            <div key={shape} className="rounded-2xl bg-[#091932] p-3 text-white sm:p-6">
+              <div className="mx-auto w-2/3 max-w-36 text-[var(--volt)]">
+                <ShapeOutline shape={shape} />
+              </div>
+              <h3 className="my-3 font-display text-xl font-extrabold sm:text-2xl">{SHAPE_LABEL[shape]}</h3>
+              <dl className="space-y-2 text-xs sm:text-sm">
+                {(["control", "power"] as const).map((axis) => {
+                  const score = RULES[axis].shape[shape];
+                  return (
+                    <div key={axis} className="flex flex-wrap justify-between gap-1">
+                      <dt className="capitalize">{axis}</dt>
+                      <dd className="font-bold">{score}/5</dd>
+                      <dd className="h-1.5 w-full rounded-full bg-[#526480]" aria-hidden>
+                        <span className="block h-full rounded-full bg-[var(--volt)]" style={{ width: `${score * 20}%` }} />
+                      </dd>
+                    </div>
+                  );
+                })}
+              </dl>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--ink-muted)]">
+          We adjust for balance and materials, then match the scores to your answers.
+          No brand can pay for a higher rank.
+        </p>
+      </section>
+      <div>
+        <More title="What can specs tell you?">
             <p className="text-sm leading-relaxed text-[var(--ink)]">
               Our feel scores are derived from published geometry (shape, balance, weight) and
               materials (face, core, surface). They do not measure beam flex, swingweight or ball
@@ -132,20 +141,8 @@ export default function HowWeRankPage() {
               stiffness or feel formula</strong> — weave density varies wildly between brands. We
               only use K-count as a small similarity tie-in on the &ldquo;Like my racket&rdquo; path.
             </p>
-          </div>
-        </section>
-
-        {/* Section 1: Feel Model Rules */}
-        <section aria-labelledby="feel-rules-heading" className="space-y-6">
-          <div className="flex items-center gap-2.5">
-            <Sliders className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
-            <h2
-              id="feel-rules-heading"
-              className="font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl"
-            >
-              1. The five feel scores (1 to 5, in 0.5 steps)
-            </h2>
-          </div>
+        </More>
+        <More id="feel-rules-heading" title="Five feel scores and touch">
           <p className="text-sm text-[var(--ink-muted)]">
             Each axis starts from either the racket&apos;s shape or a neutral base score, adds the
             adjustments below for every published spec, and clamps to 1–5 rounded to the nearest
@@ -272,19 +269,8 @@ export default function HowWeRankPage() {
               </div>
             </div>
           </div>
-        </section>
-
-        {/* Section 2: Feel Words */}
-        <section aria-labelledby="feel-words-heading" className="space-y-5">
-          <div className="flex items-center gap-2.5">
-            <BookOpen className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
-            <h2
-              id="feel-words-heading"
-              className="font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl"
-            >
-              2. Feel words (plain-English proxies)
-            </h2>
-          </div>
+        </More>
+        <More id="feel-words-heading" title="Feel words explained">
           <div className="grid gap-4 sm:grid-cols-2">
             {feelWordKeys.map((key) => {
               const fw = FEEL_WORDS[key];
@@ -295,7 +281,7 @@ export default function HowWeRankPage() {
                       {fw.label}
                     </h3>
                     <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 font-mono-num text-[11px] text-[var(--ink-muted)]">
-                      {key}
+                      {key.replace("_", " ")}
                     </span>
                   </div>
                   <p className="text-sm font-medium text-[var(--ink)]">{fw.plain}</p>
@@ -309,51 +295,39 @@ export default function HowWeRankPage() {
               );
             })}
           </div>
-        </section>
-
-        {/* Section 3: Recommendation Weights & Hard Exclusions */}
-        <section aria-labelledby="weights-heading" className="space-y-5">
-          <div className="flex items-center gap-2.5">
-            <Scale className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
-            <h2
-              id="weights-heading"
-              className="font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl"
-            >
-              3. Recommendation weights &amp; guardrails
-            </h2>
-          </div>
-
+        </More>
+        <More id="weights-heading" title="Weights, exclusions and fit">
           <div className="grid gap-6 lg:grid-cols-2">
             <div className="rounded-3xl rb-card p-6 space-y-4">
               <h3 className="font-display text-lg font-bold text-[var(--ink)]">
                 Published engine weights
               </h3>
               <dl className="divide-y divide-[var(--border)] text-sm">
-                <div className="flex items-center justify-between py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                   <dt className="text-[var(--ink-muted)]">Each feel axis match (×5 axes)</dt>
                   <dd className="font-mono-num font-bold text-[var(--ink)]">
                     {WEIGHTS.axis} × (4 − |target − score|)
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                   <dt className="text-[var(--ink-muted)]">Kept feel word bonus</dt>
                   <dd className="font-mono-num font-bold text-[var(--ink)]">
                     +{WEIGHTS.feelWord} × match
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                   <dt className="text-[var(--ink-muted)]">Requested change bonus / miss penalty</dt>
                   <dd className="font-mono-num font-bold text-[var(--ink)]">
                     ±{WEIGHTS.change}
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                   <dt className="text-[var(--ink-muted)]">Level mismatch penalty (≥ 2 tiers apart)</dt>
                   <dd className="font-mono-num font-bold text-[var(--rose)]">
                     −{WEIGHTS.levelPenalty}
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                   <dt className="text-[var(--ink-muted)]">
                     Like-my-racket similarity (shape / face / core / balance / weight / K / surface / brand)
                   </dt>
@@ -364,7 +338,7 @@ export default function HowWeRankPage() {
                     {WEIGHTS.similarity.surface} / {WEIGHTS.similarity.brand}
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                   <dt className="text-[var(--ink-muted)]">Low / medium spec confidence penalty</dt>
                   <dd className="font-mono-num font-bold text-[var(--rose)]">−1.0 / −0.3</dd>
                 </div>
@@ -411,29 +385,9 @@ export default function HowWeRankPage() {
               </ul>
             </div>
           </div>
-        </section>
-
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-6">
-          <Link
-            href="/find/upgrade"
-            className="inline-flex items-center gap-2 rounded-2xl bg-[var(--volt)] px-5 py-3 text-sm font-bold text-[var(--volt-ink)] hover:bg-[var(--volt-hover)]"
-          >
-            Try the finder now →
-          </Link>
-          <Link
-            href="/disclosure"
-            className="text-sm font-semibold text-[var(--accent)] hover:underline"
-          >
-            Read our commercial disclosure
-          </Link>
-          <Link
-            href="/privacy"
-            className="text-sm font-semibold text-[var(--ink)] hover:text-[var(--accent)] hover:underline"
-          >
-            Privacy policy
-          </Link>
-        </div>
+        </More>
       </div>
-    </div>
+      <NextLinks links={[[ "/find/upgrade", "Try the finder" ], ["/disclosure", "Disclosure"], ["/privacy", "Privacy policy"]]} />
+    </Information>
   );
 }

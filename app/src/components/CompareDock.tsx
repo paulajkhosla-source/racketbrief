@@ -2,85 +2,74 @@
 
 import React from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Scale, X } from "lucide-react";
 import { MAX_COMPARE, useCompare } from "./CompareProvider";
 import { RacketPhoto } from "./RacketPhoto";
 
-export default function CompareDock({ showDock }: { showDock: boolean }) {
+export default function CompareDock() {
   const { items, remove, clear } = useCompare();
   const compareHref = `/compare?ids=${encodeURIComponent(items.map((x) => x.id).join(","))}`;
 
   return (
-    <AnimatePresence>
-      {showDock && (
-        <motion.div
-          initial={{ y: 90, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: 90, opacity: 0 }}
-          transition={{ type: "spring", stiffness: 360, damping: 32 }}
-          className="no-print fixed inset-x-0 bottom-4 z-50 mx-auto max-w-2xl px-4 pointer-events-none"
-        >
-          <div className="rb-glass pointer-events-auto flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 shadow-[var(--shadow-float)]">
-            <div className="flex flex-wrap items-center gap-2 min-w-0">
-              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--volt)] text-[var(--volt-ink)]">
-                <Scale className="h-4 w-4" aria-hidden="true" />
+    <div className="rb-compare-dock no-print fixed inset-x-0 bottom-4 z-50 mx-auto max-w-2xl px-4 pointer-events-none">
+      <div className="rb-glass pointer-events-auto flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-3 shadow-[var(--shadow-float)]">
+        <div className="flex flex-wrap items-center gap-2 min-w-0">
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--volt)] text-[var(--volt-ink)]">
+            <Scale className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {items.map((item) => (
+              <span
+                key={item.id}
+                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] py-1 pl-1.5 pr-2 text-xs font-medium text-[var(--ink)]"
+              >
+                <RacketPhoto
+                  brand={item.brand}
+                  model={item.model}
+                  year={item.year}
+                  photo={item.photo ?? null}
+                  variant="xs"
+                  hoverLift={false}
+                  className="shrink-0 rounded-full"
+                />
+                <span className="max-w-[120px] truncate">
+                  {item.brand} {item.model}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => remove(item.id)}
+                  aria-label={`Remove ${item.brand} ${item.model} from compare`}
+                  className="rounded-full p-0.5 text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)] cursor-pointer"
+                >
+                  <X className="h-3 w-3" />
+                </button>
               </span>
-              <div className="flex flex-wrap items-center gap-1.5">
-                {items.map((item) => (
-                  <span
-                    key={item.id}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--bg-elevated)] py-1 pl-1.5 pr-2 text-xs font-medium text-[var(--ink)]"
-                  >
-                    <RacketPhoto
-                      brand={item.brand}
-                      model={item.model}
-                      year={item.year}
-                      photo={item.photo ?? null}
-                      variant="xs"
-                      hoverLift={false}
-                      className="shrink-0 rounded-full"
-                    />
-                    <span className="max-w-[120px] truncate">
-                      {item.brand} {item.model}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => remove(item.id)}
-                      aria-label={`Remove ${item.brand} ${item.model} from compare`}
-                      className="rounded-full p-0.5 text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--ink)] cursor-pointer"
-                    >
-                      <X className="h-3 w-3" />
-                    </button>
-                  </span>
-                ))}
-                {items.length < 2 && (
-                  <span className="text-xs text-[var(--ink-muted)] px-1">
-                    Add up to {MAX_COMPARE} to compare side by side
-                  </span>
-                )}
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2 ml-auto">
-              <button
-                type="button"
-                onClick={clear}
-                className="text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] px-2 py-1.5 cursor-pointer"
-              >
-                Clear
-              </button>
-              <Link
-                href={compareHref}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--volt)] px-3.5 py-2 text-xs font-semibold text-[var(--volt-ink)] transition hover:bg-[var(--volt-hover)]"
-              >
-                Compare ({items.length})
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
-            </div>
+            ))}
+            {items.length < 2 && (
+              <span className="text-xs text-[var(--ink-muted)] px-1">
+                Add up to {MAX_COMPARE} to compare side by side
+              </span>
+            )}
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+        </div>
+
+        <div className="flex items-center gap-2 ml-auto">
+          <button
+            type="button"
+            onClick={clear}
+            className="text-xs font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] px-2 py-1.5 cursor-pointer"
+          >
+            Clear
+          </button>
+          <Link
+            href={compareHref}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--volt)] px-3.5 py-2 text-xs font-semibold text-[var(--volt-ink)] transition hover:bg-[var(--volt-hover)]"
+          >
+            Compare ({items.length})
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+    </div>
   );
 }

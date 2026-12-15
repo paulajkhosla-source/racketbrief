@@ -174,6 +174,7 @@ export function RacketPhoto({
 
   if (bare) {
     const image = (
+      // eslint-disable-next-line @next/next/no-img-element -- Use the local 400/800 WebPs and the responsive preload verbatim.
       <img
         data-photo-state="photo"
         data-cutout={photo.cutout}

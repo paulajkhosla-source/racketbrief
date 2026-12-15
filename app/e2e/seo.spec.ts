@@ -18,7 +18,7 @@ test.describe("SEO: landing pages, sitemap, structured data", () => {
 
     const rows = page.getByTestId("landing-row");
     await expect(rows).toHaveCount(15);
-    const prices = (await rows.locator(".font-mono-num.text-base").allTextContents()).map((t) => Number(t.replace(/[^0-9.]/g, "")));
+    const prices = (await rows.getByTestId("best-price").allTextContents()).map((t) => Number(t.replace(/[^0-9.]/g, "")));
     expect(prices).toHaveLength(15);
     for (const p of prices) expect(p).toBeLessThan(100);
     await expect(rows.first().getByRole("link", { name: /Full specs/ })).toHaveAttribute("href", /^\/rackets\/.+/);

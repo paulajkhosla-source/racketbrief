@@ -17,7 +17,7 @@ test("brand cards keep their ranks and comparison choices when sorted by price",
   await expect(compare).toHaveAttribute("aria-pressed", "true");
   const toolbar = page.getByRole("group", { name: "Sort top picks" });
   await toolbar.getByRole("button", { name: "Price" }).press("Enter");
-  const prices = await cards.locator(".font-mono-num.text-base").allTextContents();
+  const prices = await cards.getByTestId("best-price").allTextContents();
   expect(prices).toHaveLength(ranked.length);
   const amounts = prices.map((text) => Number(text.replace("£", "")));
   expect(amounts).toEqual([...amounts].sort((a, b) => a - b));

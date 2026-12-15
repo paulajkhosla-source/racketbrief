@@ -58,7 +58,7 @@ function prepareShop(root: string) {
 }
 
 export const flagOn = test.extend<{}, { shop: string }>({
-  shop: [async ({}, use, info) => {
+  shop: [async ({}, serveShop, info) => {
     const root = fs.mkdtempSync(path.join(info.project.outputDir, "affiliate-"));
     try {
       const cwd = prepareShop(root);
@@ -69,7 +69,7 @@ export const flagOn = test.extend<{}, { shop: string }>({
         const lines = createInterface({ input: server.stdout });
         for await (const line of lines) {
           const url = line.match(/http:\/\/127\.0\.0\.1:\d+/)?.[0];
-          if (url) return await use(url);
+          if (url) return await serveShop(url);
         }
         throw new Error("Isolated Next server failed to start");
       } finally {

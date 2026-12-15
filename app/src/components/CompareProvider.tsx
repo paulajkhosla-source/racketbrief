@@ -1,6 +1,7 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useHydrated } from "./useHydrated";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { toCompareEntry, type CompareEntry } from "@/lib/compareEntry";
@@ -30,75 +31,53 @@ const CompareContext = createContext<CompareContextValue>({
   maxReached: false,
 });
 
+function restore(): CompareEntry[] {
+  try {
+    const raw = sessionStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      // Project legacy entries too, dropping old photo credits and links.
+      if (Array.isArray(parsed)) return parsed.slice(0, MAX_COMPARE).map(toCompareEntry);
+    }
+  } catch {
+    // Use an empty tray for blocked storage or invalid items.
+  }
+  return [];
+}
+
 export function CompareProvider({ children }: { children: React.ReactNode }) {
-  const [items, setItems] = useState<CompareEntry[]>([]);
+  const hydrated = useHydrated();
+  const saved = useMemo(() => hydrated ? restore() : [], [hydrated]);
+  const [selection, setSelection] = useState<CompareEntry[]>();
+  const items = selection ?? saved;
   const pathname = usePathname();
 
-  const persist = useCallback((next: CompareEntry[]) => {
-    setItems(next);
-    try {
-      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore storage errors
-    }
-  }, []);
-
   useEffect(() => {
+    if (!hydrated || (!selection && !saved.length)) return;
     try {
-      const raw = window.sessionStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw) as CompareEntry[];
-        // Older rb-compare-v1 entries may include full photo credits or no photo.
-        if (Array.isArray(parsed)) persist(parsed.slice(0, MAX_COMPARE).map(toCompareEntry));
-      }
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     } catch {
-      // Ignore storage errors
+      // The in-memory selection still works when storage is unavailable.
     }
-  }, [persist]);
+  }, [hydrated, items, saved, selection]);
 
   const has = useCallback((id: string) => items.some((x) => x.id === id), [items]);
 
-  const toggle = useCallback(
-    (racket: CompareEntry) => {
-      const entry = toCompareEntry(racket);
-      setItems((prev) => {
-        const exists = prev.some((x) => x.id === entry.id);
-        let next: CompareEntry[];
-        if (exists) {
-          next = prev.filter((x) => x.id !== entry.id);
-        } else if (prev.length >= MAX_COMPARE) {
-          next = [...prev.slice(1), entry];
-        } else {
-          next = [...prev, entry];
-        }
-        try {
-          window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-        } catch {
-          // Ignore
-        }
-        return next;
-      });
-    },
-    []
-  );
+  const toggle = useCallback((racket: CompareEntry) => {
+    const entry = toCompareEntry(racket);
+    setSelection((current) => {
+      const prev = current ?? saved;
+      if (prev.some((x) => x.id === entry.id)) return prev.filter((x) => x.id !== entry.id);
+      return [...prev.slice(1 - MAX_COMPARE), entry];
+    });
+  }, [saved]);
 
-  const remove = useCallback(
-    (id: string) => {
-      persist(items.filter((x) => x.id !== id));
-    },
-    [items, persist]
-  );
-
-  const clear = useCallback(() => {
-    persist([]);
-  }, [persist]);
+  const remove = useCallback((id: string) => {
+    setSelection((current) => (current ?? saved).filter((x) => x.id !== id));
+  }, [saved]);
+  const clear = useCallback(() => setSelection([]), []);
 
   const showDock = items.length > 0 && pathname !== "/compare";
-  // Load on first use, then keep AnimatePresence mounted for subsequent exits.
-  const [dockRequested, setDockRequested] = useState(false);
-  useEffect(() => {
-    if (showDock) setDockRequested(true);
-  }, [showDock]);
 
   return (
     <CompareContext.Provider
@@ -106,7 +85,7 @@ export function CompareProvider({ children }: { children: React.ReactNode }) {
     >
       {children}
 
-      {dockRequested && <CompareDock showDock={showDock} />}
+      {showDock && <CompareDock />}
     </CompareContext.Provider>
   );
 }

@@ -222,3 +222,53 @@
   .expand, .back { display: none; }
   .profile { print-color-adjust: exact; }
 }
+
+.ruleGrid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(18rem,100%),1fr)); }
+.ruleGrid section { background: var(--bg); padding: 1rem; border-radius: 1rem; }
+.ruleGrid h3, .ruleGrid dl div { display: flex; gap: .75rem; justify-content: space-between; }
+.ruleGrid h3 { font-weight: 700; margin-bottom: .5rem; }
+.ruleGrid dl div { font-size: .8rem; padding-block: .35rem; color: var(--ink-muted); }
+.ruleGrid dl div:last-child { border-top: 1px solid var(--border-strong); }
+.ruleGrid dd { font-variant-numeric: tabular-nums; }
+.provenance td { font-size: .8rem; color: var(--ink-muted); }
+.provenance td:nth-child(2) { font-size: .875rem; }
+.provenance td > span:has(button) { margin-left: .5rem; }
+@media (min-width: 48rem) {
+  .provenance tbody :is(th,td) { padding: .9rem clamp(.5rem, 1.65vw, 1.5rem); }
+}
+
+.prices { width: 100%; text-align: left; font-size: .8rem; }
+.prices th { background: var(--bg); font-size: .75rem; color: var(--ink-muted); }
+.prices tr { border-bottom: 1px solid var(--border); }
+.prices tr:last-child { border-bottom: 0; }
+.prices td:first-child { font-size: .9rem; font-weight: 650; }
+.prices td:nth-child(5) { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+.prices a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  flex-wrap: wrap;
+  border-radius: 2rem;
+  border: 1px solid var(--border-strong);
+  font-size: .8rem;
+  font-weight: 650;
+  min-height: 2.75rem;
+  padding: .5rem .9rem;
+}
+.prices a:hover { border-color: currentColor; }
+@media (width < 48rem) {
+  .prices, .prices tbody { display: block; }
+  .prices thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .prices tbody tr { display: grid; grid-template-columns: 1fr 40%; gap: .5rem; padding: 1rem; }
+  .prices td { min-width: 0; overflow-wrap: anywhere; }
+  .prices td:nth-child(2) { grid-column: 1; }
+  .prices td:nth-child(3) { grid-row: 3; }
+  .prices td:nth-child(4) { grid-column: 1; grid-row: 4; }
+  .prices td:nth-child(5) { grid-column: 2; grid-row: 4; text-align: right; }
+  .prices td:last-child { grid-column: 2; grid-row: 1 / span 3; text-align: right; }
+}
+@media (min-width: 48rem) {
+  .prices :is(th,td) { padding: .75rem clamp(.6rem, 1.5vw, 1.5rem); }
+  .prices :is(th,td):last-child { text-align: right; }
+}

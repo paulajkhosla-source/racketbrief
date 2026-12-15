@@ -1,7 +1,8 @@
 // Factual head-to-head differences, written only where BOTH rackets publish the field. Pure, no guessing.
 import type { Racket } from "../../../engine/types";
 import { feel, weightMid } from "../../../engine/feel";
-import { bestPrice } from "../../../engine/engine";
+import { AXES, bestPrice } from "../../../engine/engine";
+import { supportsAxis } from "./supportedAxes";
 
 const SHAPE = { round: "round", teardrop: "teardrop", hybrid: "hybrid", diamond: "diamond" } as const;
 const BAL = { low: "low", medium: "even", mid_high: "mid-high", high: "high" } as const;
@@ -21,16 +22,21 @@ export function compareFacts(a: Racket, b: Racket): string[] {
   const ba = a.specs.balance.value, bb = b.specs.balance.value;
   if (ba && bb) out.push(ba === bb ? `Both have ${BAL[ba]} balance.` : `${nm(a)} has ${BAL[ba]} balance; ${nm(b)} has ${BAL[bb]}.`);
   const wa = weightMid(a), wb = weightMid(b);
-  if (wa != null && wb != null) {
+  // A single bound can be displayed, but it isn't a midpoint.
+  if (wa != null && wb != null && [a, b].every((r) => r.specs.weightMin.value != null && r.specs.weightMax.value != null)) {
     if (Math.abs(wa - wb) < 3) out.push(`Their published weights are about the same (${wa}g vs ${wb}g midpoint).`);
     else { const [lo, hi] = wa < wb ? [a, b] : [b, a]; out.push(`${nm(lo)} is about ${Math.round(Math.abs(wa - wb))}g lighter on published weight.`); }
   }
   const fa = feel(a), fb = feel(b);
   if (fa.touch && fb.touch && fa.touch !== fb.touch) out.push(`${nm(a)} has a ${fa.touch} touch; ${nm(b)} has a ${fb.touch} touch.`);
-  const gaps = (Object.keys(AXIS) as (keyof typeof fa)[]).map((k) => ({ k: k as string, d: (fa[k] as number) - (fb[k] as number) })).filter((x) => Math.abs(x.d) >= 1).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, 2);
+  const gaps = AXES
+    .filter((k) => supportsAxis(k, a.specs) && supportsAxis(k, b.specs))
+    .map((k) => ({ k, d: fa[k] - fb[k] }))
+    .filter((x) => Math.abs(x.d) >= 1)
+    .sort((x, y) => Math.abs(y.d) - Math.abs(x.d))
+    .slice(0, 2);
   for (const g of gaps) {
-    const [hi, lo] = g.d > 0 ? [a, b] : [b, a];
-    const fh = feel(hi) as unknown as Record<string, number>, fl = feel(lo) as unknown as Record<string, number>;
+    const [hi, lo, fh, fl] = g.d > 0 ? [a, b, fa, fb] : [b, a, fb, fa];
     out.push(`${nm(hi)} scores higher for ${AXIS[g.k]} (${fh[g.k]} vs ${fl[g.k]} out of 5, estimated from published specs).`);
   }
   return out;

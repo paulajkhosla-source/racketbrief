@@ -9,8 +9,8 @@ export function useNearby(box: RefObject<Element | null>, distance = 300) {
   useEffect(() => {
     const target = box.current;
     if (!target || !window.IntersectionObserver) {
-      setNearby(true);
-      return;
+      const frame = requestAnimationFrame(() => setNearby(true));
+      return () => cancelAnimationFrame(frame);
     }
     const observer = new IntersectionObserver(([item]) => {
       if (item.isIntersecting) {

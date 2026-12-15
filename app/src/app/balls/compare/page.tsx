@@ -5,8 +5,11 @@ import type { Ball } from "@engine/balls";
 import { bestPerCan, ballName, longevityScore, speedScore, TIER_LABEL } from "@engine/balls";
 import { pageMetadata } from "@/lib/site";
 import { getBalls, getBallPhotos } from "@/lib/balls";
-import { ballPriceOffers, SCORE_CONFIDENCE_LABEL } from "@/lib/ballView";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ballPriceOffers } from "@/lib/ballView";
+import { BallTrail, GuideBand } from "@/components/GuideBand";
+import { ScoreChip } from "@/components/balls/ScoreChip";
+import { formatDateUk } from "@/lib/format";
+import styles from "@/components/balls/balls.module.css";
 import { PriceDisclosure } from "@/components/RetailerLink";
 import { BallPriceLinks } from "@/components/balls/BallPriceLinks";
 import { BallPhoto } from "@/components/balls/BallPhoto";
@@ -27,8 +30,8 @@ function idsFrom(sp: Record<string, string | string[] | undefined>): string[] {
 type Row = { label: string; get: (b: Ball, offers: Ball["prices"]) => React.ReactNode };
 const notPub = <span className="text-[var(--ink-faint)]">Not published</span>;
 const ROWS: Row[] = [
-  { label: "Speed", get: (b) => { const s = speedScore(b); return <span title={s.basis}>{s.label}{s.confidence && <span className="block text-[11px] text-[var(--ink-muted)]">{SCORE_CONFIDENCE_LABEL[s.confidence]}</span>}</span>; } },
-  { label: "Longevity", get: (b) => { const s = longevityScore(b); return <span title={s.basis}>{s.label}{s.confidence && <span className="block text-[11px] text-[var(--ink-muted)]">{SCORE_CONFIDENCE_LABEL[s.confidence]}</span>}</span>; } },
+  { label: "Speed", get: (b) => <ScoreChip name="Speed" score={speedScore(b)} compact /> },
+  { label: "Longevity", get: (b) => <ScoreChip name="Longevity" score={longevityScore(b)} compact /> },
   { label: "Price per ball (UK, in stock)", get: (_, offers) => <BallPriceLinks offers={offers} /> },
   { label: "Price per can", get: (b) => { const p = bestPerCan(b); return p ? <span className="font-mono-num">£{p.perCanGbp!.toFixed(2)}</span> : "—"; } },
   { label: "Type", get: (b) => b.specs.type.value ? (b.specs.type.value === "pressurised" ? "Pressurised" : "Pressureless") : notPub },
@@ -46,7 +49,7 @@ const ROWS: Row[] = [
 
 export default async function BallComparePage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = await searchParams;
-  const { balls } = getBalls();
+  const { balls, generatedAt } = getBalls();
   const photos = getBallPhotos();
   const ids = idsFrom(sp);
   const chosen = ids.map((id) => balls.find((b) => b.id === id)).filter((b): b is Ball => Boolean(b));
@@ -54,12 +57,17 @@ export default async function BallComparePage({ searchParams }: { searchParams: 
   const pickers = Math.max(2, Math.min(MAX, chosen.length + 1));
 
   return (
-    <div className="court-mesh min-h-[calc(100dvh-4rem)]">
-      <div className="mx-auto max-w-6xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
-        <Breadcrumbs crumbs={[{ name: "Home", path: "/" }, { name: "Padel balls", path: "/balls" }, { name: "Compare", path: "/balls/compare" }]} />
-        <h1 className="font-display text-3xl font-extrabold text-[var(--ink)] sm:text-4xl">Compare padel balls</h1>
-
-        <form method="get" action="/balls/compare" className="flex flex-wrap items-end gap-2 rounded-2xl rb-card p-4" aria-label="Choose balls to compare">
+    <div className="bg-[var(--bg-elevated)] pb-12">
+      <GuideBand
+        title={<>Compare <strong>padel balls</strong></>}
+        crumbs={[{ name: "Home", path: "/" }, { name: "Padel balls", path: "/balls" }, { name: "Compare", path: "/balls/compare" }]}
+        checked={formatDateUk(generatedAt)}
+        art={<BallTrail />}
+      >
+        <Link className="rb-link py-2" href="/balls">Browse all balls</Link>
+      </GuideBand>
+      <div className={styles.wrap}>
+        <form method="get" action="/balls/compare" className={styles.choices} aria-label="Choose balls to compare">
           {Array.from({ length: pickers }, (_, i) => (
             <label key={i} className="flex flex-col gap-1 text-[11px] font-semibold text-[var(--ink-muted)]">
               Ball {i + 1}
@@ -72,20 +80,22 @@ export default async function BallComparePage({ searchParams }: { searchParams: 
           <button type="submit" className="rounded-xl bg-[var(--volt)] px-4 py-2 text-sm font-bold text-[var(--volt-ink)] hover:bg-[var(--volt-hover)] cursor-pointer">Compare</button>
         </form>
 
-        <PriceDisclosure prices={priceLists.flat()} />
+        <PriceDisclosure prices={priceLists.flat()} className="mb-4 text-sm" />
         {chosen.length === 0 ? (
           <p className="text-sm text-[var(--ink-muted)]">Pick two or more balls above, or tick &ldquo;Compare&rdquo; on the <Link href="/balls" className="font-semibold text-[var(--accent)] hover:underline">balls list</Link>.</p>
         ) : (
-          <div className="overflow-x-auto rounded-2xl rb-card">
-            <table className="w-full min-w-[640px] text-left text-sm" data-testid="ball-compare">
+          <div className={styles.scroller} role="region" aria-label="Ball comparison" tabIndex={0}>
+            <table className={styles.compare} style={{ minWidth: `${4.75 + chosen.length * 6.25}rem` }} data-testid="ball-compare">
               <thead>
                 <tr className="border-b border-[var(--border)]">
-                  <th className="w-44 px-4 py-3" />
-                  {chosen.map((b) => {
+                  <th scope="col" className="w-22 text-xs">Model</th>
+                  {chosen.map((b, i) => {
                     const ph = photos.get(b.id);
                     return (
-                      <th key={b.id} scope="col" className="px-4 py-3 align-bottom">
-                        <BallPhoto src={ph?.src400 ?? null} alt={ballName(b)} cutout={ph?.cutout} className="h-16 w-16" />
+                      <th key={b.id} scope="col" className="px-4 py-3 align-top">
+                        <div className={styles.stage}>
+                          <BallPhoto src={ph?.src400 ?? null} alt="" cutout={ph?.cutout} priority={i === 0} />
+                        </div>
                         <Link href={`/balls/${b.id}`} className="mt-2 block font-display text-base font-extrabold text-[var(--ink)] hover:text-[var(--accent)]">{ballName(b)}</Link>
                       </th>
                     );
@@ -103,7 +113,6 @@ export default async function BallComparePage({ searchParams }: { searchParams: 
             </table>
           </div>
         )}
-        <p className="text-xs text-[var(--ink-faint)]">Hover a score for its basis; each ball&apos;s page shows every source and date.</p>
       </div>
     </div>
   );

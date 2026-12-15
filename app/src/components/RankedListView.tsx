@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -19,10 +19,14 @@ import {
   formatDateUk,
   formatTouch,
   formatWeight,
+  weightLabel,
   SHAPE_LABEL,
 } from "@/lib/format";
 import type { RacketPhotoSources } from "@/lib/photo";
 import { RacketPhoto } from "./RacketPhoto";
+import { SimilarRacketPhoto } from "./SimilarRacketPhoto";
+import { FinderAudience } from "./FinderAudience";
+import styles from "./RankedListView.module.css";
 import { FitDots } from "./FitDots";
 import { ConfidenceBadge, RoleBadge } from "./Badges";
 import { ConflictPopover, type ConflictEntry } from "./ConflictPopover";
@@ -51,295 +55,128 @@ export interface RankedRow {
   offers: PriceSnapshot[];
 }
 
-const PAGE_SIZE = 30;
-
-export function RankedListView({
-  profile,
-  rows,
-  likedLabel,
-  generatedAt,
-}: {
+export function RankedListView({ profile, rows, query, page, totalPages, count, likedLabel, generatedAt }: {
   profile: Profile;
   rows: RankedRow[];
+  query: string;
+  page: number;
+  totalPages: number;
+  count: number;
   likedLabel: string | null;
   generatedAt: string;
 }) {
   const router = useRouter();
-  const [filterText, setFilterText] = useState("");
-  const [page, setPage] = useState(1);
+  const [pending, start] = useTransition();
+  const [search, setSearch] = useState(query);
+  const sharedDate = rows.every(({ offers }) => offers.every((o) => o.checked === generatedAt));
 
-  const filteredRows = useMemo(() => {
-    const q = filterText.trim().toLowerCase();
-    if (!q) return rows;
-    const tokens = q.split(/\s+/).filter(Boolean);
-    return rows.filter((r) => {
-      const hay = `${r.brand} ${r.model} ${r.year ?? ""}`.toLowerCase();
-      return tokens.every((t) => hay.includes(t));
-    });
-  }, [filterText, rows]);
+  function update(answers: Profile, text: string, nextPage = 1) {
+    const params = new URLSearchParams(encodeProfile(answers));
+    if (text) params.set("q", text);
+    if (nextPage > 1) params.set("page", String(nextPage));
+    start(() => router.replace(`/results/all?${params}`, { scroll: false }));
+  }
 
-  const totalPages = Math.max(1, Math.ceil(filteredRows.length / PAGE_SIZE));
-  const safePage = Math.min(page, totalPages);
-  const pageRows = useMemo(() => {
-    const start = (safePage - 1) * PAGE_SIZE;
-    return filteredRows.slice(start, start + PAGE_SIZE);
-  }, [filteredRows, safePage]);
+  function filter(value: string) {
+    setSearch(value);
+    update(profile, value);
+  }
 
-  const qs = encodeProfile(profile);
-
-  const setAudience = (aud: Profile["audience"]) => {
-    const next: Profile = {
-      ...profile,
-      audience: profile.audience === aud ? undefined : aud,
-    };
-    router.push(`/results/all?${encodeProfile(next)}`);
-  };
+  function paginate(n: number) {
+    update(profile, search, n);
+    const title = document.getElementById("ranked-heading");
+    title?.focus({ preventScroll: true });
+    title?.scrollIntoView({ block: "start", behavior: "instant" });
+  }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link
-          href={`/results?${qs}`}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]/40"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          Back to top 5 picks
+    <div className={styles.wrap}>
+      <div className={styles.nav}>
+        <Link href={`/results?${encodeProfile(profile)}`} prefetch={false}>
+          <ArrowLeft size={18} aria-hidden /> Shortlist
         </Link>
+        <span>{sharedDate ? "Prices checked" : "Catalogue"} {formatDateUk(generatedAt)}</span>
+      </div>
+      <h1 id="ranked-heading" tabIndex={-1} aria-live="polite">{count} matching UK rackets</h1>
+      {likedLabel && <p>Like <strong>{likedLabel}</strong></p>}
+      <PriceDisclosure prices={rows.flatMap(({ offers }) => offers)} />
 
-        <span className="font-mono-num text-xs text-[var(--ink-faint)]">
-          Prices checked {formatDateUk(generatedAt)}
-        </span>
+      <div className={styles.toolbar}>
+        <label>
+          <Search size={18} aria-hidden />
+          <input type="search" value={search} onChange={(e) => filter(e.target.value)}
+            placeholder="Brand, model or year" aria-label="Filter ranked rackets by brand or model" />
+        </label>
+        <FinderAudience profile={profile} onChange={(answers) => update(answers, search)} />
+        <details className="rb-details">
+          <summary>How we rank</summary>
+          <p>Highest score first. The full list can include several models from one brand or family.
+            Filtering keeps each model’s original rank. <Link href="/how-we-rank" className="underline">Ranking rules</Link>
+          </p>
+        </details>
       </div>
 
-      <header className="space-y-2">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
-          Full deterministic ranking · engine rankAll()
-        </p>
-        <h1 className="font-display text-3xl font-extrabold text-[var(--ink)] sm:text-4xl">
-          All {rows.length} matching UK rackets
-        </h1>
-        <PriceDisclosure prices={pageRows.flatMap((row) => row.offers)} />
-        <p className="max-w-2xl text-sm text-[var(--ink-muted)]">
-          Ordered strictly by engine score from highest to lowest without brand caps or family
-          deduplication.{" "}
-          {likedLabel ? (
-            <>
-              Compared against your <strong className="text-[var(--ink)]">{likedLabel}</strong>.
-            </>
-          ) : null}
-        </p>
-      </header>
+      <div className={styles.grid} aria-busy={pending}>
+        {rows.map((row, i) => (
+          <article key={row.id} className={styles.card}>
+            <div className={styles.product}>
+              <div className={styles.stage}>
+                {i === 0 ? (
+                  <div className={styles.photo}>
+                    <RacketPhoto {...row} variant="compare" bare priority />
+                  </div>
+                ) : <SimilarRacketPhoto entry={row} variant="compare" className={styles.photo} />}
+                <span data-pick={!!row.shortlistRole}>#{row.rank}</span>
+                <CompareButton entry={{ id: row.id, brand: row.brand, model: row.model, year: row.year, photo: row.photo }} iconOnly />
+              </div>
+              <p>{row.brand}{row.year && ` · ${row.year}`}</p>
+              <h2><Link href={`/rackets/${row.id}`} prefetch={false}>{row.model}</Link></h2>
+            </div>
 
-      {/* Search within ranked list + Audience chips */}
-      <div className="flex flex-col gap-3 rounded-2xl rb-card p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative flex-1 max-w-md">
-          <Search
-            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-faint)]"
-            aria-hidden="true"
-          />
-          <input
-            type="search"
-            value={filterText}
-            onChange={(e) => {
-              setFilterText(e.target.value);
-              setPage(1);
-            }}
-            placeholder="Find a racket in this ranked list..."
-            aria-label="Filter ranked rackets by brand or model"
-            className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg)] py-2 pl-10 pr-8 text-xs text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--accent)] focus:outline-none"
-          />
-          {filterText && (
-            <button
-              type="button"
-              onClick={() => {
-                setFilterText("");
-                setPage(1);
-              }}
-              aria-label="Clear filter"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] cursor-pointer"
-            >
-              <X className="h-3.5 w-3.5" />
-            </button>
-          )}
-        </div>
+            <div className={styles.info}>
+              <FitDots fit={row.fit} />
+              <div className={styles.offers}><RacketPriceLinks offers={row.offers} showDate={!sharedDate} /></div>
+              {row.shortlistRole && <RoleBadge role={row.shortlistRole} />}
+              {row.sameFamilyAsLiked && <span>Same model family</span>}
+              <ConflictPopover entries={row.conflicts} compact openOnHover={false} />
+              {row.changeChecks.map(({ label, status }) => {
+                const Icon = status === null ? HelpCircle : status ? Check : X;
+                return (
+                  <span key={label} data-met={status}>
+                    <Icon size={16} aria-hidden />
+                    <span className="sr-only">{status === null ? "Unknown" : status ? "Meets" : "Misses"}</span>
+                    {label}
+                  </span>
+                );
+              })}
+            </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="font-semibold text-[var(--ink-faint)] mr-1">Audience:</span>
-          {(
-            [
-              { value: "any", label: "Show women's models" },
-              { value: "women", label: "Women's" },
-              { value: "junior", label: "Junior" },
-            ] as const
-          ).map((chip) => {
-            const active = profile.audience === chip.value;
-            return (
-              <button
-                key={chip.value}
-                type="button"
-                aria-pressed={active}
-                onClick={() => setAudience(chip.value)}
-                className={`rounded-xl border px-3 py-1.5 font-semibold transition cursor-pointer ${
-                  active
-                    ? "border-[var(--volt)] bg-[var(--volt)] text-[var(--volt-ink)]"
-                    : "border-[var(--border-strong)] bg-[var(--bg)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                }`}
-              >
-                {chip.label}
-              </button>
-            );
-          })}
-        </div>
+            <details className="rb-details rb-details-block">
+              <summary>Score &amp; specs</summary>
+              <ConfidenceBadge confidence={row.confidence} />
+              <dl>
+                <div><dt>Score</dt><dd>{row.score.toFixed(1)}</dd></div>
+                {row.shape && <div><dt>Shape</dt><dd>{SHAPE_LABEL[row.shape]}</dd></div>}
+                {row.balance && <div><dt>Balance</dt><dd>{BALANCE_SHORT[row.balance]}</dd></div>}
+                {(row.weightMin != null || row.weightMax != null) && (
+                  <div><dt>{weightLabel(row.weightMin, row.weightMax)}</dt><dd>{formatWeight(row.weightMin, row.weightMax)}</dd></div>
+                )}
+                {row.touch && <div><dt>Touch estimate</dt><dd>{formatTouch(row.touch)}</dd></div>}
+              </dl>
+            </details>
+          </article>
+        ))}
       </div>
+      {!rows.length && <p className="py-4">No matching rackets found.</p>}
 
-      {/* Ranked rows */}
-      {pageRows.length === 0 ? (
-        <div className="rounded-3xl rb-card p-8 text-center text-sm text-[var(--ink-muted)]">
-          No matching rackets found.
-        </div>
-      ) : (
-        <div className="space-y-3">
-          {pageRows.map((row) => (
-            <article
-              key={row.id}
-              className="flex flex-col gap-4 rounded-2xl rb-card p-4 sm:flex-row sm:items-center sm:justify-between"
-            >
-              <div className="flex items-start gap-3.5 min-w-0">
-                <div className="flex w-10 shrink-0 flex-col items-center pt-1">
-                  <span className="font-mono-num text-sm font-extrabold text-[var(--ink)]">
-                    #{row.rank}
-                  </span>
-                  <span
-                    className="font-mono-num text-[10px] text-[var(--ink-faint)]"
-                    title="Raw engine score"
-                  >
-                    {row.score.toFixed(1)}
-                  </span>
-                </div>
-
-                <Link href={`/rackets/${row.id}`} className="shrink-0">
-                  <RacketPhoto
-                    brand={row.brand}
-                    model={row.model}
-                    year={row.year}
-                    photo={row.photo}
-                    variant="sm"
-                    className="h-16 w-16"
-                  />
-                </Link>
-
-                <div className="min-w-0 space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    {row.shortlistRole && <RoleBadge role={row.shortlistRole} />}
-                    {row.sameFamilyAsLiked && (
-                      <span className="rounded-full border border-[var(--border-strong)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
-                        Same model family
-                      </span>
-                    )}
-                    <ConfidenceBadge confidence={row.confidence} />
-                    {row.conflicts.length > 0 && (
-                      <ConflictPopover entries={row.conflicts} compact />
-                    )}
-                  </div>
-
-                  <div>
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-faint)]">
-                      {row.brand} {row.year ? `· ${row.year}` : ""}
-                    </span>
-                    <Link
-                      href={`/rackets/${row.id}`}
-                      className="block font-display text-lg font-extrabold text-[var(--ink)] hover:text-[var(--accent)] truncate"
-                    >
-                      {row.model}
-                    </Link>
-                  </div>
-
-                  <div className="flex flex-wrap gap-1.5 text-[11px] text-[var(--ink-muted)]">
-                    <span className="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5">
-                      {row.shape ? SHAPE_LABEL[row.shape] : "Shape: Not published"}
-                    </span>
-                    <span className="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5">
-                      {row.balance ? BALANCE_SHORT[row.balance] : "Balance: Not published"}
-                    </span>
-                    <span className="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5 font-mono-num">
-                      {formatWeight(row.weightMin, row.weightMax)}
-                    </span>
-                    <span className="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5">
-                      {row.touch ? formatTouch(row.touch) : "Touch: Not published"}
-                    </span>
-                  </div>
-
-                  {row.changeChecks.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5 pt-0.5">
-                      {row.changeChecks.map((c) => (
-                        <span
-                          key={c.label}
-                          className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                            c.status === true
-                              ? "bg-[var(--emerald-soft)] text-[var(--emerald)]"
-                              : c.status === false
-                                ? "bg-[var(--rose-soft)] text-[var(--rose)]"
-                                : "bg-[var(--bg-subtle)] text-[var(--ink-muted)]"
-                          }`}
-                        >
-                          {c.status === true ? (
-                            <Check className="h-3 w-3" aria-hidden="true" />
-                          ) : c.status === false ? (
-                            <X className="h-3 w-3" aria-hidden="true" />
-                          ) : (
-                            <HelpCircle className="h-3 w-3" aria-hidden="true" />
-                          )}
-                          {c.label}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-3 sm:flex-col sm:items-end sm:border-t-0 sm:pt-0 shrink-0">
-                <FitDots fit={row.fit} />
-                <div className="text-right">
-                  <RacketPriceLinks offers={row.offers} />
-                </div>
-                <CompareButton
-                  entry={{
-                    id: row.id,
-                    brand: row.brand,
-                    model: row.model,
-                    year: row.year,
-                    photo: row.photo,
-                  }}
-                />
-              </div>
-            </article>
-          ))}
-        </div>
-      )}
-
-      {/* Pagination */}
       {totalPages > 1 && (
-        <nav aria-label="Ranked list pagination" className="flex items-center justify-center gap-2">
-          <button
-            type="button"
-            disabled={safePage <= 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] disabled:opacity-40 cursor-pointer"
-          >
-            <ChevronLeft className="h-4 w-4" />
-            Previous
+        <nav aria-label="Ranked list pagination" className={styles.nav}>
+          <button type="button" disabled={pending || page <= 1} onClick={() => paginate(page - 1)}>
+            <ChevronLeft size={16} aria-hidden /> Previous
           </button>
-          <span className="px-3 font-mono-num text-xs font-semibold text-[var(--ink-muted)]">
-            Page {safePage} of {totalPages}
-          </span>
-          <button
-            type="button"
-            disabled={safePage >= totalPages}
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] disabled:opacity-40 cursor-pointer"
-          >
-            Next
-            <ChevronRight className="h-4 w-4" />
+          <span>Page {page} of {totalPages}</span>
+          <button type="button" disabled={pending || page >= totalPages} onClick={() => paginate(page + 1)}>
+            Next <ChevronRight size={16} aria-hidden />
           </button>
         </nav>
       )}

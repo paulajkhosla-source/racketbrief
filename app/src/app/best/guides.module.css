@@ -1,0 +1,83 @@
+.wrap {
+  width: min(75rem, 100% - 2.5rem);
+  margin-inline: auto;
+  padding-top: 1.5rem;
+}
+.wrap section + section { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.wrap h2 {
+  font: 800 clamp(1.75rem, 4vw, 2.75rem)/1 var(--font-display-stack);
+  letter-spacing: -.035em;
+  margin-bottom: 1.125rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .875rem;
+}
+.guide, .brand {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: .4rem;
+  border-radius: 1rem;
+}
+.guide {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #b9dcff;
+  padding: clamp(.75rem, 2vw, 1.125rem);
+  color: #08162d;
+}
+.guide::before {
+  content: "";
+  position: absolute;
+  inset: -32% -6% 54% 9%;
+  border-left: 2px solid white;
+  border-bottom: 2px solid white;
+  transform: rotate(-25deg);
+  z-index: -1;
+  opacity: .6;
+}
+.grid li:nth-child(4n+2) .guide { background: #d5fb67; }
+.grid li:nth-child(4n+3) .guide { background: #ffc9aa; }
+.grid li:nth-child(4n) .guide { background: #d4c8ff; }
+.art { display: grid; place-items: center; height: clamp(5rem, 18vw, 7rem); }
+.art svg { height: 100%; width: 100%; min-height: 0; }
+.name {
+  font: 800 clamp(1.1rem, 3.6vw, 1.6rem)/1.05 var(--font-display-stack);
+  letter-spacing: -.035em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem;
+  overflow-wrap: anywhere;
+}
+.name svg { width: 1.125rem; height: 1.125rem; flex: none; }
+.stats { font-size: .8125rem; text-wrap: balance; font-weight: 500; }
+.pair:hover, .brand:hover .name, .guide:hover .name { text-decoration: underline; text-underline-offset: .15em; }
+.pair { display: grid; gap: .75rem; font: 800 1.25rem/1.1 var(--font-display-stack); }
+.duo, .product { background: #e5f1ff; border-radius: 1rem; overflow: clip; }
+:global(.dark) .duo, :global(.dark) .product { background: #263958; }
+.duo { display: flex; height: 10rem; padding: .5rem; }
+.duo img[data-cutout="true"], .product img[data-cutout="true"] {
+  filter: drop-shadow(.1rem .45rem .3rem #12294c36);
+  transform: rotate(11deg);
+}
+.duo > div:first-child img[data-cutout="true"] { transform: rotate(-11deg); }
+.product { aspect-ratio: 1.1; position: relative; margin-bottom: .5rem; }
+.product img { position: absolute; padding-block: .5rem; }
+@media (max-width: 23rem) {
+  .guide .name { font-size: 1rem; }
+  .guide .name svg { position: absolute; right: .5rem; top: .5rem; width: 1rem; }
+}
+@media (min-width: 44rem) {
+  .grid { gap: 1.25rem; grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (min-width: 64rem) {
+  .grid { grid-template-columns: repeat(4, minmax(0,1fr)); }
+  .grid:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(5, minmax(0,1fr)); }
+}
+@media (min-width: 64rem) and (max-width: 75rem) {
+  .name { font-size: 1.25rem; }
+}

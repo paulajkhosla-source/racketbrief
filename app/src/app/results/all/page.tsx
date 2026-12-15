@@ -5,13 +5,12 @@ import { summaryOffers } from "@/lib/affiliate";
 import {
   AXES,
   bestPrice,
-  decodeProfile,
   familyKey,
-  movesToward,
   rankAll,
   recommend,
   type Profile,
 } from "@engine/engine";
+import { evidencedChange, finderProfile } from "@/lib/resultEvidence";
 import { feel } from "@engine/feel";
 import { getCatalogue } from "@/lib/catalogue";
 import { getImageManifest } from "@/lib/images";
@@ -47,7 +46,7 @@ export default async function FullRankedResultsPage({
     else if (Array.isArray(v) && v[0]) qs.set(k, v[0]);
   }
 
-  const profile = decodeProfile(qs);
+  const profile = finderProfile(qs);
   const catalogue = getCatalogue();
   const imageManifest = getImageManifest();
   const result = recommend(catalogue.rackets, profile);
@@ -61,7 +60,21 @@ export default async function FullRankedResultsPage({
 
   const shortlistRoleById = new Map(result.picks.map((p) => [p.racket.id, p.role]));
 
-  const rows: RankedRow[] = allRanked.map(({ racket, score }, idx) => {
+  // Rank before filtering. Project only the current page so a phone does not
+  // download every product's image URLs, offers and evidence on every visit.
+  const query = qs.get("q") ?? "";
+  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const filtered = allRanked
+    .map((entry, i) => ({ ...entry, rank: i + 1 }))
+    .filter(({ racket: r }) => {
+      const label = `${r.brand} ${r.model} ${r.year ?? ""}`.toLowerCase();
+      return words.every((word) => label.includes(word));
+    });
+  const pageSize = 30;
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const page = Math.min(totalPages, Math.max(1, Math.floor(Number(qs.get("page"))) || 1));
+  const current = filtered.slice((page - 1) * pageSize, page * pageSize);
+  const rows: RankedRow[] = current.map(({ racket, score, rank }) => {
     const f = feel(racket);
     const bp = bestPrice(racket);
     const d = AXES.reduce((a, k) => a + Math.abs(result.target[k] - f[k]), 0) / AXES.length;
@@ -75,12 +88,12 @@ export default async function FullRankedResultsPage({
       liked && likedFeel && profile.change?.length
         ? profile.change.map((c) => ({
             label: CHANGE_LABEL[c],
-            status: movesToward(c, racket, f, liked, likedFeel),
+            status: evidencedChange(c, racket, f, liked, likedFeel),
           }))
         : [];
 
     return {
-      rank: idx + 1,
+      rank,
       id: racket.id,
       brand: racket.brand,
       model: racket.model,
@@ -107,6 +120,10 @@ export default async function FullRankedResultsPage({
       <RankedListView
         profile={profile}
         rows={rows}
+        query={query}
+        page={page}
+        totalPages={totalPages}
+        count={filtered.length}
         likedLabel={
           liked ? `${liked.brand} ${liked.model}${liked.year ? ` (${liked.year})` : ""}` : null
         }

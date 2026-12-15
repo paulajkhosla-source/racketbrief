@@ -1,6 +1,6 @@
 import { ExternalLink } from "lucide-react";
 import type { Racket } from "@engine/types";
-import { CONFIDENCE_LABEL, formatSpecValue, formatWeight } from "@/lib/format";
+import { CONFIDENCE_LABEL, formatSpecValue, formatWeight, weightLabel } from "@/lib/format";
 
 export type ConfidenceSpecs = {
   [K in "shape" | "balance" | "weightMin" | "weightMax" | "face" | "core" | "surface"]:
@@ -36,7 +36,7 @@ export default function ConfidencePanel({ specs: s, popId }: { specs: Confidence
       known: s.balance.value != null,
     },
     {
-      label: "Weight",
+      label: weightLabel(s.weightMin.value, s.weightMax.value),
       value: formatWeight(s.weightMin.value, s.weightMax.value),
       confidenceLabel: weightSpec.confidence
         ? CONFIDENCE_LABEL[weightSpec.confidence]

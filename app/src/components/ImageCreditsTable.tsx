@@ -1,14 +1,16 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, ExternalLink, Search, X } from "lucide-react";
 import { formatDateUk } from "@/lib/format";
+import styles from "./ImageCreditsTable.module.css";
 import { formatImageCredit } from "@/lib/photo";
+import { useNearby } from "./useNearby";
 
 export interface CreditTableRow {
-  racketId: string;
-  racketLabel: string;
+  id: string;
+  label: string;
   src400: string;
   cutout: boolean;
   credit: string;
@@ -19,7 +21,22 @@ export interface CreditTableRow {
 
 const PAGE_SIZE = 50;
 
-export function ImageCreditsTable({ rows }: { rows: CreditTableRow[] }) {
+function CreditPhoto({ row }: { row: CreditTableRow }) {
+  const frame = useRef<HTMLSpanElement>(null);
+  const nearby = useNearby(frame, 160);
+  const photo = (
+    // eslint-disable-next-line @next/next/no-img-element -- Use the existing manifest thumbnail.
+    <img width={80} height={80} alt="" fetchPriority="low"
+      src={row.src400} data-cutout={row.cutout} decoding="async" />
+  );
+  return (
+    <span ref={frame} className={styles.thumbnail}>
+      {nearby ? photo : <noscript>{photo}</noscript>}
+    </span>
+  );
+}
+
+export function ImageCreditsTable({ rows, balls = false }: { rows: CreditTableRow[]; balls?: boolean }) {
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(1);
 
@@ -28,7 +45,7 @@ export function ImageCreditsTable({ rows }: { rows: CreditTableRow[] }) {
     if (!q) return rows;
     const tokens = q.split(/\s+/).filter(Boolean);
     return rows.filter((r) => {
-      const hay = `${r.racketLabel} ${r.credit} ${r.sourceName} ${r.racketId}`.toLowerCase();
+      const hay = `${r.label} ${r.credit} ${r.sourceName} ${r.id}`.toLowerCase();
       return tokens.every((t) => hay.includes(t));
     });
   }, [query, rows]);
@@ -55,9 +72,9 @@ export function ImageCreditsTable({ rows }: { rows: CreditTableRow[] }) {
               setQuery(e.target.value);
               setPage(1);
             }}
-            placeholder="Search by racket, brand or shop..."
-            aria-label="Filter image credits"
-            className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] py-2 pl-10 pr-8 text-xs text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--accent)] focus:outline-none"
+            placeholder={balls ? "Ball, brand or shop" : "Racket, brand or shop"}
+            aria-label={balls ? "Filter ball image credits" : "Filter image credits"}
+            className="min-h-12 w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] py-2 pl-10 pr-8 text-base text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--accent)] focus:outline-none"
           />
           {query && (
             <button
@@ -66,7 +83,7 @@ export function ImageCreditsTable({ rows }: { rows: CreditTableRow[] }) {
                 setQuery("");
                 setPage(1);
               }}
-              aria-label="Clear filter"
+              aria-label={balls ? "Clear ball filter" : "Clear filter"}
               className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-1 text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)] cursor-pointer"
             >
               <X className="h-3.5 w-3.5" />
@@ -74,8 +91,8 @@ export function ImageCreditsTable({ rows }: { rows: CreditTableRow[] }) {
           )}
         </div>
 
-        <span className="font-mono-num text-xs text-[var(--ink-muted)]">
-          Showing {filtered.length} of {rows.length} {rows.length === 1 ? "image" : "images"}
+        <span role="status" className="font-mono-num text-xs text-[var(--ink-muted)]">
+          {filtered.length ? (safePage - 1) * PAGE_SIZE + 1 : 0}–{Math.min(safePage * PAGE_SIZE, filtered.length)} of {filtered.length} images
         </span>
       </div>
 
@@ -86,90 +103,56 @@ export function ImageCreditsTable({ rows }: { rows: CreditTableRow[] }) {
             : "No image credits match that search."}
         </div>
       ) : (
-        <div className="overflow-x-auto rounded-3xl rb-card">
-          <table className="w-full min-w-[600px] border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-[var(--border)] bg-[var(--bg-subtle)]/55 text-xs uppercase tracking-[0.1em] text-[var(--ink-faint)]">
-                <th className="px-4 py-3 font-semibold">Racket</th>
-                <th className="px-4 py-3 font-semibold">Credit</th>
-                <th className="px-4 py-3 font-semibold">Source page</th>
-                <th className="px-4 py-3 font-semibold">Fetched</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[var(--border)] text-xs sm:text-sm">
-              {pageRows.map((row) => (
-                <tr key={row.racketId}>
-                  <td className="px-4 py-3">
-                    <Link
-                      href={`/rackets/${row.racketId}`}
-                      className="flex items-center gap-3 font-semibold text-[var(--ink)] hover:text-[var(--accent)]"
-                    >
-                      <span
-                        className={`inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[var(--border)] p-1 ${
-                          row.cutout ? "bg-[#f2efe7] dark:bg-[#0d1930]" : "bg-[#f4f3ef]"
-                        }`}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={row.src400}
-                          alt={row.racketLabel}
-                          width={44}
-                          height={44}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-contain"
-                        />
-                      </span>
-                      <span className="truncate">{row.racketLabel}</span>
+        <table className={styles.credits} data-testid={balls ? "ball-credits" : "racket-credits"}>
+          <thead>
+            <tr><th>{balls ? "Ball" : "Racket"}</th><th>Credit and source</th><th>Fetched</th></tr>
+          </thead>
+          <tbody>
+            {pageRows.map((row) => {
+              const credit = formatImageCredit(row.credit);
+              const label = row.sourceName && !credit.includes(row.sourceName) ? `${credit} · ${row.sourceName}` : credit;
+              return (
+                <tr key={row.id}>
+                  <td>
+                    <Link prefetch={false} href={`/${balls ? "balls" : "rackets"}/${row.id}`}>
+                      <CreditPhoto row={row} />
+                      {row.label}
                     </Link>
                   </td>
-                  <td className="px-4 py-3 text-[var(--ink-muted)]">
-                    {formatImageCredit(row.credit)}
-                  </td>
-                  <td className="px-4 py-3">
+                  <td>
                     {row.page ? (
-                      <a
-                        href={row.page}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 font-medium text-[var(--accent)] hover:underline"
-                      >
-                        {row.sourceName}
-                        <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <a href={row.page} target="_blank" rel="noopener noreferrer">
+                        {label}<ExternalLink size={13} aria-hidden />
                       </a>
-                    ) : (
-                      <span className="text-[var(--ink-faint)]">{row.sourceName}</span>
-                    )}
+                    ) : label}
                   </td>
-                  <td className="px-4 py-3 font-mono-num text-xs text-[var(--ink-muted)]">
-                    {row.fetched ? formatDateUk(row.fetched) : "—"}
-                  </td>
+                  <td>{row.fetched ? formatDateUk(row.fetched) : "—"}</td>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              );
+            })}
+          </tbody>
+        </table>
       )}
 
       {totalPages > 1 && (
-        <nav aria-label="Image credits pagination" className="flex items-center justify-center gap-2">
+        <nav aria-label={balls ? "Ball credits pagination" : "Image credits pagination"} className="flex items-center justify-center gap-2">
           <button
             type="button"
             disabled={safePage <= 1}
             onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] disabled:opacity-40 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2 py-3 text-xs sm:px-3.5 font-semibold text-[var(--ink)] disabled:cursor-default disabled:text-[var(--ink-muted)] cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
             Previous
           </button>
-          <span className="px-3 font-mono-num text-xs font-semibold text-[var(--ink-muted)]">
+          <span className="px-1 font-mono-num text-xs font-semibold text-[var(--ink-muted)]">
             Page {safePage} of {totalPages}
           </span>
           <button
             type="button"
             disabled={safePage >= totalPages}
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-3.5 py-2 text-xs font-semibold text-[var(--ink)] disabled:opacity-40 cursor-pointer"
+            className="inline-flex items-center gap-1 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] px-2 py-3 text-xs sm:px-3.5 font-semibold text-[var(--ink)] disabled:cursor-default disabled:text-[var(--ink-muted)] cursor-pointer"
           >
             Next
             <ChevronRight className="h-4 w-4" />

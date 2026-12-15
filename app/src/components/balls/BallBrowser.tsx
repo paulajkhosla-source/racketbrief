@@ -4,9 +4,8 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { Scale, Search } from "lucide-react";
 import type { BallRow } from "@/lib/ballView";
-import { BallPriceLinks } from "./BallPriceLinks";
-import { BallPhoto } from "./BallPhoto";
-import { ScoreChip } from "./ScoreChip";
+import { BallCard } from "./BallCard";
+import styles from "./balls.module.css";
 import { PriceDisclosure } from "@/components/RetailerLink";
 
 type Sort = "speed" | "price" | "longevity" | "name";
@@ -57,18 +56,18 @@ export function BallBrowser({ rows, brands, approvals }: { rows: BallRow[]; bran
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-end gap-2.5 rounded-2xl rb-card p-4" role="group" aria-label="Filter and sort balls">
-        <label className="relative min-w-[200px] flex-1">
+      <div className={styles.filters} role="group" aria-label="Filter and sort balls">
+        <label className="relative col-span-2">
           <span className="sr-only">Search balls</span>
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--ink-faint)]" aria-hidden="true" />
-          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search brand or model" aria-label="Search balls"
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Brand or model" aria-label="Search balls"
             className="w-full rounded-xl border border-[var(--border-strong)] bg-[var(--bg-elevated)] py-2 pl-9 pr-3 text-xs text-[var(--ink)]" />
         </label>
         <label className="flex flex-col gap-1 text-[11px] font-semibold text-[var(--ink-muted)]">Sort
           <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className={select}>
-            <option value="speed">Fastest first</option>
-            <option value="price">Cheapest per ball</option>
-            <option value="longevity">Longest-lasting (tested first)</option>
+            <option value="speed">Fastest</option>
+            <option value="price">Per ball ↑</option>
+            <option value="longevity">Longevity</option>
             <option value="name">Name A–Z</option>
           </select>
         </label>
@@ -91,20 +90,19 @@ export function BallBrowser({ rows, brands, approvals }: { rows: BallRow[]; bran
         </label>
         <label className="flex flex-col gap-1 text-[11px] font-semibold text-[var(--ink-muted)]">Brand
           <select aria-label="Brand" value={brand} onChange={(e) => setBrand(e.target.value)} className={select}>
-            <option value="any">All brands</option>
+            <option value="any">Any</option>
             {brands.map((b) => <option key={b} value={b}>{b}</option>)}
           </select>
         </label>
-        <label className="inline-flex items-center gap-2 py-2 text-xs font-medium text-[var(--ink)]">
-          <input type="checkbox" checked={ukOnly} onChange={(e) => setUkOnly(e.target.checked)} /> In UK stock only
+        <label className="col-span-2 inline-flex min-h-11 items-center gap-2 py-2 text-sm font-medium">
+          <input type="checkbox" className="size-5" checked={ukOnly} onChange={(e) => setUkOnly(e.target.checked)} /> In UK stock only
         </label>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-[var(--ink-muted)]" data-testid="ball-count">
+      <div className={styles.status}>
+        <p className="text-sm font-semibold" data-testid="ball-count" role="status">
           {shown.length} of {rows.length} balls
         </p>
-        <PriceDisclosure prices={shown.flatMap((r) => r.offers)} />
         {picked.length > 0 && (
           <Link href={`/balls/compare?ids=${encodeURIComponent(picked.join(","))}`} data-testid="ball-compare-link"
             className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--volt)] px-4 py-2 text-sm font-bold text-[var(--volt-ink)] hover:bg-[var(--volt-hover)]">
@@ -113,37 +111,16 @@ export function BallBrowser({ rows, brands, approvals }: { rows: BallRow[]; bran
         )}
       </div>
 
-      <ul className="grid gap-3 md:grid-cols-2" aria-label="Padel balls">
-        {shown.map((r) => (
-          <li key={r.id} data-testid="ball-row" className="flex gap-3.5 rounded-2xl rb-card p-4">
-            <Link href={`/balls/${r.id}`} className="shrink-0" aria-label={`${r.name} details`}>
-              <BallPhoto src={r.photo} alt={r.name} cutout={r.photoCutout} className="h-20 w-20" />
-            </Link>
-            <div className="min-w-0 flex-1 space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--ink-faint)]">{r.brand}</span>
-              <Link href={`/balls/${r.id}`} className="block truncate font-display text-lg font-extrabold text-[var(--ink)] hover:text-[var(--accent)]">
-                {r.model}
-              </Link>
-              <div className="flex flex-wrap gap-1.5">
-                <ScoreChip name="Speed" score={r.speed} testId="speed-chip" />
-                <ScoreChip name="Longevity" score={r.longevity} testId="longevity-chip" />
-              </div>
-              <div className="flex flex-wrap gap-1.5 text-[11px] text-[var(--ink-muted)]">
-                <span className="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5">{r.type ? (r.type === "pressurised" ? "Pressurised" : "Pressureless") : "Type: Not stated"}</span>
-                <span className="rounded-full bg-[var(--bg-subtle)] px-2 py-0.5">{r.approvals.length ? r.approvals.join(", ") : "Approvals: Not stated"}</span>
-              </div>
-              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <div>
-                  <BallPriceLinks offers={r.offers} />
-                </div>
-                <label className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--ink-muted)]">
-                  <input type="checkbox" checked={picked.includes(r.id)} onChange={() => toggle(r.id)} aria-label={`Compare ${r.name}`}
-                    disabled={!picked.includes(r.id) && picked.length >= MAX_COMPARE} />
-                  Compare
-                </label>
-              </div>
-            </div>
-          </li>
+      <PriceDisclosure prices={shown.flatMap((r) => r.offers)} />
+      <ul className={styles.grid} aria-label="Padel balls">
+        {shown.map((r, i) => (
+          <BallCard key={r.id} row={r} priority={i === 0}>
+            <label className={styles.pick}>
+              <input type="checkbox" checked={picked.includes(r.id)} onChange={() => toggle(r.id)} aria-label={`Compare ${r.name}`}
+                disabled={!picked.includes(r.id) && picked.length >= MAX_COMPARE} />
+              Compare
+            </label>
+          </BallCard>
         ))}
       </ul>
       {shown.length === 0 && <p className="text-sm text-[var(--ink-muted)]">No balls match these filters.</p>}

@@ -2,7 +2,8 @@ import React from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/site";
-import { decodeProfile, type Path } from "@engine/engine";
+import type { Path } from "@engine/engine";
+import { finderProfile } from "@/lib/resultEvidence";
 import { getSlimCatalogue } from "@/lib/catalogue";
 import { quizCatalogue } from "@/lib/slim";
 import { QuizFlow } from "@/components/QuizFlow";
@@ -58,12 +59,15 @@ export default async function FindPathPage({
   }
   qs.set("path", path);
 
-  const initialProfile = decodeProfile(qs);
+  const initialProfile = finderProfile(qs);
+  // The decoder treats an omitted price as no cap. On a fresh quiz
+  // no choice has been made yet, so leave all four answers unpressed.
+  if (!qs.has("budgetMax") && !sp.path) delete initialProfile.budgetMax;
   const slim = getSlimCatalogue();
 
   return (
     <div className="court-mesh min-h-[calc(100dvh-4rem)]">
-      <QuizFlow {...quizCatalogue(initialProfile.path, slim.items)} initialProfile={initialProfile} />
+      <QuizFlow key={qs.toString()} {...quizCatalogue(initialProfile.path, slim.items)} initialProfile={initialProfile} />
     </div>
   );
 }
