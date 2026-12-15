@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
+import { portraitFilm, wideFilm, wideQuery } from "./filmSources";
 
 type Connection = EventTarget & { saveData?: boolean; effectiveType?: string };
-type Props = { wideQuery: string; mobileAutoplay: boolean };
+type Props = { mobileAutoplay: boolean };
 
-export function FilmPlayback({ wideQuery, mobileAutoplay }: Props) {
+export function FilmPlayback({ mobileAutoplay }: Props) {
   const ref = useRef<HTMLVideoElement>(null);
   const toggle = useRef<() => void>(undefined);
   const [enabled, setEnabled] = useState(false);
@@ -18,10 +19,10 @@ export function FilmPlayback({ wideQuery, mobileAutoplay }: Props) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const wide = matchMedia(wideQuery);
     const connection = (navigator as Navigator & { connection?: Connection }).connection;
-    const mp4 = 'video/mp4; codecs="avc1.64001f"';
-    let format = video.canPlayType('video/webm; codecs="vp9"') ? "webm" :
-      video.canPlayType(mp4) ? "mp4" : null;
-    if (!format || !window.IntersectionObserver) return;
+    if (!window.IntersectionObserver) return;
+
+    const fallback = video.canPlayType('video/mp4; codecs="avc1.64001f"') ? "mp4" : null;
+    let format: "webm" | "mp4" | null = null;
 
     let visibleRatio = 0;
     let ready = false;
@@ -50,7 +51,7 @@ export function FilmPlayback({ wideQuery, mobileAutoplay }: Props) {
     function mediaFailed() {
       if (!video.hasAttribute("src")) return;
       // Only a media failure changes encode. The next request still requires Play.
-      format = format === "webm" && video.canPlayType(mp4) ? "mp4" : null;
+      format = format === "webm" ? fallback : null;
       refused();
       if (!format) setEnabled(false);
     }
@@ -72,7 +73,7 @@ export function FilmPlayback({ wideQuery, mobileAutoplay }: Props) {
       if (!video.paused) return;
       if (!video.hasAttribute("src")) {
         video.muted = true;
-        video.src = `/films/light-${wide.matches ? "w" : "p"}-v1.${format}`;
+        video.src = `${wide.matches ? wideFilm : portraitFilm}.${format}`;
       }
       const attempt = ++generation;
       video.play().catch(() => {
@@ -84,6 +85,9 @@ export function FilmPlayback({ wideQuery, mobileAutoplay }: Props) {
 
     // Wait for the selected poster to decode and paint, including after a crop change.
     function prepare() {
+      // AV1 Main, 8-bit. The phone and wide encodes use levels 3.0 and 3.1.
+      const av1 = wide.matches ? "av01.0.05M.08" : "av01.0.04M.08";
+      format = video.canPlayType(`video/webm; codecs="${av1}"`) ? "webm" : fallback;
       ready = false;
       sync();
       const current = ++generation;
@@ -114,7 +118,9 @@ export function FilmPlayback({ wideQuery, mobileAutoplay }: Props) {
       visibleRatio = entry.intersectionRatio;
       if (ready) sync();
     }, { threshold: [0, 0.5] });
-    observer.observe(video);
+    // The poster spans the full composition. The video is clipped to the
+    // action, which would skew the 50% visibility threshold on each crop.
+    observer.observe(poster);
     function update() {
       if (ready) sync();
     }
@@ -142,7 +148,7 @@ export function FilmPlayback({ wideQuery, mobileAutoplay }: Props) {
       video.removeEventListener("error", mediaFailed);
       detach();
     };
-  }, [mobileAutoplay, wideQuery]);
+  }, [mobileAutoplay]);
 
   return (
     <>
@@ -163,11 +169,13 @@ export function FilmPlayback({ wideQuery, mobileAutoplay }: Props) {
       {enabled && (
         <button
           type="button"
-          className="no-print absolute top-4 left-4 z-10 flex min-h-11 w-24 cursor-pointer items-center gap-2 rounded-full border border-white/40 bg-[#050e1d]/85 px-4 text-xs font-bold text-white hover:bg-[#050e1d] motion-reduce:hidden md:top-auto md:right-6 md:bottom-6 md:left-auto"
+          className="no-print absolute top-4 left-4 z-10 flex min-h-11 w-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-white/40 bg-[#050e1d]/85 text-xs font-bold text-white hover:bg-[#050e1d] motion-reduce:hidden md:top-auto md:right-6 md:bottom-6 md:left-auto md:w-24"
           onClick={() => toggle.current?.()}
         >
           {playing ? <Pause size={15} fill="currentColor" aria-hidden="true" /> : <Play size={15} fill="currentColor" aria-hidden="true" />}
-          <span>{playing ? "Pause" : "Play"} <span className="sr-only">film</span></span>
+          <span className="sr-only md:not-sr-only md:min-w-9 md:text-left">
+            {playing ? "Pause" : "Play"} <span className="sr-only">film</span>
+          </span>
         </button>
       )}
     </>

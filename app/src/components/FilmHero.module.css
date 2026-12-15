@@ -26,6 +26,11 @@
   z-index: -1;
 }
 
+/* The poster owns the still backdrop behind the copy. Paint video only
+   over the moving part so it can't replace the full poster as LCP when
+   the browser rounds fractional image and video dimensions differently. */
+.media video { clip-path: inset(0 0 38%); }
+
 .copy {
   padding: 0 5.2% 1.75rem;
   margin-top: 61%;
@@ -80,20 +85,28 @@
   }
   .media {
     position: absolute;
-    inset: 0 auto 0 15%;
-    width: 87%;
+    inset: 0 auto 0 19%;
+    width: 82%;
     aspect-ratio: auto;
     height: 100%;
-    mask-image: linear-gradient(to right,transparent,black 22% 94%,transparent);
+    mask-image: linear-gradient(to right,transparent,black 22% 96%,transparent);
   }
-  .media img, .media video { object-fit: cover; object-position: 60% 37%; }
-  .media button { right: 10%; }
+  .media img, .media video { object-fit: cover; object-position: 90% 40%; }
+  .media video { clip-path: inset(0 0 0 23%); }
+  .media button { right: 6%; }
   .copy {
     margin: 0;
     padding: 3.25rem 0 3.75rem max(1.25rem, (100% - 75rem) / 2);
     width: 58%;
   }
-  .copy h1 { font-size: clamp(3.875rem, 7.4vw, 6.1rem); }
+  .copy h1 { font-size: clamp(3.5rem, 7.4vw, 6.1rem); }
   .actions { margin-top: 2rem; }
   .actions a { min-height: 3.5rem; gap: .625rem; }
+}
+
+/* Leave room for the handle as the face turns towards the ball. */
+@media (min-width: 48rem) and (max-width: 55.99rem) {
+  .actions { column-gap: 1rem; font-size: .875rem; }
+  .actions a { gap: .4rem; }
+  .primary { padding-inline: 1rem; }
 }

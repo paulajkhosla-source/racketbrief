@@ -27,19 +27,35 @@ async function scroll(page: Page, top: boolean) {
 
 test("one crop autoplays silently and a keyboard pause survives scrolling away and back", async ({ page, isMobile }) => {
   const { hero, posters, videos, video, play, pause } = film(page);
+  await page.addInitScript(() => {
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries() as LargestContentfulPaint[]) {
+        performance.mark("home-lcp", { detail: entry.url });
+      }
+    }).observe({ type: "largest-contentful-paint", buffered: true });
+  });
   await page.goto("/");
+  await expect(hero.getByText("Welcome to RacketBrief")).toBeVisible();
   await expect(pause).toBeVisible();
+  await expect(video).toHaveJSProperty("preload", "none");
   await expect(video).toHaveJSProperty("muted", true);
   await expect(video).toHaveJSProperty("playsInline", true);
   await expect(video).toHaveJSProperty("loop", true);
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
-  const prefix = isMobile ? "/films/light-p-v1" : "/films/light-w-v1";
+  await expect(video).toHaveJSProperty("videoWidth", isMobile ? 640 : 1280);
+  await expect(video).toHaveJSProperty("videoHeight", isMobile ? 800 : 720);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.duration)).toBeCloseTo(5, 2);
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0.35);
+  const prefix = isMobile ? "/films/welcome-p-v2" : "/films/welcome-w-v2";
+  // The first video frame can be a later LCP candidate, even if it was
+  // fetched after the image was painted. Check before the first interaction.
+  const lcp = await page.evaluate(() => (performance.getEntriesByName("home-lcp").at(-1) as PerformanceMark)?.detail);
+  expect(lcp).toBe(new URL(prefix + ".avif", page.url()).href);
   const hints = page.locator('head link[rel="preload"][as="image"][type="image/avif"][fetchpriority="high"]');
   expect(await hints.evaluateAll((links: HTMLLinkElement[]) =>
     links.filter((link) => matchMedia(link.media).matches).map((link) => new URL(link.href).pathname)
   )).toEqual([prefix + ".avif"]);
   expect(posters).toEqual([prefix + ".avif"]);
-  expect([...videos]).toEqual([expect.stringMatching(new RegExp(prefix + "\\.(webm|mp4)$"))]);
+  expect([...videos]).toEqual([prefix + ".webm"]);
 
   await pause.press("Space");
   await expect(play).toBeVisible();
@@ -89,20 +105,21 @@ for (const saveData of [true, false]) {
 }
 
 test("a finder anchor skips the film until it comes into view, then leaving pauses it", async ({ page }) => {
-  const { videos, pause, play, video } = film(page);
+  const { videos, pause, play, video, poster } = film(page);
   await page.goto("/#find-options", { waitUntil: "networkidle" });
   await expect(page.locator("#ways-in-heading")).toBeInViewport();
   expect(videos.size).toBe(0);
-  const show = (fraction: number) => video.evaluate((el, fraction) => {
+  const show = (fraction: number) => poster.evaluate((el, fraction) => {
     const box = el.getBoundingClientRect();
     window.scrollBy({ top: box.bottom - box.height * fraction, behavior: "instant" });
   }, fraction);
   await show(0.48);
-  await expect(video).toBeInViewport({ ratio: 0.47 });
-  await expect(video).not.toBeInViewport({ ratio: 0.5 });
+  await expect(poster).toBeInViewport({ ratio: 0.47 });
+  await expect(poster).not.toBeInViewport({ ratio: 0.5 });
   await expect(play).toBeHidden();
   expect(videos.size).toBe(0);
   await show(0.52);
+  await expect(poster).toBeInViewport({ ratio: 0.5 });
   await expect(pause).toBeVisible();
   await scroll(page, true);
   await expect(pause).toBeVisible();
@@ -131,11 +148,11 @@ test("a refused autoplay keeps the poster and allows a retry", async ({ page }) 
   await expect(video).toHaveJSProperty("src", original);
 });
 
-test("the supported MP4 waits for poster paint, load and idle when VP9 is unavailable", async ({ page }) => {
+test("a browser with VP9 but no AV1 waits for poster paint, load and idle before MP4", async ({ page }) => {
   await page.addInitScript(() => {
     const supports = HTMLVideoElement.prototype.canPlayType;
     HTMLVideoElement.prototype.canPlayType = function (type) {
-      return type.includes("webm") ? "" : supports.call(this, type);
+      return type.includes("av01") ? "" : supports.call(this, type);
     };
     const idle = window.requestIdleCallback.bind(window);
     window.requestIdleCallback = (callback, options) => idle((deadline) => {
@@ -155,10 +172,11 @@ test("the supported MP4 waits for poster paint, load and idle when VP9 is unavai
       }
     }).observe({ type: "largest-contentful-paint", buffered: true });
   });
-  const { videos, pause } = film(page);
+  const { videos, pause, video } = film(page);
   await page.goto("/");
   await expect(pause).toBeVisible();
   expect([...videos]).toEqual([expect.stringMatching(/\.mp4$/)]);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.duration)).toBeCloseTo(5, 2);
   await page.waitForFunction(() => performance.getEntriesByName("poster-painted").length);
   const ordered = await page.evaluate(() => {
     const paint = performance.getEntriesByName("poster-painted")[0].startTime;
@@ -168,6 +186,31 @@ test("the supported MP4 waits for poster paint, load and idle when VP9 is unavai
       startTime >= Math.max(paint, load) && startTime <= play);
   });
   expect(ordered).toBe(true);
+});
+
+test("the poster stands alone when neither AV1 nor H.264 is supported", async ({ page }) => {
+  await page.addInitScript(() => {
+    HTMLVideoElement.prototype.canPlayType = (type) => type.includes("vp9") ? "probably" : "";
+  });
+  const { videos, posters, video, poster, hero } = film(page);
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(poster).toBeVisible();
+  await expect(video).not.toHaveAttribute("src");
+  await expect(hero.getByRole("button")).toHaveCount(0);
+  expect(posters).toHaveLength(1);
+  expect(videos.size).toBe(0);
+});
+
+test("crossing the crop breakpoint keeps poster and film paired", async ({ page, isMobile }) => {
+  const { videos, posters, video, pause } = film(page);
+  await page.goto("/");
+  await expect(pause).toBeVisible();
+  await page.setViewportSize({ width: isMobile ? 1024 : 390, height: 844 });
+  const next = isMobile ? "/films/welcome-w-v2" : "/films/welcome-p-v2";
+  await expect(video).toHaveAttribute("src", next + ".webm");
+  await expect(pause).toBeVisible();
+  expect(posters.at(-1)).toBe(next + ".avif");
+  expect(videos.size).toBe(2);
 });
 
 test("hidden tabs defer and pause playback without moving the finder or cancelling a manual pause", async ({ page }) => {

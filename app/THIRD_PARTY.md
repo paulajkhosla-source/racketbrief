@@ -12,10 +12,10 @@ and are distributed under the [SIL Open Font License 1.1](src/app/fonts/OFL.txt)
 
 ## Homepage film
 
-The silent loop and its posters use RacketBrief’s own teardrop diagram cropped
-from the shapes screen recording, with original court, ball and lighting
-graphics. No external footage, stock assets, music or product photos are used
-in the film. See the [render notes](../tools/film/README.md).
+The five-second Floodlights welcome loop and its posters use RacketBrief’s
+own [teardrop diagram](src/components/RacketVisual.tsx) with original court,
+ball, surface and lighting graphics. The film contains no third-party footage,
+product photos, brand marks or audio. See the [render and playback notes](../tools/film/README.md).
 
 ## Accessibility tests
 
