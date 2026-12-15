@@ -67,7 +67,7 @@ export default async function FindPathPage({
 
   return (
     <div className="court-mesh min-h-[calc(100dvh-4rem)]">
-      <QuizFlow key={qs.toString()} {...quizCatalogue(initialProfile.path, slim.items)} initialProfile={initialProfile} />
+      <QuizFlow key={qs.toString()} {...quizCatalogue(initialProfile, slim.items)} initialProfile={initialProfile} />
     </div>
   );
 }

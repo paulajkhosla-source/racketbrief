@@ -19,6 +19,11 @@ export function ScaleValue({ score }: { score: number | null }) {
 
 type Spec = keyof Racket["specs"];
 
+// Reuse these elements so the server can reference the same SVG in each
+// disclosure in the React payload.
+const expandIcon = <ChevronDown size={14} aria-hidden />;
+const sourceIcon = <ExternalLink size={11} aria-hidden />;
+
 // Inline disclosure keeps every source reachable even in the rightmost column
 // of the scrolling comparison. A disagreement is marked before opening it.
 export function PublishedValue({ spec, specs }: { spec: Spec; specs: Racket["specs"] }) {
@@ -30,7 +35,7 @@ export function PublishedValue({ spec, specs }: { spec: Spec; specs: Racket["spe
     <details className={styles.source}>
       <summary>
         {value}
-        <ChevronDown size={14} aria-hidden />
+        {expandIcon}
         {!!field.conflict?.length && (
           <span className={styles.warning}><AlertTriangle size={13} aria-hidden /> Sources disagree</span>
         )}
@@ -38,7 +43,7 @@ export function PublishedValue({ spec, specs }: { spec: Spec; specs: Racket["spe
       <div>
         {field.url ? (
           <a href={field.url} target="_blank" rel="noopener noreferrer">
-            {field.source ?? "Source"} <ExternalLink size={11} aria-hidden />
+            {field.source ?? "Source"} {sourceIcon}
           </a>
         ) : field.source}
         {field.checked && <span className="block">{formatDateUk(field.checked)}</span>}
@@ -48,7 +53,7 @@ export function PublishedValue({ spec, specs }: { spec: Spec; specs: Racket["spe
         <div key={i}>
           <strong className="block">{formatSpecValue(spec, other.value)}</strong>
           <a href={other.url} target="_blank" rel="noopener noreferrer">
-            {other.source} <ExternalLink size={11} aria-hidden />
+            {other.source} {sourceIcon}
           </a>
         </div>
       ))}

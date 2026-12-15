@@ -37,10 +37,11 @@ export interface SlimRacket extends CompareEntry {
 }
 
 export type PickerRacket = CompareEntry & Pick<SlimRacket, "bestPriceGbp" | "ukInStock">;
-export type CatalogueRacket = Omit<SlimRacket, "confidence" | "anyGbp">;
-type CountRacket = Pick<SlimRacket,
-  "id" | "audience" | "shape" | "balance" | "level" | "touch" | "bestPriceGbp" | "anyGbp"
->;
+export type CatalogueRacket = Omit<SlimRacket, "confidence" | "anyGbp" | "photo"> & {
+  photo: SlimRacket["photo"] | "standard-cutout";
+};
+type CountRacket = Pick<SlimRacket, "audience" | "touch" | "bestPriceGbp" | "anyGbp">
+  & Partial<Pick<SlimRacket, "id" | "shape" | "balance" | "level">>;
 export type QuizCatalogue =
   | { path: "like"; slimItems: (CountRacket & PickerRacket)[] }
   | { path: Exclude<Path, "like">; slimItems: CountRacket[] };
@@ -50,19 +51,43 @@ export function toPickerRacket({ id, brand, model, year, photo, bestPriceGbp, uk
   return { id, brand, model, year, photo, bestPriceGbp, ukInStock };
 }
 
-export function toCatalogueRacket({ confidence, anyGbp, ...item }: SlimRacket): CatalogueRacket {
-  return item;
+function standardCutout(id: string) {
+  return { src400: `/racket-images/${id}-400.webp`, src800: `/racket-images/${id}-800.webp`, cutout: true };
 }
 
-function toCountRacket({ id, audience, shape, balance, level, touch, bestPriceGbp, anyGbp }: SlimRacket): CountRacket {
-  return { id, audience, shape, balance, level, touch, bestPriceGbp, anyGbp };
+export function toCatalogueRacket({ confidence, anyGbp, photo, ...item }: SlimRacket): CatalogueRacket {
+  // Avoid repeating every slug twice in the grid payload. Only abbreviate an
+  // exact manifest match. Missing photos, single sizes and overrides pass through.
+  const standard = standardCutout(item.id);
+  const matches = photo?.cutout && photo.src400 === standard.src400 && photo.src800 === standard.src800;
+  return { ...item, photo: matches ? "standard-cutout" : photo };
 }
 
-export function quizCatalogue(path: Path, items: SlimRacket[]): QuizCatalogue {
+export function cataloguePhoto({ id, photo }: CatalogueRacket): SlimRacket["photo"] {
+  return photo === "standard-cutout" ? standardCutout(id) : photo;
+}
+
+export function quizCatalogue({ path, likedId }: Profile, items: SlimRacket[]): QuizCatalogue {
   if (path === "like") {
-    return { path, slimItems: items.map((r) => ({ ...toCountRacket(r), ...toPickerRacket(r) })) };
+    const slimItems = items.map((r) => ({
+      ...toPickerRacket(r), audience: r.audience, shape: r.shape, balance: r.balance,
+      level: r.level, touch: r.touch, anyGbp: r.anyGbp,
+    }));
+    return { path, slimItems };
   }
-  return { path, slimItems: items.map(toCountRacket) };
+  // These paths only count matches. Send just the values that can trigger an
+  // exclusion below, including the one ID a shared URL may have preselected.
+  const slimItems = items.map((r) => {
+    const row: CountRacket = {
+      audience: r.audience, touch: r.touch, bestPriceGbp: r.bestPriceGbp, anyGbp: r.anyGbp,
+    };
+    if (r.shape === "diamond") row.shape = r.shape;
+    if (r.balance === "high") row.balance = r.balance;
+    if (r.level === "pro") row.level = r.level;
+    if (r.id === likedId) row.id = r.id;
+    return row;
+  });
+  return { path, slimItems };
 }
 
 function levelOf(p: Profile): "beginner" | "intermediate" | "advanced" {

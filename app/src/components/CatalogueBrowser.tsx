@@ -24,7 +24,7 @@ import type {
   Shape,
   Surface,
 } from "@engine/types";
-import type { CatalogueRacket } from "@/lib/slim";
+import { cataloguePhoto, type CatalogueRacket } from "@/lib/slim";
 import {
   AUDIENCE_LABEL,
   BALANCE_LABEL,
@@ -816,7 +816,8 @@ function FilterSelect({
   );
 }
 
-function CatalogueCard({ item: r, priority }: { item: CatalogueRacket; priority: boolean }) {
+function CatalogueCard({ item, priority }: { item: CatalogueRacket; priority: boolean }) {
+  const r = { ...item, photo: cataloguePhoto(item) };
   const singleBound = (r.weightMin == null) !== (r.weightMax == null);
   const label = singleBound ? `${weightLabel(r.weightMin, r.weightMax)} ` : "";
   const weight = r.weightMin == null && r.weightMax == null ? null : label + formatWeight(r.weightMin, r.weightMax);

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { preload } from "react-dom";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -49,8 +48,6 @@ export function ResultsView({ profile, result, rankedCount, liked, generatedAt }
   generatedAt: string;
 }) {
   const router = useRouter();
-  const leadPhoto = result.picks[0]?.entry.photo;
-  if (leadPhoto) preload(leadPhoto.src400, { as: "image", media: "(max-width: 28rem)", fetchPriority: "high" });
   // A phone can request all four native lazy images during the first paint.
   // Reserve their frames and let the lead photo finish first.
   const [showAlternatives, setShowAlternatives] = useState(false);

@@ -3,9 +3,15 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Racket } from "../../engine/types";
 
-test("the detail photo enlarges by keyboard and returns focus on Escape", async ({ page }) => {
+test("the detail photo enlarges by keyboard and returns focus on Escape", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  const images: string[] = [];
+  page.on("request", (request) => {
+    const { pathname } = new URL(request.url());
+    if (pathname.startsWith("/racket-images/nox-at10-genius-18k-alum-2026-")) images.push(pathname);
+  });
   await page.goto("/rackets/nox-at10-genius-18k-alum-2026", { waitUntil: "networkidle" });
+  expect(images).toEqual([`/racket-images/nox-at10-genius-18k-alum-2026-${isMobile ? 400 : 800}.webp`]);
   const expand = page.getByRole("button", { name: "Enlarge product photo" });
   const originalHeight = await page.getByRole("main").locator("img[data-cutout]").first().evaluate((img) => (img as HTMLElement).offsetHeight);
   await expand.press("Enter");

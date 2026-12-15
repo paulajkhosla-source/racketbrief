@@ -25,7 +25,7 @@ export function Breadcrumbs({ crumbs }: { crumbs: Crumb[] }) {
                     {c.name}
                   </span>
                 ) : (
-                  <Link href={c.path} className="hover:text-[var(--ink)] hover:underline">
+                  <Link href={c.path} prefetch={false} className="hover:text-[var(--ink)] hover:underline">
                     {c.name}
                   </Link>
                 )}

@@ -1,7 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import { preload } from "react-dom";
 import type { RacketPhotoSources } from "@/lib/photo";
+
+const compactDetail = "(max-width: 28rem)";
 
 export type RacketPhotoVariant = "xs" | "sm" | "compare" | "card" | "md" | "lg" | "detail" | "hero";
 
@@ -191,11 +194,19 @@ export function RacketPhoto({
         className={`size-full object-contain ${className}`}
       />
     );
-    // The enlarged viewer requests the 800px original on demand.
     if (variant !== "detail") return image;
+    // Match the picture on both the product page and the shortlist. A phone
+    // only needs the larger original if the viewer is opened.
+    if (priority) {
+      preload(photo.src400, { as: "image", media: compactDetail, fetchPriority: "high" });
+      preload(photo.src800, {
+        as: "image", media: `not all and ${compactDetail}`, fetchPriority: "high",
+        imageSrcSet: srcSet, imageSizes: meta.sizes,
+      });
+    }
     return (
       <picture className="contents">
-        <source media="(max-width: 28rem)" srcSet={photo.src400} />
+        <source media={compactDetail} srcSet={photo.src400} />
         {image}
       </picture>
     );
