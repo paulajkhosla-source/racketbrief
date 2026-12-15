@@ -31,7 +31,7 @@
       "network": "awin",
       "name": "Mantis Sport UK",
       "advertiserId": "130947",
-      "status": "pending",
+      "status": "approved",
       "retailerIds": [],
       "domains": ["mantissport.com"],
       "template": "https://www.awin1.com/cread.php?awinmid={mid}&awinaffid=3175919&ued={encoded_url}"

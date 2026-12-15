@@ -177,10 +177,11 @@ describe("outboundLink", () => {
 describe("shipped registry", () => {
   const programmes = (live as AffiliateRegistry).programmes;
 
-  it("marks only The Padel Ball Co as approved", () => {
+  it("marks only The Padel Ball Co and Mantis Sport UK as approved", () => {
     expect(programmes.length).toBeGreaterThan(0);
+    const approved = new Set(["the-padel-ball-co", "mantis-sport-uk"]);
     for (const p of programmes) {
-      expect(p.status, p.id).toBe(p.id === "the-padel-ball-co" ? "approved" : "pending");
+      expect(p.status, p.id).toBe(approved.has(p.id) ? "approved" : "pending");
     }
   });
 
@@ -197,6 +198,17 @@ describe("shipped registry", () => {
       registry: live as AffiliateRegistry,
     });
     expect(other.affiliate).toBe(false);
+  });
+
+  it("wraps Mantis Sport UK links with its Awin advertiser ID when the flag is on", () => {
+    const url = "https://mantissport.com/products/example-padel-racket";
+    const on = outboundLink(url, "mantissport", { enabled: true, registry: live as AffiliateRegistry });
+    expect(on).toEqual({
+      href: `https://www.awin1.com/cread.php?awinmid=130947&awinaffid=3175919&ued=${encodeURIComponent(url)}`,
+      rel: AFFILIATE_REL,
+      affiliate: true,
+    });
+    expect(outboundLink(url, "mantissport", { enabled: false, registry: live as AffiliateRegistry }).affiliate).toBe(false);
   });
 
   it("leaves the Impact template null and the CJ website PID empty", () => {
