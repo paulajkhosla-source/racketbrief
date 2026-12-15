@@ -1,6 +1,5 @@
 "use client";
 
-import { preload } from "react-dom";
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ExternalLink, Maximize2, X } from "lucide-react";
@@ -24,8 +23,6 @@ export function ProductStage({ entry, credit, source }: {
     }
   }, [enlarged]);
   const { photo, brand, model } = entry;
-  // React emits a high-priority image hint ahead of the script queue.
-  if (photo) preload(photo.src400, { as: "image", media: "(max-width: 28rem)", fetchPriority: "high" });
   return (
     <div className={styles.stage}>
       <Link href="/rackets" prefetch={false} className={styles.back}>

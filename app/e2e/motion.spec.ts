@@ -34,6 +34,10 @@ test("one crop autoplays silently and a keyboard pause survives scrolling away a
   await expect(video).toHaveJSProperty("loop", true);
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeGreaterThan(0);
   const prefix = isMobile ? "/films/light-p-v1" : "/films/light-w-v1";
+  const hints = page.locator('head link[rel="preload"][as="image"][type="image/avif"][fetchpriority="high"]');
+  expect(await hints.evaluateAll((links: HTMLLinkElement[]) =>
+    links.filter((link) => matchMedia(link.media).matches).map((link) => new URL(link.href).pathname)
+  )).toEqual([prefix + ".avif"]);
   expect(posters).toEqual([prefix + ".avif"]);
   expect([...videos]).toEqual([expect.stringMatching(new RegExp(prefix + "\\.(webm|mp4)$"))]);
 

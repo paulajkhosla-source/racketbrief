@@ -113,6 +113,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-full max-w-[77.5rem] items-center justify-between gap-3 px-5">
         <Link
           href="/"
+          prefetch={false}
           className="inline-flex min-h-11 items-center gap-2.5 rounded-lg"
           onClick={() => setMobileOpen(false)}
         >

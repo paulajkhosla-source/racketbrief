@@ -5,6 +5,7 @@ import type { Racket } from "../engine/types";
 import { toSlimRacket } from "../app/src/lib/catalogue";
 import { toCompareEntry } from "../app/src/lib/compareEntry";
 import {
+  cataloguePhoto,
   countMatchingSlim,
   fuzzySearchSlim,
   isExcludedSlim,
@@ -32,11 +33,13 @@ const profiles: Profile[] = [
 describe("projected quiz data", () => {
   it.each(profiles)("matches the engine for %j", (answers) => {
     const profile = decodeProfile(encodeProfile(answers));
-    const { slimItems } = quizCatalogue(profile.path, slim);
+    const { slimItems } = quizCatalogue(profile, slim);
     const ranked = rankAll(rackets, profile);
     expect(countMatchingSlim(slimItems, profile)).toBe(ranked.length);
 
-    const ids = new Set(slimItems.filter((r) => !isExcludedSlim(r, profile)).map((r) => r.id));
+    // Count-only rows retain catalogue order, without carrying all model IDs.
+    expect(slimItems).toHaveLength(slim.length);
+    const ids = new Set(slim.filter((_, i) => !isExcludedSlim(slimItems[i], profile)).map((r) => r.id));
     expect(ids).toEqual(new Set(ranked.map((r) => r.racket.id)));
 
     // Preserve the liked frame as a reference for scoring even though it cannot be a pick.
@@ -45,7 +48,7 @@ describe("projected quiz data", () => {
   });
 
   it("preserves fuzzy search order and stock tie-breaks in both pickers and like", () => {
-    const like = quizCatalogue("like", slim);
+    const like = quizCatalogue({ path: "like" }, slim);
     if (like.path !== "like") throw new Error("Missing like search data");
     const picker = slim.map(toPickerRacket);
     for (const query of ["", "NOX", "át10", "oxdog 2026", "vtx", "no matches here"]) {
@@ -61,14 +64,23 @@ describe("client catalogue fields", () => {
   const photo = { ...sources, credit: "Image: Example", page: "https://example.test/" };
   const item = toSlimRacket(rackets[0], photo);
   const { id, brand, model, year, audience, balance, level, shape, touch, anyGbp, bestPriceGbp, ukInStock } = item;
-  const count = { id, audience, balance, level, shape, touch, anyGbp, bestPriceGbp };
+  const count = { audience, touch, anyGbp, bestPriceGbp };
   const picker = { id, brand, model, year, bestPriceGbp, ukInStock, photo: sources };
 
   it("only includes picker data on searchable routes", () => {
-    expect(quizCatalogue("first", [item]).slimItems).toEqual([count]);
-    expect(quizCatalogue("upgrade", [item]).slimItems).toEqual([count]);
-    expect(quizCatalogue("like", [item]).slimItems).toEqual([{ ...count, ...picker }]);
+    const unknown = { ...item, shape: null, level: null, balance: null };
+    const exclusions = { shape: "diamond", balance: "high", level: "pro" } as const;
+    for (const path of ["first", "upgrade"] as const) {
+      const { slimItems } = quizCatalogue({ path }, [unknown, { ...item, ...exclusions }]);
+      expect(slimItems).toEqual([count, { ...count, ...exclusions }]);
+    }
+    expect(quizCatalogue({ path: "like" }, [item]).slimItems).toEqual([{ ...count, shape, balance, level, ...picker }]);
     expect(toPickerRacket(item)).toEqual(picker);
+  });
+
+  it("only sends the preselected ID to a count-only quiz", () => {
+    const { slimItems } = quizCatalogue({ path: "first", likedId }, slim);
+    expect(slimItems.filter((r) => "id" in r).map((r) => r.id)).toEqual([likedId]);
   });
 
   it("retains catalogue filter, sort and display fields and just the three visible scores", () => {
@@ -78,6 +90,18 @@ describe("client catalogue fields", () => {
       face, core, surface, documentedSpecs, hasConflict,
       feel: { power: feel.power, control: feel.control, comfort: feel.comfort },
     });
+  });
+
+  it("shortens only exact photo pairs and restores the original sources", () => {
+    const pair = { src400: `/racket-images/${id}-400.webp`, src800: `/racket-images/${id}-800.webp`, cutout: true };
+    for (const original of [
+      pair, null, sources, { ...pair, cutout: false },
+      { ...pair, src800: pair.src400 }, { ...pair, src400: "/override.webp" },
+    ]) {
+      const row = toCatalogueRacket({ ...item, photo: original });
+      expect(row.photo).toEqual(original === pair ? "standard-cutout" : original);
+      expect(cataloguePhoto(row)).toEqual(original);
+    }
   });
 
   it("keeps only the tray identity and original photo sources, including legacy entries", () => {

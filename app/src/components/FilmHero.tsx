@@ -1,17 +1,25 @@
 import Link from "next/link";
+import { preload } from "react-dom";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { FilmPlayback } from "./FilmPlayback";
 
 import styles from "./FilmHero.module.css";
 
 const wide = "(min-width: 48rem)";
+const portraitPoster = "/films/light-p-v1.avif";
+const widePoster = "/films/light-w-v1.avif";
 
 function FilmPoster() {
+  // React doesn't auto-preload <picture>. Hint only the matching AVIF crop
+  // so browsers never fetch both formats or both orientations for first paint.
+  const hint = { as: "image", type: "image/avif", fetchPriority: "high" } as const;
+  preload(portraitPoster, { ...hint, media: `not all and ${wide}` });
+  preload(widePoster, { ...hint, media: wide });
   return (
     <picture className="absolute inset-0">
-      <source media={wide} type="image/avif" srcSet="/films/light-w-v1.avif" width={1280} height={720} />
+      <source media={wide} type="image/avif" srcSet={widePoster} width={1280} height={720} />
       <source media={wide} type="image/webp" srcSet="/films/light-w-v1.webp" width={1280} height={720} />
-      <source type="image/avif" srcSet="/films/light-p-v1.avif" />
+      <source type="image/avif" srcSet={portraitPoster} />
       <img
         src="/films/light-p-v1.webp"
         width={640}

@@ -33,6 +33,8 @@ const DESCRIPTION =
 // Search Console / Bing Webmaster HTML-tag verification: set these env vars in Vercel, no code change needed.
 const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 const bingVerification = process.env.BING_SITE_VERIFICATION?.trim();
+// A standalone next start server has neither of the Vercel script endpoints.
+const vercelInsights = process.env.VERCEL === "1" || !!process.env.NEXT_PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -108,8 +110,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               {children}
             </main>
             <SiteFooter />
-            <Analytics />
-            <SpeedInsights />
+            {vercelInsights && (
+              <>
+                <Analytics />
+                <SpeedInsights />
+              </>
+            )}
           </CompareProvider>
         </ThemeProvider>
       </body>
