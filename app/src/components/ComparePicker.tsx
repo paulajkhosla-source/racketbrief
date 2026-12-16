@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { usePartnerHref } from "./partnerHref";
 import { Plus, Search, X } from "lucide-react";
 import { fuzzySearchSlim, type PickerRacket } from "@/lib/slim";
 import { formatPriceGbp } from "@/lib/format";
@@ -12,6 +13,7 @@ import styles from "./Comparison.module.css";
 
 export function ComparePicker({ ids, items }: { ids: string[]; items: PickerRacket[] }) {
   const router = useRouter();
+  const partnerHref = usePartnerHref();
   const [open, setOpen] = useState(ids.length === 0);
   const [query, setQuery] = useState("");
   const toggle = useRef<HTMLButtonElement>(null);
@@ -62,7 +64,7 @@ export function ComparePicker({ ids, items }: { ids: string[]; items: PickerRack
               <button
                 key={item.id}
                 type="button"
-                onClick={() => router.push(`/compare?ids=${encodeURIComponent([...ids, item.id].join(","))}`)}
+                onClick={() => router.push(partnerHref(`/compare?ids=${encodeURIComponent([...ids, item.id].join(","))}`))}
               >
                 <span className={styles.photo}>
                   {index === 0 ? (

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { usePartnerHref } from "./partnerHref";
 import Link from "next/link";
 import {
   ArrowLeft, ArrowRight, Check, ExternalLink, Feather, Flame, Heart,
@@ -130,6 +131,7 @@ function toggle<T>(values: T[] = [], value: T) {
 
 export function QuizFlow({ path, slimItems, initialProfile }: QuizCatalogue & { initialProfile: Profile }) {
   const router = useRouter();
+  const partnerHref = usePartnerHref();
   const { title, steps } = paths[path];
   const [step, setStep] = useState(0);
   const current = steps[step];
@@ -157,14 +159,14 @@ export function QuizFlow({ path, slimItems, initialProfile }: QuizCatalogue & { 
   const back = useCallback(() => {
     cancelAdvance();
     if (step > 0) setStep(step - 1);
-    else router.push("/");
-  }, [step, router, cancelAdvance]);
+    else router.push(partnerHref("/"));
+  }, [step, router, cancelAdvance, partnerHref]);
 
   const next = useCallback((answers = profile) => {
     cancelAdvance();
     if (step + 1 < steps.length) setStep(step + 1);
-    else router.push(`/results?${encodeProfile(answers)}`);
-  }, [step, steps.length, profile, router, cancelAdvance]);
+    else router.push(partnerHref(`/results?${encodeProfile(answers)}`));
+  }, [step, steps.length, profile, router, cancelAdvance, partnerHref]);
 
   function select(answers: Profile) {
     // Briefly show the chosen tile, without letting a second tap skip a step.

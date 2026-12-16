@@ -8,7 +8,7 @@ import { formatDateUk, formatSpecValue, formatTouch, formatWeight, SHAPE_LABEL }
 import { getImageManifest } from "@/lib/images";
 import { racketName } from "@/lib/jsonld";
 import type { LandingPage } from "@/lib/landing";
-import styles from "@/app/brands/[slug]/brand.module.css";
+import styles from "@/app/(site)/brands/[slug]/brand.module.css";
 import { ConfidenceBadge } from "./Badges";
 import { CompareButton } from "./CompareButton";
 import { RacketPhoto } from "./RacketPhoto";

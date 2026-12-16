@@ -1,4 +1,4 @@
-import { buildLlmsTxt } from "../../lib/llms";
+import { buildLlmsTxt } from "../../../lib/llms";
 
 // Built once at build time from data/catalogue/*.json, so each deploy (and so
 // each data refresh) serves figures that match the catalogue.

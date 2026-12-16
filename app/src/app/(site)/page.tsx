@@ -6,6 +6,7 @@ import type { SlimRacket } from "@/lib/slim";
 import { formatDateUk } from "@/lib/format";
 import { HomeEntryCards } from "@/components/HomeEntryCards";
 import { FilmHero } from "@/components/FilmHero";
+import type { ReactNode } from "react";
 import { HeroShowcase } from "@/components/HeroShowcase";
 import { GbTop10 } from "@/components/GbTop10";
 import { getGbDisplay, getGbTop10 } from "@/lib/gbTop10";
@@ -114,7 +115,8 @@ function pickDailyShowcase(items: SlimRacket[], dateSeed: string): SlimRacket[] 
   return picked;
 }
 
-export default function HomePage() {
+/** `partnership` is set only by /7op and adds the club strip under the hero. */
+export default function HomePage({ partnership }: { partnership?: ReactNode } = {}) {
   const guides = getGuidePages().filter((g) => ["best-padel-rackets-for-beginners","best-padel-rackets-for-intermediate-players","best-padel-rackets-for-advanced-players","best-padel-rackets-under-100","best-padel-rackets-100-to-200","best-padel-rackets-over-200","best-padel-rackets-for-sore-arms","best-lightweight-padel-rackets","2026-padel-rackets-in-stock-uk","2027-padel-rackets-in-stock-uk"].includes(g.slug));
   const brandPages = getBrandPages().sort((a, b) => b.total - a.total).slice(0, 6);
   const cat = getSlimCatalogue();
@@ -135,6 +137,7 @@ export default function HomePage() {
   return (
     <div className="bg-white dark:bg-[var(--bg)]">
       <FilmHero count={report.rackets} />
+      {partnership}
 
       <section id="find-options" aria-labelledby="ways-in-heading"
         className="mx-auto max-w-[77.5rem] scroll-mt-16 px-5 py-7 lg:py-8">

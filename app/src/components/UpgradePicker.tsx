@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
+import { usePartnerHref } from "./partnerHref";
 import { ArrowRight, Check, Search, X } from "lucide-react";
 import { fuzzySearchSlim, type PickerRacket } from "@/lib/slim";
 import { formatPriceGbp } from "@/lib/format";
@@ -100,6 +101,7 @@ export function UpgradePicker({ items, initialY, initialX }: {
   initialX: string | null;
 }) {
   const router = useRouter();
+  const partnerHref = usePartnerHref();
   const [y, setY] = useState(() => items.find((r) => r.id === initialY) ?? null);
   const [x, setX] = useState(() => items.find((r) => r.id === initialX && initialX !== initialY) ?? null);
   const ready = y != null && x != null && y.id !== x.id;
@@ -111,7 +113,7 @@ export function UpgradePicker({ items, initialY, initialX }: {
       <button
         type="button"
         disabled={!ready}
-        onClick={() => ready && router.push(`/upgrade/${y.id}-vs-${x.id}`)}
+        onClick={() => ready && router.push(partnerHref(`/upgrade/${y.id}-vs-${x.id}`))}
       >
         Check the upgrade <ArrowRight size={17} aria-hidden />
       </button>

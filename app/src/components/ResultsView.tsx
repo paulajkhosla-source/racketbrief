@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { usePartnerHref } from "./partnerHref";
 import {
   AlertCircle, ArrowRight, ArrowUpRight, Check, ExternalLink, Feather, Flame, Heart,
   PoundSterling, Printer, Share2, SlidersHorizontal, ThumbsDown, ThumbsUp,
@@ -48,6 +49,7 @@ export function ResultsView({ profile, result, rankedCount, liked, generatedAt }
   generatedAt: string;
 }) {
   const router = useRouter();
+  const partnerHref = usePartnerHref();
   // A phone can request all four native lazy images during the first paint.
   // Reserve their frames and let the lead photo finish first.
   const [showAlternatives, setShowAlternatives] = useState(false);
@@ -65,7 +67,7 @@ export function ResultsView({ profile, result, rankedCount, liked, generatedAt }
 
   const navigateWith = (next: Profile) => {
     const qs = encodeProfile(next);
-    router.push(`/results?${qs}`);
+    router.push(partnerHref(`/results?${qs}`));
   };
 
   // Tweak helpers — always re-runs recommend() via URL update, never reorders client-side

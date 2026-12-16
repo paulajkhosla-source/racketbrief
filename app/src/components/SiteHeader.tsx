@@ -6,6 +6,8 @@ import { usePathname } from "next/navigation";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "./ThemeProvider";
 import { useCompare } from "./CompareProvider";
+import type { ReactNode } from "react";
+import { stripPartnerPrefix } from "./partnerHref";
 
 export function BrandMark({ className = "h-8 w-8" }: { className?: string }) {
   return (
@@ -59,8 +61,10 @@ const NAV_LINKS = [
   { href: "/about", matchPrefix: "/about", label: "About" },
 ];
 
-export function SiteHeader() {
-  const pathname = usePathname();
+/** `partnership` is set only by the /7op layout and adds the club lockup. */
+export function SiteHeader({ partnership = false, lockup }: { partnership?: boolean; lockup?: ReactNode } = {}) {
+  const rawPathname = usePathname();
+  const pathname = partnership ? stripPartnerPrefix(rawPathname) : rawPathname;
   const { resolved, toggle } = useTheme();
   const { items } = useCompare();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -110,18 +114,35 @@ export function SiteHeader() {
         if (!event.currentTarget.contains(event.relatedTarget)) setMobileOpen(false);
       }}
     >
-      <div className="mx-auto flex h-full max-w-[77.5rem] items-center justify-between gap-3 px-5">
-        <Link
-          href="/"
-          prefetch={false}
-          className="inline-flex min-h-11 items-center gap-2.5 rounded-lg"
-          onClick={() => setMobileOpen(false)}
-        >
-          <BrandMark className="h-9 w-9" />
-          <span className="font-display text-2xl leading-tight font-extrabold text-[var(--ink)]">
-            RacketBrief
-          </span>
-        </Link>
+      <div className={`mx-auto flex h-full max-w-[77.5rem] items-center justify-between ${partnership ? "gap-2 sm:gap-3" : "gap-3"} px-5`}>
+        {partnership ? (
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <Link
+              href="/"
+              prefetch={false}
+              className="inline-flex min-h-11 items-center gap-2.5 rounded-lg"
+              onClick={() => setMobileOpen(false)}
+            >
+              <BrandMark className="h-9 w-9" />
+              <span className="font-display text-2xl leading-tight font-extrabold text-[var(--ink)]">
+                RacketBrief
+              </span>
+            </Link>
+            {lockup}
+          </div>
+        ) : (
+          <Link
+            href="/"
+            prefetch={false}
+            className="inline-flex min-h-11 items-center gap-2.5 rounded-lg"
+            onClick={() => setMobileOpen(false)}
+          >
+            <BrandMark className="h-9 w-9" />
+            <span className="font-display text-2xl leading-tight font-extrabold text-[var(--ink)]">
+              RacketBrief
+            </span>
+          </Link>
+        )}
 
         <nav aria-label="Primary" className="hidden xl:flex">
           {links}

@@ -5,6 +5,7 @@ import { ArrowUpRight, Compass, Database, Scale, ShieldCheck } from "lucide-reac
 import { Information, NextLinks, Topic } from "@/components/Information";
 import { OPERATOR_NAME, PUBLIC_EMAIL, PUBLIC_MAILTO, pageMetadata } from "@/lib/site";
 import { getCatalogueReport } from "@/lib/catalogue";
+import type { ReactNode } from "react";
 import { formatDateUk } from "@/lib/format";
 
 export const metadata: Metadata = pageMetadata({
@@ -14,7 +15,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
 });
 
-export default function AboutPage() {
+/** `partnership` is set only by /7op/about and adds the club panel. */
+export default function AboutPage({ partnership }: { partnership?: ReactNode } = {}) {
   const report = getCatalogueReport();
   const counts = [
     { label: "Rackets", count: report.rackets, href: "/rackets" },
@@ -46,6 +48,7 @@ export default function AboutPage() {
         </div>
         <p className="text-sm text-[var(--ink-muted)]">{report.sourceListings} listings · {report.multiSource} models cross-checked</p>
       </section>
+      {partnership}
       <div className={styles.grid}>
         <Topic title="Independent picks" icon={ShieldCheck}>
           <p>We don’t sell rackets. Your answers and our published rules decide the shortlist.</p>

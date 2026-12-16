@@ -5,7 +5,7 @@ import { getGuidePages } from "@/lib/seo";
 import { buildItemListJsonLd, racketName } from "@/lib/jsonld";
 import { absUrl } from "@/lib/site";
 import { formatDateUk, formatPriceGbp } from "@/lib/format";
-import { RankedGrid } from "@/app/brands/[slug]/RankedGrid";
+import { RankedGrid } from "@/app/(site)/brands/[slug]/RankedGrid";
 import type { Crumb } from "./Breadcrumbs";
 import { GuideBand } from "./GuideBand";
 import { GuideIllustration } from "./GuideIllustration";

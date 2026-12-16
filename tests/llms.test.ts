@@ -3,7 +3,7 @@ import { existsSync, readFileSync, mkdirSync, mkdtempSync, rmSync } from "fs";
 import os from "os";
 import path from "path";
 import { buildLlmsTxt, readLlmsFigures } from "../app/src/lib/llms";
-import { GET, dynamic } from "../app/src/app/llms.txt/route";
+import { GET, dynamic } from "../app/src/app/(site)/llms.txt/route";
 
 // The app's data loaders resolve ../data relative to app/, where Next.js runs.
 const repoRoot = process.cwd();

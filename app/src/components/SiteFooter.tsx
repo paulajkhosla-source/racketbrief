@@ -2,10 +2,12 @@ import React from "react";
 import { FooterLayout } from "./FooterLayout";
 import Link from "next/link";
 import { BrandMark } from "./SiteHeader";
+import type { ReactNode } from "react";
 import { getCatalogueReport } from "@/lib/catalogue";
 import { formatDateUk } from "@/lib/format";
 
-export function SiteFooter() {
+/** `partnership` is set only by the /7op layout and adds the club note. */
+export function SiteFooter({ partnership }: { partnership?: ReactNode } = {}) {
   const report = getCatalogueReport();
   const checkedDate = formatDateUk(report.lastRunDate);
 
@@ -17,6 +19,7 @@ export function SiteFooter() {
           <span className="font-display text-xl font-extrabold text-[var(--ink)]">RacketBrief</span>
         </Link>
       }
+      partnership={partnership}
       sources={
         <p className="max-w-md text-sm leading-relaxed text-[var(--ink-muted)]">
           Prices are a dated snapshot from public retailer pages. Specs come from brand and

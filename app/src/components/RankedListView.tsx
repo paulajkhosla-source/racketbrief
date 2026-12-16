@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { usePartnerHref } from "./partnerHref";
 import {
   ArrowLeft,
   Check,
@@ -66,6 +67,7 @@ export function RankedListView({ profile, rows, query, page, totalPages, count, 
   generatedAt: string;
 }) {
   const router = useRouter();
+  const partnerHref = usePartnerHref();
   const [pending, start] = useTransition();
   const [search, setSearch] = useState(query);
   const sharedDate = rows.every(({ offers }) => offers.every((o) => o.checked === generatedAt));
@@ -74,7 +76,7 @@ export function RankedListView({ profile, rows, query, page, totalPages, count, 
     const params = new URLSearchParams(encodeProfile(answers));
     if (text) params.set("q", text);
     if (nextPage > 1) params.set("page", String(nextPage));
-    start(() => router.replace(`/results/all?${params}`, { scroll: false }));
+    start(() => router.replace(partnerHref(`/results/all?${params}`), { scroll: false }));
   }
 
   function filter(value: string) {

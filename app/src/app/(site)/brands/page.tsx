@@ -13,7 +13,7 @@ import { RacketPhoto } from "@/components/RacketPhoto";
 import { SimilarRacketPhoto } from "@/components/SimilarRacketPhoto";
 import { GuideBand } from "@/components/GuideBand";
 import { GuideIllustration } from "@/components/GuideIllustration";
-import styles from "@/app/best/guides.module.css";
+import styles from "@/app/(site)/best/guides.module.css";
 import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = pageMetadata({

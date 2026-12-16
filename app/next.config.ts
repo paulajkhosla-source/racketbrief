@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
   // Group more shared modules with the Next runtime. In this build that
   // shrinks the script preloaded alongside the lead image from 10 to 4 kB.
   experimental: {
+    globalNotFound: true,
     turbopackChunking: {
       firstPageLoadPriority: 1,
       requestCost: 240_000,
@@ -29,6 +30,14 @@ const nextConfig: NextConfig = {
   },
   images: {
     unoptimized: true,
+  },
+  async headers() {
+    // The /7op partnership copy is noindex (also set in its layout metadata).
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex, follow" }];
+    return [
+      { source: "/7op", headers: noindex },
+      { source: "/7op/:path*", headers: noindex },
+    ];
   },
   async redirects() {
     // Only a refreshed full catalogue can establish a permanent removal.
